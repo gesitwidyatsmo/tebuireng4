@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Navbar } from "@/components/layout/Navbar";
@@ -34,6 +35,9 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -55,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <Footer />
         <MobileActionBar />
+        <GoogleAnalytics />
       </body>
     </html>
   );
