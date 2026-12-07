@@ -1,20 +1,72 @@
+import type { Metadata } from "next";
+import { ClosingCTA } from "@/components/sections/ClosingCTA";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { FeeSection } from "@/components/sections/FeeSection";
+import { Hero } from "@/components/sections/Hero";
+import { ProgramSection } from "@/components/sections/ProgramSection";
+import { ScheduleSection } from "@/components/sections/ScheduleSection";
+import { StepFlowSection } from "@/components/sections/StepFlowSection";
+import { TrustBar } from "@/components/sections/TrustBar";
+import { UnitCardsSection } from "@/components/sections/UnitCardsSection";
+import { WhyUs } from "@/components/sections/WhyUs";
+import { OFFICIAL_WHATSAPP } from "@/data/contacts";
+import { SITE } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Pondok Pesantren Tebuireng 4 Al-Ishlah | Riau",
+  },
+  description:
+    "Pondok Pesantren Tebuireng 4 Al-Ishlah di Kuala Gading, Indragiri Hulu, Riau. Unit SMPIT, SMAIT, dan Salaf dengan Madrasah Diniyah. Info PSB 2027/2028.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: SITE.name,
+    description: SITE.description,
+    url: SITE.url,
+    siteName: SITE.name,
+    locale: "id_ID",
+    type: "website",
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: SITE.name,
+  url: SITE.url,
+  foundingDate: SITE.establishedDate,
+  description: SITE.description,
+  telephone: `+${OFFICIAL_WHATSAPP.waNumber}`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SITE.address.street,
+    addressLocality: SITE.address.district,
+    addressRegion: `${SITE.address.regency}, ${SITE.address.province}`,
+    addressCountry: "ID",
+  },
+};
+
 export default function HomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-16 md:px-8 md:py-24">
-      <div className="max-w-2xl space-y-6">
-        <span className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3 py-1 text-sm font-medium text-primary">
-          <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-          Fondasi Proyek Siap
-        </span>
-        <h1 className="font-heading text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] font-extrabold tracking-tight text-ink">
-          Pondok Pesantren Tebuireng 4 Al-Ishlah
-        </h1>
-        <p className="max-w-prose text-base leading-relaxed text-muted md:text-lg">
-          Scaffold Next.js App Router, Tailwind CSS v4, token desain, dan
-          tipografi telah terpasang. Siap melanjutkan ke pembuatan lapisan data
-          dan komponen halaman.
-        </p>
-      </div>
+    <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationJsonLd),
+        }}
+      />
+      <Hero />
+      <TrustBar />
+      <UnitCardsSection />
+      <WhyUs />
+      <ScheduleSection />
+      <ProgramSection />
+      <FeeSection />
+      <StepFlowSection />
+      <FaqSection />
+      <ClosingCTA />
     </main>
   );
 }

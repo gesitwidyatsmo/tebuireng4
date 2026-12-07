@@ -17,7 +17,7 @@
 - [x] Komponen UI dasar: Button, Card, Badge, Container, Section, Accordion
 - [x] Layout: Navbar (desktop + mobile sheet), Footer, MobileActionBar
 - [x] File data: `site`, `contacts`, `units`, `ppdb`, `fees`, `schedule`, `faq` + helper `lib/`
-- [ ] Beranda (section 1–6, 9–12; sembunyikan 7–8 jika data belum ada)
+- [x] Beranda (section 1–6, 9–12; sembunyikan 7–8 jika data belum ada)
 - [ ] Halaman `/psb` (jadwal, biaya, syarat, alur, offline, pindahan, FAQ)
 - [ ] Landing `/jenjang/smpit|smait|salaf`
 - [ ] `/profil` ringkas, `/kontak`
@@ -51,3 +51,4 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-07 | Scaffold Next.js 16 + Tailwind v4 + static export + token warna & font | Lapisan data `src/data/` & `src/lib/` + komponen UI dasar |
 | 2026-12-07 | Lapisan data `src/data/*` & helper `src/lib/*` selesai | Komponen UI dasar + Layout (Navbar, Footer, MobileActionBar) |
 | 2026-12-07 | Komponen UI dasar, shared (`StatusPSBBadge`, `GeoPattern`, `BrandMark`), & Layout terpasang | Halaman Beranda (`/`) + komponen section & kartu |
+| 2026-12-07 | Halaman Beranda (`/`) selesai (section 1–6, 9–12, JSON-LD `EducationalOrganization`) | Halaman `/psb` (jadwal, biaya, syarat, alur, offline, pindahan, FAQ) |

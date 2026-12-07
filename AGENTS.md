@@ -24,7 +24,7 @@
 - [x] Konsep UI/UX, audit brosur & sistem PSB, brief perbaikan PSB
 - [x] Dokumen panduan (`AGENTS.md` + `docs/`)
 - [x] Scaffold Next.js + design tokens
-- [ ] Halaman Beranda
+- [x] Halaman Beranda
 - [ ] Halaman Biaya & PPDB
 - [ ] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Kontak
 - [ ] Deploy preview Cloudflare Pages

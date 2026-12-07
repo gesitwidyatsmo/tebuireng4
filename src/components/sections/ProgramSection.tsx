@@ -1,0 +1,46 @@
+import { PlaceholderImage } from "@/components/shared/PlaceholderImage";
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { Section, SectionHeading } from "@/components/ui/Section";
+import { PROGRAMS } from "@/data/schedule";
+
+export function ProgramSection() {
+  return (
+    <Section id="program" surface="surface">
+      <Container className="space-y-10">
+        <SectionHeading
+          eyebrow="Program & Kegiatan"
+          title="Pengajian kitab, tahsin Al-Qur'an, hingga pembinaan minat"
+          description="Kegiatan inti santri di luar jam sekolah formal yang membiasakan adab, kedisiplinan, dan keilmuan."
+        />
+
+        <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+          {PROGRAMS.map((program) => (
+            <Card
+              key={program.title}
+              interactive
+              className="flex w-[82vw] max-w-sm shrink-0 snap-start flex-col gap-4 p-0 overflow-hidden md:w-auto md:max-w-none"
+            >
+              <PlaceholderImage
+                label={`Foto kegiatan ${program.title}`}
+                aspectClass="aspect-[4/3]"
+              />
+              <div className="flex flex-1 flex-col gap-2.5 p-6 pt-2">
+                <div>
+                  <Badge variant="primary-soft">{program.category}</Badge>
+                </div>
+                <h3 className="font-heading text-lg font-bold text-ink md:text-xl">
+                  {program.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted md:text-base">
+                  {program.description}
+                </p>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
