@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Naskh_Arabic, Plus_Jakarta_Sans } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { Navbar } from "@/components/layout/Navbar";
+import { SITE } from "@/data/site";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -24,12 +28,12 @@ const naskh = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
-    default: "Pondok Pesantren Tebuireng 4 Al-Ishlah",
-    template: "%s | Pondok Pesantren Tebuireng 4 Al-Ishlah",
+    default: SITE.name,
+    template: `%s | ${SITE.name}`,
   },
-  description:
-    "Pondok Pesantren Tebuireng 4 Al-Ishlah di Kuala Gading, Indragiri Hulu, Riau. Unit SMPIT, SMAIT, dan Salaf dengan Madrasah Diniyah.",
+  description: SITE.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,7 +42,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${jakarta.variable} ${inter.variable} ${naskh.variable} scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col">{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-control)] focus:bg-accent focus:px-4 focus:py-3 focus:font-semibold focus:text-ink focus:shadow-lg"
+        >
+          Lewati ke konten utama
+        </a>
+        <Navbar />
+        <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+          {children}
+        </div>
+        <Footer />
+        <MobileActionBar />
+      </body>
     </html>
   );
 }

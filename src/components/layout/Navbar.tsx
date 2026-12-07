@@ -1,0 +1,170 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { MobileMenu } from "@/components/layout/MobileMenu";
+import { BrandMark } from "@/components/shared/BrandMark";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { NAV_ITEMS } from "@/data/site";
+import { cn } from "@/lib/cn";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopDropdown, setDesktopDropdown] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setDesktopDropdown(null);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setDesktopDropdown(null);
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur-sm">
+        <Container className="flex min-h-14 items-center justify-between gap-4 md:min-h-[72px]">
+          <Link
+            href="/"
+            className="rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
+          >
+            <BrandMark />
+          </Link>
+
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden items-center gap-1 md:flex"
+          >
+            {NAV_ITEMS.map((item) => {
+              if (item.children && item.children.length > 0) {
+                const isOpen = desktopDropdown === item.label;
+                const isChildActive = item.children.some(
+                  (c) => pathname === c.href,
+                );
+
+                return (
+                  <div
+                    key={item.label}
+                    ref={dropdownRef}
+                    className="relative"
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-haspopup="menu"
+                      onClick={() =>
+                        setDesktopDropdown(isOpen ? null : item.label)
+                      }
+                      className={cn(
+                        "inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] px-3.5 text-[15px] font-medium transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
+                        isChildActive ? "text-primary" : "text-ink",
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 transition-transform duration-200",
+                          isOpen && "rotate-180",
+                        )}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {isOpen && (
+                      <div
+                        role="menu"
+                        className="absolute left-0 top-full mt-2 w-48 rounded-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card-hover)]"
+                      >
+                        {item.children.map((child) => (
+                          <Link
+                            key={child.href}
+                            href={child.href}
+                            role="menuitem"
+                            onClick={() => setDesktopDropdown(null)}
+                            className={cn(
+                              "flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-sm font-medium transition-colors hover:bg-primary-soft hover:text-primary",
+                              pathname === child.href
+                                ? "bg-primary-soft text-primary"
+                                : "text-ink",
+                            )}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              if (!item.href) return null;
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-3.5 text-[15px] font-medium transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
+                    pathname === item.href
+                      ? "bg-primary-soft text-primary"
+                      : "text-ink",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <ButtonLink
+              href="/psb"
+              variant="primary"
+              size="sm"
+              className="md:min-h-11 md:px-5 md:text-[15px]"
+            >
+              <span className="md:hidden">Daftar</span>
+              <span className="hidden md:inline">Daftar PSB 2027</span>
+            </ButtonLink>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Buka menu navigasi"
+              aria-expanded={mobileOpen}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-line bg-surface text-ink hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 md:hidden"
+            >
+              <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+          </div>
+        </Container>
+      </header>
+
+      <MobileMenu
+        isOpen={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        pathname={pathname}
+      />
+    </>
+  );
+}
