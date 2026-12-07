@@ -14,6 +14,7 @@ interface ClosingCTAProps {
   description?: string;
   primaryLabel?: string;
   waMessage?: string;
+  footnote?: string;
 }
 
 export function ClosingCTA({
@@ -23,6 +24,7 @@ export function ClosingCTA({
   description = CLOSING_CTA_COPY.description,
   primaryLabel = CLOSING_CTA_COPY.primaryCtaLabel,
   waMessage,
+  footnote,
 }: ClosingCTAProps) {
   return (
     <Section surface="primary-dark">
@@ -73,6 +75,9 @@ export function ClosingCTA({
               <span>{CLOSING_CTA_COPY.secondaryCtaLabel}</span>
             </ButtonLink>
           </div>
+          {footnote && (
+            <p className="text-xs text-white/75">{footnote}</p>
+          )}
         </div>
       </Container>
     </Section>

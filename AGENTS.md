@@ -25,7 +25,7 @@
 - [x] Dokumen panduan (`AGENTS.md` + `docs/`)
 - [x] Scaffold Next.js + design tokens
 - [x] Halaman Beranda
-- [ ] Halaman Biaya & PPDB
+- [x] Halaman Biaya & PPDB
 - [ ] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Kontak
 - [ ] Deploy preview Cloudflare Pages
 Detail lengkap: `docs/05-roadmap-tasks.md`.

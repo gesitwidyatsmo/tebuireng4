@@ -18,7 +18,7 @@
 - [x] Layout: Navbar (desktop + mobile sheet), Footer, MobileActionBar
 - [x] File data: `site`, `contacts`, `units`, `ppdb`, `fees`, `schedule`, `faq` + helper `lib/`
 - [x] Beranda (section 1–6, 9–12; sembunyikan 7–8 jika data belum ada)
-- [ ] Halaman `/psb` (jadwal, biaya, syarat, alur, offline, pindahan, FAQ)
+- [x] Halaman `/psb` (jadwal, biaya, syarat, alur, offline, pindahan, FAQ)
 - [ ] Landing `/jenjang/smpit|smait|salaf`
 - [ ] `/profil` ringkas, `/kontak`
 - [ ] SEO dasar (metadata, OG image, sitemap, robots, JSON-LD)
@@ -52,3 +52,4 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-07 | Lapisan data `src/data/*` & helper `src/lib/*` selesai | Komponen UI dasar + Layout (Navbar, Footer, MobileActionBar) |
 | 2026-12-07 | Komponen UI dasar, shared (`StatusPSBBadge`, `GeoPattern`, `BrandMark`), & Layout terpasang | Halaman Beranda (`/`) + komponen section & kartu |
 | 2026-12-07 | Halaman Beranda (`/`) selesai (section 1–6, 9–12, JSON-LD `EducationalOrganization`) | Halaman `/psb` (jadwal, biaya, syarat, alur, offline, pindahan, FAQ) |
+| 2026-12-07 | Halaman `/psb` selesai (jadwal, tabel/tab biaya, checklist, rekening, offline, pindahan, FAQPage JSON-LD) | Halaman `/jenjang/[unit]`, `/profil`, `/kontak` |

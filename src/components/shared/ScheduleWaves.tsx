@@ -1,0 +1,111 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { Badge } from "@/components/ui/Badge";
+import { Card } from "@/components/ui/Card";
+import { GELOMBANG_LIST } from "@/data/ppdb";
+import { cn } from "@/lib/cn";
+import {
+  formatRentangTanggalID,
+  formatTanggalID,
+  getStatusGelombang,
+  type PpdbStatus,
+} from "@/lib/ppdb";
+
+const subscribe = () => () => {};
+const SERVER_STATUS: PpdbStatus | null = null;
+
+let cachedDayKey = "";
+let cachedStatus: PpdbStatus | null = null;
+
+function getClientStatus(): PpdbStatus {
+  const now = new Date();
+  const key = `${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}`;
+  if (!cachedStatus || cachedDayKey !== key) {
+    cachedDayKey = key;
+    cachedStatus = getStatusGelombang(now);
+  }
+  return cachedStatus;
+}
+
+export function ScheduleWaves() {
+  const clientStatus = useSyncExternalStore(
+    subscribe,
+    getClientStatus,
+    () => SERVER_STATUS,
+  );
+
+  return (
+    <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+      {GELOMBANG_LIST.map((wave) => {
+        const isHighlighted = clientStatus?.gelombang.id === wave.id;
+        const badgeLabel = isHighlighted
+          ? clientStatus.status === "dibuka"
+            ? "Sedang Dibuka"
+            : clientStatus.status === "akan-dibuka"
+              ? "Gelombang Berikutnya"
+              : "Selesai"
+          : null;
+
+        return (
+          <Card
+            key={wave.id}
+            className={cn(
+              "flex flex-col gap-5",
+              isHighlighted && "border-primary ring-2 ring-primary/15",
+            )}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4">
+              <h3 className="font-heading text-xl font-bold text-ink">
+                {wave.nama}
+              </h3>
+              {badgeLabel && (
+                <Badge
+                  variant={
+                    clientStatus?.status === "dibuka"
+                      ? "primary-soft"
+                      : "accent-soft"
+                  }
+                >
+                  {badgeLabel}
+                </Badge>
+              )}
+            </div>
+
+            <dl className="space-y-3 text-sm md:text-base">
+              <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                <dt className="text-muted">Pendaftaran</dt>
+                <dd className="font-semibold text-ink">
+                  {formatRentangTanggalID(wave.daftarMulai, wave.daftarSelesai)}
+                </dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                <dt className="text-muted">Tes Masuk</dt>
+                <dd className="font-semibold text-ink">
+                  {formatTanggalID(wave.tes)}
+                </dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                <dt className="text-muted">Pengumuman</dt>
+                <dd className="font-semibold text-ink">
+                  {formatTanggalID(wave.pengumuman)}
+                </dd>
+              </div>
+              <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
+                <dt className="text-muted">Daftar Ulang</dt>
+                <dd className="font-medium text-muted">
+                  {wave.daftarUlang
+                    ? formatRentangTanggalID(
+                        wave.daftarUlang.mulai,
+                        wave.daftarUlang.selesai,
+                      )
+                    : "Segera diumumkan panitia"}
+                </dd>
+              </div>
+            </dl>
+          </Card>
+        );
+      })}
+    </div>
+  );
+}
