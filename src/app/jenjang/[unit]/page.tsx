@@ -1,0 +1,434 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  FileCheck2,
+  GraduationCap,
+  Info,
+  MessageCircle,
+} from "lucide-react";
+import { ClosingCTA } from "@/components/sections/ClosingCTA";
+import { ArchFrame } from "@/components/shared/ArchFrame";
+import { FAQAccordion } from "@/components/shared/FAQAccordion";
+import { FeeCard } from "@/components/shared/FeeCard";
+import { PlaceholderImage } from "@/components/shared/PlaceholderImage";
+import { Badge } from "@/components/ui/Badge";
+import { ButtonLink } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { Section, SectionHeading } from "@/components/ui/Section";
+import { WA_TEMPLATES } from "@/data/contacts";
+import { SYAHRIYAH_NOTE } from "@/data/fees";
+import { ACADEMIC_YEAR, REQUIREMENTS } from "@/data/ppdb";
+import { SITE } from "@/data/site";
+import { MADRASAH_DINIYAH, UNITS, getUnitBySlug } from "@/data/units";
+import { waUnitLink } from "@/lib/links";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return UNITS.map((unit) => ({ unit: unit.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ unit: string }>;
+}): Promise<Metadata> {
+  const { unit: slug } = await params;
+  const unit = getUnitBySlug(slug);
+  if (!unit) return {};
+
+  return {
+    title: `${unit.shortName} — ${unit.levelLabel}`,
+    description: `${unit.name} di Kuala Gading, Indragiri Hulu, Riau. ${unit.tagline}`,
+    alternates: {
+      canonical: `/jenjang/${unit.slug}`,
+    },
+    openGraph: {
+      title: `${unit.name} | ${SITE.name}`,
+      description: unit.summary,
+      url: `${SITE.url}/jenjang/${unit.slug}`,
+      siteName: SITE.name,
+      locale: "id_ID",
+      type: "website",
+    },
+  };
+}
+
+export default async function UnitDetailPage({
+  params,
+}: {
+  params: Promise<{ unit: string }>;
+}) {
+  const { unit: slug } = await params;
+  const unit = getUnitBySlug(slug);
+
+  if (!unit) {
+    notFound();
+  }
+
+  const otherUnits = UNITS.filter((item) => item.slug !== unit.slug);
+  const topRequirements = REQUIREMENTS.filter(
+    (item) => item.category === "dokumen",
+  ).slice(0, 5);
+
+  const unitJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: unit.shortName,
+            item: `${SITE.url}/jenjang/${unit.slug}`,
+          },
+        ],
+      },
+      {
+        "@type": unit.slug === "salaf" ? "EducationalOrganization" : "School",
+        name: unit.name,
+        description: unit.summary,
+        url: `${SITE.url}/jenjang/${unit.slug}`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: SITE.address.street,
+          addressLocality: SITE.address.district,
+          addressRegion: `${SITE.address.regency}, ${SITE.address.province}`,
+          addressCountry: "ID",
+        },
+      },
+    ],
+  };
+
+  return (
+    <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(unitJsonLd) }}
+      />
+
+      {/* 1. Hero Unit */}
+      <Section surface="cream" compact className="pt-8 pb-12 md:pt-12 md:pb-16">
+        <Container className="space-y-8">
+          <nav aria-label="Breadcrumb" className="text-sm text-muted">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="hover:text-primary hover:underline">
+                  Beranda
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li className="font-medium text-ink">Jenjang {unit.shortName}</li>
+            </ol>
+          </nav>
+
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-5 lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Badge variant="primary-soft">{unit.levelLabel}</Badge>
+                <Badge variant="neutral">{unit.targetAudience}</Badge>
+              </div>
+
+              <h1 className="font-heading text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.1] font-extrabold tracking-tight text-ink">
+                {unit.name}
+              </h1>
+
+              <p className="max-w-prose text-base leading-relaxed text-muted md:text-lg">
+                {unit.tagline}
+              </p>
+
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+                <ButtonLink href="/psb" variant="primary">
+                  Daftar {unit.shortName}
+                </ButtonLink>
+                <ButtonLink
+                  href={waUnitLink(unit.shortName)}
+                  external
+                  variant="whatsapp"
+                >
+                  <MessageCircle
+                    className="h-5 w-5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>Tanya Panitia {unit.shortName}</span>
+                </ButtonLink>
+              </div>
+            </div>
+
+            <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+              <ArchFrame>
+                <PlaceholderImage
+                  label={`Foto kegiatan santri ${unit.name}`}
+                  aspectClass="aspect-[4/3]"
+                />
+              </ArchFrame>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 2. Untuk Siapa & Fokus Program */}
+      <Section surface="surface">
+        <Container className="space-y-8">
+          <SectionHeading
+            eyebrow="Profil Jenjang"
+            title={`Untuk siapa program ${unit.shortName}?`}
+            description={unit.summary}
+          />
+
+          <div className="grid gap-4 md:grid-cols-3 md:gap-6">
+            {unit.focus.map((point) => (
+              <Card key={point} className="flex items-start gap-3">
+                <Check
+                  className="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <p className="text-base leading-relaxed text-ink">{point}</p>
+              </Card>
+            ))}
+          </div>
+
+          {unit.specialNote && (
+            <div className="flex items-start gap-3 rounded-[var(--radius-card)] border border-accent/40 bg-accent-soft p-5 text-base leading-relaxed text-ink">
+              <Info
+                className="mt-0.5 h-5 w-5 shrink-0 text-accent-dark"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <p>{unit.specialNote}</p>
+            </div>
+          )}
+        </Container>
+      </Section>
+
+      {/* 3. Kurikulum Formal & Diniyah */}
+      <Section surface="cream">
+        <Container className="space-y-8">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              eyebrow="Kurikulum"
+              title="Keterpaduan pelajaran dan pembiasaan ibadah"
+              description={`${MADRASAH_DINIYAH.summary} Materi inti meliputi ${MADRASAH_DINIYAH.subjects.join(", ")}.`}
+            />
+            <ButtonLink
+              href="/#jadwal-kegiatan"
+              variant="ghost"
+              className="shrink-0 self-start md:self-end"
+            >
+              <span>Lihat jadwal harian santri</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </ButtonLink>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 md:gap-8">
+            <Card className="space-y-3">
+              <div className="flex items-center gap-2.5 text-primary">
+                <GraduationCap
+                  className="h-5 w-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <h3 className="font-heading text-lg font-bold text-ink">
+                  {unit.slug === "salaf"
+                    ? "Fokus Kepesantrenan Pagi"
+                    : "Sekolah Formal"}
+                </h3>
+              </div>
+              <p className="text-base leading-relaxed text-muted">
+                {unit.curriculum.formal}
+              </p>
+            </Card>
+
+            <Card className="space-y-3">
+              <div className="flex items-center gap-2.5 text-primary">
+                <BookOpen
+                  className="h-5 w-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <h3 className="font-heading text-lg font-bold text-ink">
+                  Madrasah Diniyah &amp; Pengajian
+                </h3>
+              </div>
+              <p className="text-base leading-relaxed text-muted">
+                {unit.curriculum.diniyah}
+              </p>
+            </Card>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 4. Biaya Unit Ini */}
+      <Section surface="surface">
+        <Container className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-5">
+            <SectionHeading
+              eyebrow="Rincian Biaya"
+              title={`Biaya pendidikan ${unit.shortName}`}
+              description="Rincian biaya daftar ulang, syahriyah bulanan, serta estimasi tahun pertama."
+            />
+            <p className="text-sm leading-relaxed text-muted">
+              {SYAHRIYAH_NOTE} Pembayaran daftar ulang dilakukan lunas sesuai
+              ketentuan resmi PSB {ACADEMIC_YEAR}.
+            </p>
+            <ButtonLink href="/psb#biaya" variant="secondary">
+              Bandingkan Biaya Semua Jenjang
+            </ButtonLink>
+          </div>
+
+          <div className="lg:col-span-7">
+            <FeeCard unit={unit} defaultOpen />
+          </div>
+        </Container>
+      </Section>
+
+      {/* 5. Legalitas & Syarat Singkat */}
+      <Section surface="cream">
+        <Container className="grid gap-6 md:grid-cols-2 md:gap-8">
+          <Card className="space-y-4">
+            <div className="flex items-center gap-2.5 text-primary">
+              <FileCheck2
+                className="h-5 w-5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <h2 className="font-heading text-xl font-bold text-ink">
+                Legalitas &amp; Izin Operasional
+              </h2>
+            </div>
+
+            <dl className="space-y-3 text-sm md:text-base">
+              <div>
+                <dt className="font-semibold text-ink">Izin Pesantren</dt>
+                <dd className="text-muted">
+                  {SITE.kemenagPermit} · NSPP {SITE.nspp}
+                </dd>
+              </div>
+              {unit.legalitas.sk && (
+                <div>
+                  <dt className="font-semibold text-ink">SK Operasional Unit</dt>
+                  <dd className="text-muted">{unit.legalitas.sk}</dd>
+                </div>
+              )}
+              {unit.legalitas.dpmptsp && (
+                <div>
+                  <dt className="font-semibold text-ink">Persetujuan Provinsi</dt>
+                  <dd className="text-muted">{unit.legalitas.dpmptsp}</dd>
+                </div>
+              )}
+              {unit.legalitas.npsn && (
+                <div>
+                  <dt className="font-semibold text-ink">NPSN</dt>
+                  <dd className="text-muted">
+                    {unit.legalitas.npsn.verified
+                      ? unit.legalitas.npsn.value
+                      : `${unit.legalitas.npsn.value} (${unit.legalitas.npsn.note})`}
+                  </dd>
+                </div>
+              )}
+              {unit.legalitas.accreditation && (
+                <div>
+                  <dt className="font-semibold text-ink">Akreditasi</dt>
+                  <dd className="text-muted">
+                    {unit.legalitas.accreditation.verified
+                      ? unit.legalitas.accreditation.value
+                      : `${unit.legalitas.accreditation.value} (${unit.legalitas.accreditation.note})`}
+                  </dd>
+                </div>
+              )}
+              {unit.slug === "salaf" && (
+                <div>
+                  <dt className="font-semibold text-ink">Status Program</dt>
+                  <dd className="text-muted">
+                    Pendidikan pesantren salafiyah di bawah naungan{" "}
+                    {SITE.name} (NSPP {SITE.nspp}).
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </Card>
+
+          <Card className="flex flex-col justify-between gap-5">
+            <div className="space-y-4">
+              <h2 className="font-heading text-xl font-bold text-ink">
+                Ringkasan Syarat Pendaftaran
+              </h2>
+              <ul className="space-y-2.5 text-sm md:text-base">
+                {topRequirements.map((item) => (
+                  <li key={item.label} className="flex items-start gap-2.5">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span className="text-ink">{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <ButtonLink href="/psb#syarat" variant="secondary" className="self-start">
+              Lihat Checklist Berkas Lengkap
+            </ButtonLink>
+          </Card>
+        </Container>
+      </Section>
+
+      {/* 6. FAQ & Jenjang Lainnya */}
+      <Section surface="surface">
+        <Container className="space-y-12">
+          <div className="space-y-8">
+            <SectionHeading
+              eyebrow="Tanya Jawab"
+              title="Informasi umum pendaftaran"
+            />
+            <FAQAccordion scope="umum" />
+          </div>
+
+          <div className="space-y-4 border-t border-line pt-10">
+            <h2 className="font-heading text-xl font-bold text-ink">
+              Lihat jenjang pendidikan lainnya
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {otherUnits.map((other) => (
+                <Link
+                  key={other.slug}
+                  href={`/jenjang/${other.slug}`}
+                  className="group flex items-center justify-between gap-4 rounded-[var(--radius-card)] border border-line bg-cream p-5 transition-colors hover:border-primary/40 hover:bg-primary-soft/40"
+                >
+                  <div>
+                    <p className="font-heading text-lg font-bold text-ink group-hover:text-primary">
+                      {other.shortName}
+                    </p>
+                    <p className="text-sm text-muted">{other.levelLabel}</p>
+                  </div>
+                  <ArrowRight
+                    className="h-5 w-5 shrink-0 text-primary"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <ClosingCTA
+        headline={`Siap Daftarkan Ananda ke ${unit.shortName}?`}
+        description="Lihat jadwal gelombang dan persyaratan lengkap di halaman PSB, atau konsultasikan langsung bersama panitia."
+        waMessage={WA_TEMPLATES.byUnit(unit.shortName)}
+      />
+    </main>
+  );
+}
