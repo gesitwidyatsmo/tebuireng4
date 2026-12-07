@@ -1,0 +1,115 @@
+export interface DailyActivity {
+  time: string;
+  activity: string;
+  /** True untuk 8 titik ringkas di timeline Beranda. */
+  isHighlight?: boolean;
+}
+
+export interface ProgramItem {
+  title: string;
+  description: string;
+  category: string;
+}
+
+export const DAILY_SCHEDULE: DailyActivity[] = [
+  {
+    time: "04.00–04.45",
+    activity: "Bangun, sholat tahajud, dan persiapan subuh",
+    isHighlight: true,
+  },
+  { time: "04.45–05.20", activity: "Sholat subuh berjamaah" },
+  {
+    time: "05.20–06.10",
+    activity: "Fasholatan Al-Qur'an & hafalan surat pendek",
+    isHighlight: true,
+  },
+  { time: "06.10–07.00", activity: "Piket harian & persiapan sekolah" },
+  { time: "07.00–07.15", activity: "Sholat dhuha berjamaah" },
+  {
+    time: "07.15–12.15",
+    activity: "KBM sekolah formal (SMPIT, SMAIT) / kegiatan Salaf",
+    isHighlight: true,
+  },
+  { time: "12.15–12.45", activity: "Sholat dhuhur berjamaah" },
+  { time: "12.45–14.30", activity: "Makan siang & istirahat" },
+  {
+    time: "14.30–15.30",
+    activity: "Ekstrakurikuler",
+    isHighlight: true,
+  },
+  { time: "15.30–16.00", activity: "Sholat ashar berjamaah" },
+  {
+    time: "16.00–18.15",
+    activity: "KBM Madrasah Diniyah",
+    isHighlight: true,
+  },
+  { time: "18.15–18.45", activity: "Sholat maghrib berjamaah" },
+  {
+    time: "18.45–19.30",
+    activity: "Sorogan Al-Qur'an",
+    isHighlight: true,
+  },
+  { time: "19.30–19.50", activity: "Sholat isya berjamaah" },
+  { time: "19.50–20.10", activity: "Makan malam" },
+  {
+    time: "20.10–21.00",
+    activity: "Kegiatan malam (bandongan, syawir, ubudiyah)",
+    isHighlight: true,
+  },
+  {
+    time: "21.00–22.00",
+    activity: "Jam belajar (mutholaah)",
+    isHighlight: true,
+  },
+  { time: "22.00–04.00", activity: "Istirahat malam" },
+];
+
+export const WEEKLY_ACTIVITIES: string[] = [
+  "Selasa malam: pembinaan kamar",
+  "Jumat malam: Ta'dib (pembinaan akhlak)",
+  "Jumat malam ba'da isya: sholawatan",
+  "Jumat ba'da subuh: ziarah makam masyayikh",
+  "Jumat pagi: Ro'an (kerja bakti bersama)",
+  "Malam Ahad pertama tiap bulan: Istighosah & Sholawat kubro",
+];
+
+export const ANNUAL_ACTIVITIES: string[] = [
+  "Silaturahmi ke Pondok Pesantren Tebuireng Pusat (Jombang)",
+  "Peringatan Hari Besar Islam (PHBI)",
+  "Peringatan Hari Santri",
+  "Wisuda Akhirussanah",
+  "Wisuda Al-Qur'an",
+];
+
+export const PROGRAMS: ProgramItem[] = [
+  {
+    title: "Madrasah Diniyah",
+    category: "Wajib Semua Jenjang",
+    description:
+      "Pembelajaran ilmu keislaman terstruktur tiap sore (16.00–18.15 WIB): Syari'ah, Aqidah, Akhlak, Bahasa Arab, serta Nahwu-Shorof.",
+  },
+  {
+    title: "Sorogan Al-Qur'an",
+    category: "Pembinaan Bacaan",
+    description:
+      "Setoran bacaan Al-Qur'an secara langsung di hadapan ustadz/ustadzah setiap ba'da Maghrib (18.45–19.30 WIB) serta fasholatan pagi.",
+  },
+  {
+    title: "Bandongan & Syawir",
+    category: "Kajian Kitab",
+    description:
+      "Pengajian kitab secara kolektif (bandongan), diskusi ilmiah santri (syawir), dan praktik ubudiyah setiap malam pukul 20.10–21.00 WIB.",
+  },
+  {
+    title: "Ekstrakurikuler",
+    category: "Pengembangan Minat",
+    description:
+      "Kegiatan pengembangan bakat dan olahraga terjadwal setiap sore pukul 14.30–15.30 WIB di lingkungan pondok.",
+  },
+  {
+    title: "Wisuda Al-Qur'an & Akhirussanah",
+    category: "Agenda Tahunan",
+    description:
+      "Apresiasi capaian belajar santri setiap akhir tahun ajaran bersama wali santri dan tradisi silaturahmi ke Tebuireng Pusat Jombang.",
+  },
+];
