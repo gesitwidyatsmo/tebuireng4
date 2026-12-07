@@ -26,7 +26,7 @@
 - [x] Scaffold Next.js + design tokens
 - [x] Halaman Beranda
 - [x] Halaman Biaya & PPDB
-- [ ] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Kontak
+- [x] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Kontak
 - [ ] Deploy preview Cloudflare Pages
 Detail lengkap: `docs/05-roadmap-tasks.md`.
 

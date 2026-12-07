@@ -19,10 +19,10 @@
 - [x] File data: `site`, `contacts`, `units`, `ppdb`, `fees`, `schedule`, `faq` + helper `lib/`
 - [x] Beranda (section 1–6, 9–12; sembunyikan 7–8 jika data belum ada)
 - [x] Halaman `/psb` (jadwal, biaya, syarat, alur, offline, pindahan, FAQ)
-- [ ] Landing `/jenjang/smpit|smait|salaf`
-- [ ] `/profil` ringkas, `/kontak`
-- [ ] SEO dasar (metadata, OG image, sitemap, robots, JSON-LD)
-- [ ] GA4 + event klik Daftar/WA
+- [x] Landing `/jenjang/smpit|smait|salaf`
+- [x] `/profil` ringkas, `/kontak`
+- [x] SEO dasar (metadata, OG image, sitemap, robots, JSON-LD)
+- [x] GA4 + event klik Daftar/WA
 - [ ] Uji mobile, aksesibilitas, Lighthouse
 - [ ] Deploy preview Cloudflare Pages → review klien → launch (jika DNS siap)
 
@@ -53,3 +53,6 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-07 | Komponen UI dasar, shared (`StatusPSBBadge`, `GeoPattern`, `BrandMark`), & Layout terpasang | Halaman Beranda (`/`) + komponen section & kartu |
 | 2026-12-07 | Halaman Beranda (`/`) selesai (section 1–6, 9–12, JSON-LD `EducationalOrganization`) | Halaman `/psb` (jadwal, biaya, syarat, alur, offline, pindahan, FAQ) |
 | 2026-12-07 | Halaman `/psb` selesai (jadwal, tabel/tab biaya, checklist, rekening, offline, pindahan, FAQPage JSON-LD) | Halaman `/jenjang/[unit]`, `/profil`, `/kontak` |
+| 2026-12-07 | Halaman `/jenjang/[unit]`, `/profil`, `/kontak`, `sitemap.ts`, `robots.ts`, `not-found.tsx` selesai | OG image + GA4 tracking + uji mobile/aksesibilitas + deploy preview Cloudflare Pages |
+| 2026-12-07 | OG image (`1200×630`) + GA4 tracking (`click_daftar_psb`, `click_whatsapp`, `view_biaya`) selesai | Uji mobile (360px), aksesibilitas, & deploy preview via Vercel |
+| 2026-12-08 | Uji browser 360px & 1280px selesai; perbaikan perataan ikon WA, header mobile `BrandMark`, & `opengraph-image.png` | Commit & push ke GitHub untuk preview Vercel + Lighthouse check |

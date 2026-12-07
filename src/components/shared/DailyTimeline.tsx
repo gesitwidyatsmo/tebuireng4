@@ -32,7 +32,7 @@ export function DailyTimeline() {
       <div
         role="tablist"
         aria-label="Pilih jenis jadwal kegiatan santri"
-        className="inline-flex flex-wrap gap-2 rounded-[var(--radius-card)] border border-line bg-surface p-1.5"
+        className="grid w-full grid-cols-3 gap-1 rounded-[var(--radius-card)] border border-line bg-surface p-1.5 sm:inline-flex sm:w-auto sm:gap-1.5"
       >
         {TABS.map((tab) => {
           const Icon = tab.icon;
@@ -47,13 +47,17 @@ export function DailyTimeline() {
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
+                "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--radius-control)] px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 sm:px-4 sm:text-sm",
                 isSelected
                   ? "bg-primary text-white"
                   : "text-muted hover:bg-primary-soft hover:text-primary",
               )}
             >
-              <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+              <Icon
+                className="hidden h-4 w-4 sm:block"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <span>{tab.label}</span>
             </button>
           );
@@ -75,8 +79,8 @@ export function DailyTimeline() {
                     className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-surface"
                     aria-hidden="true"
                   />
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-                    <span className="shrink-0 font-mono text-sm font-semibold text-primary tabular-nums sm:w-32">
+                  <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-4">
+                    <span className="inline-flex w-fit shrink-0 rounded-md bg-primary-soft/75 px-2.5 py-0.5 font-mono text-xs font-semibold text-primary tabular-nums sm:w-36 sm:justify-center sm:text-sm">
                       {item.time} WIB
                     </span>
                     <span className="text-base text-ink">{item.activity}</span>
@@ -87,13 +91,14 @@ export function DailyTimeline() {
           </Card>
 
           <Button
-            variant="ghost"
+            variant="secondary"
             size="sm"
             onClick={() => setShowAllDaily((prev) => !prev)}
+            className="w-full py-2.5 sm:w-auto"
           >
             {showAllDaily
               ? "Tampilkan 8 titik ringkas"
-              : `Lihat jadwal harian lengkap (${DAILY_SCHEDULE.length} kegiatan)`}
+              : `Lihat ${DAILY_SCHEDULE.length} kegiatan harian`}
           </Button>
         </div>
       )}

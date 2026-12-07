@@ -38,7 +38,7 @@ export function BrandMark({
           <circle cx="12" cy="12" r="2.2" fill="currentColor" />
         </svg>
       </span>
-      <span className="flex flex-col leading-tight">
+      <span className="flex flex-col leading-tight whitespace-nowrap">
         <span
           className={cn(
             "font-heading text-base font-extrabold tracking-tight",
@@ -54,7 +54,8 @@ export function BrandMark({
               isLight ? "text-white/75" : "text-muted",
             )}
           >
-            Al-Ishlah · Indragiri Hulu
+            Al-Ishlah
+            <span className="hidden sm:inline"> &middot; Indragiri Hulu</span>
           </span>
         )}
       </span>

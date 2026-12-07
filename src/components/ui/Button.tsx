@@ -99,7 +99,7 @@ export function ButtonLink({
         className={classes}
         {...props}
       >
-        <span>{children}</span>
+        {children}
         {!hideExternalIcon && (
           <ArrowUpRight
             className="h-4 w-4 shrink-0"

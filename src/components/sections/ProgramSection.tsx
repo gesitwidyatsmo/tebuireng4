@@ -15,7 +15,11 @@ export function ProgramSection() {
           description="Kegiatan inti santri di luar jam sekolah formal yang membiasakan adab, kedisiplinan, dan keilmuan."
         />
 
-        <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+        <p className="text-xs font-medium text-muted md:hidden">
+          Geser ke samping untuk melihat program lainnya &rarr;
+        </p>
+
+        <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {PROGRAMS.map((program) => (
             <Card
               key={program.title}
