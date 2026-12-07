@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -22,11 +23,21 @@ export function UnitCard({ unit }: UnitCardProps) {
           </span>
         </div>
 
-        <div className="space-y-2">
-          <h3 className="font-heading text-xl font-bold text-ink md:text-2xl">
-            {unit.shortName}
-          </h3>
-          <p className="text-base leading-relaxed text-muted">{unit.summary}</p>
+        <div className="flex items-start justify-between gap-3">
+          <div className="space-y-2">
+            <h3 className="font-heading text-xl font-bold text-ink md:text-2xl">
+              {unit.shortName}
+            </h3>
+            <p className="text-base leading-relaxed text-muted">{unit.summary}</p>
+          </div>
+          <Image
+            src={unit.logo.src}
+            alt={unit.logo.alt}
+            width={unit.logo.width}
+            height={unit.logo.height}
+            loading="lazy"
+            className="h-12 w-auto shrink-0 object-contain"
+          />
         </div>
 
         <ul className="space-y-2 border-t border-line pt-4">
