@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { PlaceholderImage } from "@/components/shared/PlaceholderImage";
+import { SantriCutout } from "@/components/shared/SantriCutout";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -26,10 +28,30 @@ export function ProgramSection() {
               interactive
               className="flex w-[82vw] max-w-sm shrink-0 snap-start flex-col gap-4 p-0 overflow-hidden md:w-auto md:max-w-none"
             >
-              <PlaceholderImage
-                label={`Foto kegiatan ${program.title}`}
-                aspectClass="aspect-[4/3]"
-              />
+              {program.image ? (
+                program.image.isCutout ? (
+                  <SantriCutout
+                    alt={program.image.alt}
+                    aspectClass="aspect-[4/3]"
+                  />
+                ) : (
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-primary-soft/40">
+                    <Image
+                      src={program.image.src}
+                      alt={program.image.alt}
+                      width={program.image.width}
+                      height={program.image.height}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </div>
+                )
+              ) : (
+                <PlaceholderImage
+                  label={`Foto kegiatan ${program.title}`}
+                  aspectClass="aspect-[4/3]"
+                />
+              )}
               <div className="flex flex-1 flex-col gap-2.5 p-6 pt-2">
                 <div>
                   <Badge variant="primary-soft">{program.category}</Badge>

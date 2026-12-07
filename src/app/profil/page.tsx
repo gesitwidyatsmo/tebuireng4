@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Building2, CheckCircle2, Landmark, ShieldCheck } from "lucide-react";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { ArchFrame } from "@/components/shared/ArchFrame";
-import { PlaceholderImage } from "@/components/shared/PlaceholderImage";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -100,10 +100,16 @@ export default function ProfilPage() {
 
             <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
               <ArchFrame>
-                <PlaceholderImage
-                  label="Dokumentasi peresmian oleh Gus Sholah dan lingkungan Pondok Pesantren Tebuireng 4 Al-Ishlah"
-                  aspectClass="aspect-[4/3]"
-                />
+                <div className="aspect-[16/10] w-full overflow-hidden bg-primary-soft/40">
+                  <Image
+                    src="/images/gedung-kelas.webp"
+                    alt="Gedung ruang kelas tiga lantai dan lapangan olahraga Pondok Pesantren Tebuireng 4 Al-Ishlah"
+                    width={1200}
+                    height={588}
+                    priority
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
               </ArchFrame>
             </div>
           </div>
@@ -133,15 +139,35 @@ export default function ProfilPage() {
           </Card>
 
           <Card className="space-y-4">
-            <div className="flex items-center gap-2.5 text-primary">
-              <ShieldCheck
-                className="h-5 w-5"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <h2 className="font-heading text-xl font-bold text-ink">
-                Legalitas Lembaga
-              </h2>
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-2.5 text-primary">
+                <ShieldCheck
+                  className="h-5 w-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <h2 className="font-heading text-xl font-bold text-ink">
+                  Legalitas Lembaga
+                </h2>
+              </div>
+              <div className="flex shrink-0 items-center gap-2.5">
+                <Image
+                  src="/brand/tebuireng4.webp"
+                  alt="Logo Pondok Pesantren Tebuireng 4 Al-Ishlah"
+                  width={180}
+                  height={243}
+                  loading="lazy"
+                  className="h-11 w-auto object-contain"
+                />
+                <Image
+                  src="/brand/yayasan-al-ishlah.webp"
+                  alt="Logo Yayasan Al-Ishlah Kuala Gading"
+                  width={240}
+                  height={248}
+                  loading="lazy"
+                  className="h-11 w-auto object-contain"
+                />
+              </div>
             </div>
             <dl className="space-y-3 text-sm md:text-base">
               <div>

@@ -56,3 +56,5 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-07 | Halaman `/jenjang/[unit]`, `/profil`, `/kontak`, `sitemap.ts`, `robots.ts`, `not-found.tsx` selesai | OG image + GA4 tracking + uji mobile/aksesibilitas + deploy preview Cloudflare Pages |
 | 2026-12-07 | OG image (`1200×630`) + GA4 tracking (`click_daftar_psb`, `click_whatsapp`, `view_biaya`) selesai | Uji mobile (360px), aksesibilitas, & deploy preview via Vercel |
 | 2026-12-08 | Uji browser 360px & 1280px selesai; perbaikan perataan ikon WA, header mobile `BrandMark`, & `opengraph-image.png` | Commit & push ke GitHub untuk preview Vercel + Lighthouse check |
+| 2026-12-08 | Optimasi & pasang logo resmi pondok, SMPIT, SMAIT, Yayasan Al-Ishlah (`public/brand/*.webp`, `icon.png`, `favicon.ico`) | Commit & push ke GitHub + lengkapi foto dokumentasi & data ⚠️ |
+| 2026-12-08 | Optimasi & pasang 3 foto pondok ke WebP (`hero-santri.webp`, `santri-putri.webp`, `gedung-kelas.webp`) + verifikasi browser | Commit & push ke GitHub untuk update preview Vercel |

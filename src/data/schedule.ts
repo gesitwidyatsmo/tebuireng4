@@ -5,10 +5,19 @@ export interface DailyActivity {
   isHighlight?: boolean;
 }
 
+export interface ProgramImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  isCutout?: boolean;
+}
+
 export interface ProgramItem {
   title: string;
   description: string;
   category: string;
+  image?: ProgramImage;
 }
 
 export const DAILY_SCHEDULE: DailyActivity[] = [
@@ -87,6 +96,12 @@ export const PROGRAMS: ProgramItem[] = [
     category: "Wajib Semua Jenjang",
     description:
       "Pembelajaran ilmu keislaman terstruktur tiap sore (16.00–18.15 WIB): Syari'ah, Aqidah, Akhlak, Bahasa Arab, serta Nahwu-Shorof.",
+    image: {
+      src: "/images/santri-putri.webp",
+      width: 1200,
+      height: 652,
+      alt: "Santri putri mengikuti pembelajaran Al-Qur'an dan kitab di Tebuireng 4 Al-Ishlah",
+    },
   },
   {
     title: "Sorogan Al-Qur'an",
@@ -99,12 +114,25 @@ export const PROGRAMS: ProgramItem[] = [
     category: "Kajian Kitab",
     description:
       "Pengajian kitab secara kolektif (bandongan), diskusi ilmiah santri (syawir), dan praktik ubudiyah setiap malam pukul 20.10–21.00 WIB.",
+    image: {
+      src: "/images/hero-santri.webp",
+      width: 960,
+      height: 858,
+      alt: "Santri berdiskusi mempelajari kitab kuning di Tebuireng 4 Al-Ishlah",
+      isCutout: true,
+    },
   },
   {
     title: "Ekstrakurikuler",
     category: "Pengembangan Minat",
     description:
       "Kegiatan pengembangan bakat dan olahraga terjadwal setiap sore pukul 14.30–15.30 WIB di lingkungan pondok.",
+    image: {
+      src: "/images/gedung-kelas.webp",
+      width: 1200,
+      height: 588,
+      alt: "Lapangan olahraga dan gedung ruang kelas Pondok Pesantren Tebuireng 4 Al-Ishlah",
+    },
   },
   {
     title: "Wisuda Al-Qur'an & Akhirussanah",

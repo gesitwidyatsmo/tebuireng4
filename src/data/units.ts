@@ -6,6 +6,21 @@ export interface VerifiableField {
   note?: string;
 }
 
+export interface UnitLogo {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface UnitImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  isCutout?: boolean;
+}
+
 export interface EducationUnit {
   slug: UnitSlug;
   name: string;
@@ -14,6 +29,8 @@ export interface EducationUnit {
   targetAudience: string;
   tagline: string;
   summary: string;
+  logo: UnitLogo;
+  heroImage: UnitImage;
   focus: string[];
   curriculum: {
     formal: string;
@@ -40,6 +57,18 @@ export const UNITS: EducationUnit[] = [
       "Pendidikan menengah pertama terpadu dengan Madrasah Diniyah dan pembinaan ibadah harian.",
     summary:
       "Memadukan kurikulum sekolah menengah pertama di bawah Kemendikbud dengan pendidikan Madrasah Diniyah serta pembiasaan hidup berasrama.",
+    logo: {
+      src: "/brand/smpit.webp",
+      width: 180,
+      height: 219,
+      alt: "Logo SMPIT Tebuireng 4 Al-Ishlah",
+    },
+    heroImage: {
+      src: "/images/santri-putri.webp",
+      width: 1200,
+      height: 652,
+      alt: "Santri putri SMPIT Tebuireng 4 Al-Ishlah membaca Al-Qur'an dan kitab",
+    },
     focus: [
       "Kurikulum formal setara SLTP di bawah Kemendikbud",
       "Madrasah Diniyah wajib: Syari'ah, Aqidah, Akhlak, Bahasa Arab, Nahwu-Shorof",
@@ -75,6 +104,18 @@ export const UNITS: EducationUnit[] = [
       "Pendidikan menengah atas berbasis pesantren dengan sanad keilmuan Tebuireng.",
     summary:
       "Menyiapkan santri tingkat atas dengan bekal akademik formal, pendalaman ilmu keislaman di Madrasah Diniyah, dan kematangan akhlak.",
+    logo: {
+      src: "/brand/smait.webp",
+      width: 180,
+      height: 238,
+      alt: "Logo SMAIT Tebuireng 4 Al-Ishlah",
+    },
+    heroImage: {
+      src: "/images/gedung-kelas.webp",
+      width: 1200,
+      height: 588,
+      alt: "Gedung ruang kelas tiga lantai Pondok Pesantren Tebuireng 4 Al-Ishlah",
+    },
     focus: [
       "Kurikulum formal setara SLTA dengan izin resmi Disdik & DPMPTSP Riau",
       "Madrasah Diniyah wajib dan kajian malam (bandongan, syawir, ubudiyah)",
@@ -111,6 +152,19 @@ export const UNITS: EducationUnit[] = [
       "Fokus pendalaman ilmu keagamaan dan kitab kuning meneladani tradisi KH. Hasyim Asy'ari.",
     summary:
       "Program khusus bagi santri yang ingin mondok tanpa mengikuti sekolah formal, berfokus penuh pada tafaqquh fiddin, pengajian kitab kuning, dan Madrasah Diniyah.",
+    logo: {
+      src: "/brand/tebuireng4.webp",
+      width: 180,
+      height: 243,
+      alt: "Logo Pondok Pesantren Tebuireng 4 Al-Ishlah",
+    },
+    heroImage: {
+      src: "/images/hero-santri.webp",
+      width: 960,
+      height: 858,
+      alt: "Santri Tebuireng 4 Al-Ishlah mempelajari kitab kuning",
+      isCutout: true,
+    },
     focus: [
       "Mondok penuh tanpa sekolah formal untuk mendalami ilmu keagamaan",
       "Kajian kitab kuning dan metode sorogan–bandongan khas Tebuireng",

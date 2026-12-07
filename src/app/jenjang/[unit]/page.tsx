@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -15,7 +16,7 @@ import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { ArchFrame } from "@/components/shared/ArchFrame";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { FeeCard } from "@/components/shared/FeeCard";
-import { PlaceholderImage } from "@/components/shared/PlaceholderImage";
+import { SantriCutout } from "@/components/shared/SantriCutout";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -132,9 +133,19 @@ export default async function UnitDetailPage({
 
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <Badge variant="primary-soft">{unit.levelLabel}</Badge>
-                <Badge variant="neutral">{unit.targetAudience}</Badge>
+              <div className="flex flex-wrap items-center gap-3">
+                <Image
+                  src={unit.logo.src}
+                  alt={unit.logo.alt}
+                  width={unit.logo.width}
+                  height={unit.logo.height}
+                  priority
+                  className="h-14 w-auto shrink-0 object-contain"
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="primary-soft">{unit.levelLabel}</Badge>
+                  <Badge variant="neutral">{unit.targetAudience}</Badge>
+                </div>
               </div>
 
               <h1 className="font-heading text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.1] font-extrabold tracking-tight text-ink">
@@ -166,10 +177,24 @@ export default async function UnitDetailPage({
 
             <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
               <ArchFrame>
-                <PlaceholderImage
-                  label={`Foto kegiatan santri ${unit.name}`}
-                  aspectClass="aspect-[4/3]"
-                />
+                {unit.heroImage.isCutout ? (
+                  <SantriCutout
+                    alt={unit.heroImage.alt}
+                    aspectClass="aspect-[4/3]"
+                    priority
+                  />
+                ) : (
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-primary-soft/40">
+                    <Image
+                      src={unit.heroImage.src}
+                      alt={unit.heroImage.alt}
+                      width={unit.heroImage.width}
+                      height={unit.heroImage.height}
+                      priority
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </div>
+                )}
               </ArchFrame>
             </div>
           </div>

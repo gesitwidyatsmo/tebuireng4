@@ -1,5 +1,5 @@
 import { ArchFrame } from "@/components/shared/ArchFrame";
-import { PlaceholderImage } from "@/components/shared/PlaceholderImage";
+import { SantriCutout } from "@/components/shared/SantriCutout";
 import { StatusPSBBadge } from "@/components/shared/StatusPSBBadge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -39,9 +39,10 @@ export function Hero() {
 
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <ArchFrame>
-              <PlaceholderImage
-                label="Kegiatan santri mengaji dan suasana Pondok Pesantren Tebuireng 4 Al-Ishlah"
-                aspectClass="aspect-[4/5] md:aspect-[4/4]"
+              <SantriCutout
+                alt="Santri Pondok Pesantren Tebuireng 4 Al-Ishlah mengaji bersama"
+                aspectClass="aspect-[4/4] md:aspect-[4/4]"
+                priority
               />
             </ArchFrame>
           </div>
