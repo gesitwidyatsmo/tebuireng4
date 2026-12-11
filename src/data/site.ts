@@ -162,3 +162,54 @@ export const CLOSING_CTA_COPY = {
   primaryCtaLabel: "Daftar Sekarang",
   secondaryCtaLabel: "Tanya Panitia via WhatsApp",
 } as const;
+
+export const VISI_MISI = {
+  visi: "Mencetak insan religius yang cerdas, berakhlak mulia, berbudaya, mandiri, dan kompetitif.",
+  misi: [
+    "Mendidik santri agar memiliki kemantapan akidah dan syari'ah Islam, kedalaman spiritual, keluasan ilmu dan keterampilan, serta keluhuran budi pekerti.",
+    "Mengembangkan ilmu pengetahuan dan teknologi, serta kesenian yang bernafaskan Islami.",
+    "Memberikan pelayanan terbaik dan keteladanan atas dasar nilai-nilai Islam yang inklusif dan humanis.",
+    "Mengembangkan manajemen pesantren terpadu di level nasional maupun internasional.",
+    "Mengembangkan kemitraan dengan institusi lain baik regional maupun internasional.",
+  ],
+  tujuan: [
+    "Mencerdaskan kehidupan bermasyarakat melalui pembinaan dan pendidikan keterpaduan.",
+    "Mendidik dan membina masyarakat untuk menjadi manusia yang beriman–taqwa dan berbudi pekerti luhur dengan berbekal keterampilan serta penguasaan IPTEK, sehingga mampu mengemban amanat dalam membangun kepribadian diri, masyarakat, bangsa, dan negara berlandaskan nilai-nilai Ahlussunnah wal Jamaah.",
+  ],
+} as const;
+
+export const FOUNDING_HISTORY = {
+  lead: "Pondok Pesantren Tebuireng 4 Al-Ishlah lahir pada 2014 melalui kerja sama Yayasan Hasyim Asy'ari (Pesantren Tebuireng Jombang) dan Yayasan Al-Ishlah Kuala Gading, berangkat dari cita-cita masyarakat Desa Kuala Gading yang disambut langsung oleh Pesantren Tebuireng Pusat.",
+  milestones: [
+    {
+      date: "Awal 2014",
+      title: "Gagasan Pemuka Agama & Lahan Desa 2 Hektar",
+      description:
+        "Berawal dari cita-cita pemuka agama Desa Kuala Gading, H. Sobirin, yang disampaikan oleh guru ngaji Ust. Arwani kepada Ust. Subhan dan Pengasuh Tebuireng 3 KH. Mas'ud Hasan Bisri. Pemerintah Desa Kuala Gading menyetujui dan menghibahkan lahan desa seluas 2 hektar.",
+    },
+    {
+      date: "6 Mei 2014",
+      title: "Survei Lokasi oleh Gus Sholah & Tebuireng Pusat",
+      description:
+        "Setelah survei awal Rektor Ma'had Aly Hasyim Asy'ari H. Nur Hannan, Lc. dan pengurus Yayasan Hasyim Asy'ari Gus Toha, Pengasuh Pesantren Tebuireng ke-7 KH. Salahuddin Wahid (Gus Sholah) meninjau langsung lokasi dan disambut Bupati Indragiri Hulu H. Yopi Arianto, SE beserta jajaran.",
+    },
+    {
+      date: "Pertengahan 2014",
+      title: "Gotong Royong Warga Kuala Gading & Pemkab Inhu",
+      description:
+        "Kepala Desa Kuala Gading Bpk. Wahyu Diantoro menginisiasi gerakan bersama warga menyisihkan biaya setara satu bungkus rokok (Rp 13.000/KK) satu hari setiap bulan hingga terhimpun Rp 300.000.000, didukung bantuan Pemerintah Kabupaten Indragiri Hulu untuk pembangunan pondok.",
+    },
+    {
+      date: "22–24 Juni 2014",
+      title: "Santri Angkatan Pertama Mulai Mukim",
+      description:
+        "Angkatan perdana dibuka dengan 45 santri mukim (25 putra dan 20 putri) yang dibimbing Ust. Subhan mulai 22 Juni 2014, disusul kedatangan tenaga pengajar dari Pesantren Tebuireng Pusat Jombang pada 24 Juni 2014.",
+    },
+    {
+      date: "20 Agustus 2014",
+      title: "Peresmian Resmi Cabang ke-4 Pesantren Tebuireng",
+      description:
+        "Pondok Pesantren Tebuireng 4 Al-Ishlah diresmikan secara langsung oleh Ir. KH. Salahuddin Wahid (Gus Sholah) dan dihadiri Bupati Indragiri Hulu, menjadi tonggak berdirinya cabang ke-4 Pesantren Tebuireng.",
+    },
+  ],
+} as const;

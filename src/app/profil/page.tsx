@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Building2, CheckCircle2, Landmark, ShieldCheck } from "lucide-react";
+import { Building2, CheckCircle2, Compass, Landmark, ShieldCheck } from "lucide-react";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { ArchFrame } from "@/components/shared/ArchFrame";
 import { Badge } from "@/components/ui/Badge";
@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { FACILITIES, SITE, WHY_US_ITEMS } from "@/data/site";
+import { FACILITIES, FOUNDING_HISTORY, SITE, VISI_MISI, WHY_US_ITEMS } from "@/data/site";
 import { UNITS } from "@/data/units";
 import { formatTanggalID } from "@/lib/ppdb";
 
@@ -190,13 +190,133 @@ export default function ProfilPage() {
         </Container>
       </Section>
 
-      {/* 3. Pilar Pengasuhan & Unit */}
+      {/* 3. Sejarah Berdirinya Pondok */}
+      <Section id="sejarah" surface="cream">
+        <Container className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-6 lg:sticky lg:top-24 lg:col-span-5">
+            <SectionHeading
+              eyebrow="Sejarah Berdirinya"
+              title="Lahir dari gotong royong masyarakat Kuala Gading dan Tebuireng Pusat"
+              description={FOUNDING_HISTORY.lead}
+            />
+
+            <div className="grid grid-cols-3 gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4">
+              <div>
+                <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
+                  2 Ha
+                </p>
+                <p className="text-xs text-muted">Hibah lahan desa</p>
+              </div>
+              <div>
+                <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
+                  45
+                </p>
+                <p className="text-xs text-muted">Santri perdana 2014</p>
+              </div>
+              <div>
+                <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
+                  2014
+                </p>
+                <p className="text-xs text-muted">Diresmikan Gus Sholah</p>
+              </div>
+            </div>
+          </div>
+
+          <Card className="p-6 md:p-8 lg:col-span-7">
+            <ol className="relative space-y-6 border-l-2 border-primary-soft pl-6">
+              {FOUNDING_HISTORY.milestones.map((item) => (
+                <li key={item.date} className="relative space-y-1.5">
+                  <span
+                    className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-surface"
+                    aria-hidden="true"
+                  />
+                  <span className="inline-flex rounded-md bg-primary-soft/80 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                    {item.date}
+                  </span>
+                  <h3 className="font-heading text-lg font-bold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="text-base leading-relaxed text-muted">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </Container>
+      </Section>
+
+      {/* 4. Visi, Misi & Tujuan */}
+      <Section id="visi-misi" surface="surface">
+        <Container className="space-y-10">
+          <SectionHeading
+            eyebrow="Visi & Misi"
+            title="Arah pendidikan Pondok Pesantren Tebuireng 4 Al-Ishlah"
+          />
+
+          <Card className="border-primary/25 bg-primary-soft/50 p-6 md:p-8">
+            <div className="flex items-start gap-3">
+              <Compass
+                className="mt-1 h-6 w-6 shrink-0 text-primary"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <div className="space-y-2">
+                <p className="text-xs font-semibold tracking-widest text-primary uppercase">
+                  Visi Pondok
+                </p>
+                <p className="font-heading text-xl leading-snug font-bold text-ink md:text-2xl">
+                  &ldquo;{VISI_MISI.visi}&rdquo;
+                </p>
+              </div>
+            </div>
+          </Card>
+
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <Card className="space-y-4 lg:col-span-7">
+              <h3 className="font-heading text-lg font-bold text-ink md:text-xl">
+                Misi Pondok
+              </h3>
+              <ol className="space-y-3 text-base leading-relaxed text-ink">
+                {VISI_MISI.misi.map((item, idx) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white tabular-nums">
+                      {idx + 1}
+                    </span>
+                    <span className="text-muted">{item}</span>
+                  </li>
+                ))}
+              </ol>
+            </Card>
+
+            <Card className="space-y-4 lg:col-span-5">
+              <h3 className="font-heading text-lg font-bold text-ink md:text-xl">
+                Maksud &amp; Tujuan
+              </h3>
+              <ul className="space-y-3 text-base leading-relaxed text-muted">
+                {VISI_MISI.tujuan.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <CheckCircle2
+                      className="mt-1 h-4 w-4 shrink-0 text-primary"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </div>
+        </Container>
+      </Section>
+
+      {/* 5. Pilar Pengasuhan & Unit */}
       <Section surface="cream">
         <Container className="space-y-10">
           <SectionHeading
             eyebrow="Pilar Pendidikan"
             title="Prinsip pengasuhan dan pilihan jenjang"
-            description="Naskah visi-misi resmi serta profil lengkap dewan pengasuh akan dilengkapi pada pembaruan tahap berikutnya bersama dokumen pondok."
+            description="Profil lengkap dewan pengasuh serta daftar pembina unit akan ditambahkan pada pembaruan tahap berikutnya."
           />
 
           <div className="grid gap-5 md:grid-cols-2">
@@ -232,7 +352,7 @@ export default function ProfilPage() {
         </Container>
       </Section>
 
-      {/* 4. Fasilitas Pondok */}
+      {/* 6. Fasilitas Pondok */}
       <Section surface="surface">
         <Container className="space-y-8">
           <SectionHeading

@@ -10,6 +10,10 @@ Legenda: ✅ terverifikasi dari brosur · ⚠️ perlu konfirmasi klien sebelum 
 - Lokasi: Desa Kuala Gading, Kec. Batang Cenaku, Kab. Indragiri Hulu, Riau.
 - Sekretariat PSB: Kantor PSB, Jl. Perintis No. 03, Desa Kuala Gading.
 - Yayasan: Yayasan Al-Ishlah Kuala Gading.
+- **Visi** *(sumber: `tebuireng.online/tebuireng-iv-al-ishlah-indragiri-hulu-riau/`)*: *"Mencetak insan religius yang cerdas, berakhlak mulia, berbudaya, mandiri, dan kompetitif."*
+- **Misi**: (1) Mendidik santri agar memiliki kemantapan akidah dan syari'ah Islam, kedalaman spiritual, keluasan ilmu dan keterampilan, serta keluhuran budi pekerti; (2) Mengembangkan IPTEK serta kesenian bernafaskan Islami; (3) Memberikan pelayanan terbaik dan keteladanan atas dasar nilai-nilai Islam yang inklusif dan humanis; (4) Mengembangkan manajemen pesantren terpadu di level nasional maupun internasional; (5) Mengembangkan kemitraan dengan institusi lain baik regional maupun internasional.
+- **Sejarah Berdirinya** *(sumber: `tebuireng.online/tebuireng-iv-al-ishlah-indragiri-hulu-riau/`)*: kerja sama Yayasan Hasyim Asy'ari (Jombang) & Yayasan Al-Ishlah Kuala Gading; gagasan H. Sobirin, Ust. Arwani, Ust. Subhan, KH. Mas'ud Hasan Bisri; hibah lahan desa 2 ha; survei KH. Salahuddin Wahid (6 Mei 2014); gerakan gotong royong warga Desa Kuala Gading (Bpk. Wahyu Diantoro) menghimpun Rp 300 jt + dukungan Pemkab Inhu; angkatan perdana 45 santri mukim (25 putra, 20 putri) masuk 22 Juni 2014; peresmian 20 Agustus 2014 oleh Gus Sholah.
+- ⚠️ Angka jumlah santri, jumlah pengajar, dan kondisi bangunan pada artikel `tebuireng.online` tersebut **sudah tidak update** — jangan digunakan.
 
 ## 2. Unit Pendidikan ✅
 | Unit | Keterangan | Legalitas |
