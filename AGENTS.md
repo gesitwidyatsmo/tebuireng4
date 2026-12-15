@@ -27,7 +27,8 @@
 - [x] Halaman Beranda
 - [x] Halaman Biaya & PPDB
 - [x] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Kontak
-- [ ] Deploy preview Cloudflare Pages
+- [x] Deploy preview Vercel (`https://tebuireng4.vercel.app/`) & pembersihan aset mentah `public/`
+- [ ] Uji Lighthouse + konfirmasi data ⚠️ klien + launch domain (`tebuireng4.com`)
 Detail lengkap: `docs/05-roadmap-tasks.md`.
 
 ## 4. Peta Dokumen

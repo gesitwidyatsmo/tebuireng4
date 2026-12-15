@@ -23,8 +23,9 @@
 - [x] `/profil` ringkas, `/kontak`
 - [x] SEO dasar (metadata, OG image, sitemap, robots, JSON-LD)
 - [x] GA4 + event klik Daftar/WA
-- [ ] Uji mobile, aksesibilitas, Lighthouse
-- [ ] Deploy preview Cloudflare Pages → review klien → launch (jika DNS siap)
+- [ ] Uji mobile (Android/iPhone nyata), aksesibilitas (axe/WAVE), & Lighthouse
+- [x] Deploy preview Vercel (`https://tebuireng4.vercel.app/`) & audit browser 360px/1280px
+- [ ] Review klien → launch domain `tebuireng4.com` (Cloudflare Pages / Vercel saat DNS siap)
 
 **Rencana cadangan:** jika aset/data belum siap, rilis minimal **halaman `/psb`** + Beranda ringkas.
 
@@ -60,3 +61,4 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-08 | Optimasi & pasang 3 foto pondok ke WebP (`hero-santri.webp`, `santri-putri.webp`, `gedung-kelas.webp`) + verifikasi browser | Commit & push ke GitHub untuk update preview Vercel |
 | 2026-12-08 | Pasang Visi, Misi (5 poin), & Tujuan resmi Tebuireng 4 dari `tebuireng.online` ke `src/data/site.ts` & `/profil` | Commit & push logo, foto WebP, dan Visi-Misi ke GitHub/Vercel |
 | 2026-12-08 | Tambah linimasa Sejarah Berdirinya Tebuireng 4 (2014) ke `src/data/site.ts` & `/profil` | Commit & push seluruh update terbaru ke GitHub/Vercel |
+| 2026-12-15 | Audit live preview `https://tebuireng4.vercel.app/` (desktop/mobile, rute, GA4 `G-M0W2N0M106`), bersihkan aset mentah `public/foto/`, `public/logo/`, & 5 SVG bawaan Next.js | Commit & push pembersihan `public/`, uji Lighthouse, & tunggu konfirmasi data ⚠️ klien |
