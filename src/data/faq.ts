@@ -27,7 +27,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Kapan jadwal pendaftaran Gelombang I dan Gelombang II?",
     answer:
-      "Gelombang I dibuka 4–30 Januari 2027 (tes masuk 31 Januari 2027, pengumuman 1 Februari 2027). Gelombang II dibuka 3 April–22 Mei 2027 (tes masuk 23 Mei 2027, pengumuman 24 Mei 2027).",
+      "Gelombang I dibuka 4–30 Januari 2027 (tes masuk 31 Januari 2027, pengumuman 1 Februari 2027, daftar ulang 31 Januari–15 Februari 2027). Gelombang II dibuka 3 April–22 Mei 2027 (tes masuk 23 Mei 2027, pengumuman 24 Mei 2027, daftar ulang 23–31 Mei 2027).",
     scope: "umum",
   },
   {

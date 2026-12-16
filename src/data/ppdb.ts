@@ -29,8 +29,8 @@ export const PSB_STATUS_URL = "https://psbtebuireng4.com/status";
 
 /**
  * Jadwal PSB Tahun Ajaran 2027/2028 (format ISO Asia/Jakarta).
- * Tanggal daftar ulang diset null karena masih menunggu konfirmasi panitia
- * (lihat catatan ⚠️ di docs/02-content-data.md §4).
+ * Tanggal daftar ulang mengikuti jadwal brosur PSB 2027/2028 sesuai arahan klien
+ * (Gelombang I: 31 Jan–15 Feb 2027; Gelombang II: 23–31 Mei 2027).
  */
 export const GELOMBANG_LIST: Gelombang[] = [
   {
@@ -40,7 +40,7 @@ export const GELOMBANG_LIST: Gelombang[] = [
     daftarSelesai: "2027-01-30",
     tes: "2027-01-31",
     pengumuman: "2027-02-01",
-    daftarUlang: null,
+    daftarUlang: { mulai: "2027-01-31", selesai: "2027-02-15" },
   },
   {
     id: "gelombang-2",
@@ -49,7 +49,7 @@ export const GELOMBANG_LIST: Gelombang[] = [
     daftarSelesai: "2027-05-22",
     tes: "2027-05-23",
     pengumuman: "2027-05-24",
-    daftarUlang: null,
+    daftarUlang: { mulai: "2027-05-23", selesai: "2027-05-31" },
   },
 ];
 

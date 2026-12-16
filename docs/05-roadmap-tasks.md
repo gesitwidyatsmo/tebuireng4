@@ -62,3 +62,4 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-08 | Pasang Visi, Misi (5 poin), & Tujuan resmi Tebuireng 4 dari `tebuireng.online` ke `src/data/site.ts` & `/profil` | Commit & push logo, foto WebP, dan Visi-Misi ke GitHub/Vercel |
 | 2026-12-08 | Tambah linimasa Sejarah Berdirinya Tebuireng 4 (2014) ke `src/data/site.ts` & `/profil` | Commit & push seluruh update terbaru ke GitHub/Vercel |
 | 2026-12-15 | Audit live preview `https://tebuireng4.vercel.app/` (desktop/mobile, rute, GA4 `G-M0W2N0M106`), bersihkan aset mentah `public/foto/`, `public/logo/`, & 5 SVG bawaan Next.js | Commit & push pembersihan `public/`, uji Lighthouse, & tunggu konfirmasi data ⚠️ klien |
+| 2026-12-16 | Tetapkan jadwal daftar ulang sesuai brosur & konfirmasi klien (Gel. I: 31 Jan–15 Feb 2027, Gel. II: 23–31 Mei 2027) di `src/data/ppdb.ts`, `faq.ts`, & `ScheduleWaves.tsx` | Uji Lighthouse & tunggu konfirmasi sisa data ⚠️ klien |

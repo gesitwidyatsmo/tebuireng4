@@ -58,7 +58,7 @@ Legenda: ✅ terverifikasi dari brosur · ⚠️ perlu konfirmasi klien sebelum 
 | Pendaftaran | 4–30 Jan 2027 ✅ | 3 Apr–22 Mei 2027 ✅ |
 | Tes masuk | 31 Jan 2027 ✅ | 23 Mei 2027 ✅ |
 | Pengumuman | 1 Feb 2027 ✅ | 24 Mei 2027 ✅ |
-| Daftar ulang | ⚠️ brosur "31–15 Feb 2027" (tidak valid) | ⚠️ brosur "23–31 Mei 2027" (mulai sebelum pengumuman) |
+| Daftar ulang | 31 Jan–15 Feb 2027 ✅ *(mengikuti pola brosur atas konfirmasi klien)* | 23–31 Mei 2027 ✅ *(mengikuti brosur atas konfirmasi klien)* |
 
 - Online: setiap hari via https://psbtebuireng4.com/ ✅
 - Offline: Sabtu & Minggu, 08.00–12.00 WIB, Gedung Perpustakaan PP Tebuireng 4 ✅ (bertentangan dengan website PSB lama ⚠️)

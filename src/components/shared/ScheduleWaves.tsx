@@ -93,7 +93,13 @@ export function ScheduleWaves() {
               </div>
               <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
                 <dt className="text-muted">Daftar Ulang</dt>
-                <dd className="font-medium text-muted">
+                <dd
+                  className={
+                    wave.daftarUlang
+                      ? "font-semibold text-ink"
+                      : "font-medium text-muted"
+                  }
+                >
                   {wave.daftarUlang
                     ? formatRentangTanggalID(
                         wave.daftarUlang.mulai,
