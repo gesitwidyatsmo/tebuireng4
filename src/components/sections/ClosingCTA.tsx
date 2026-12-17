@@ -68,7 +68,7 @@ export function ClosingCTA({
               className="w-full sm:w-auto"
             >
               <MessageCircle
-                className="h-5 w-5"
+                className="h-5 w-5 shrink-0"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />

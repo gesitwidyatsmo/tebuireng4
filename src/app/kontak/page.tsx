@@ -86,7 +86,7 @@ export default function KontakPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge variant="primary-soft">WhatsApp Utama PSB</Badge>
                   <span className="text-xs font-medium text-muted">
-                    Informasi &amp; Konfirmasi Pembayaran
+                    Informasi &amp; Konsultasi PSB
                   </span>
                 </div>
 
@@ -106,7 +106,7 @@ export default function KontakPage() {
                   className="w-full sm:w-auto"
                 >
                   <MessageCircle
-                    className="h-5 w-5"
+                    className="h-5 w-5 shrink-0"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
@@ -127,7 +127,7 @@ export default function KontakPage() {
             description="Silakan hubungi salah satu narahubung resmi berikut sesuai kebutuhan informasi."
           />
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {COMMITTEE_CONTACTS.map((person) => (
               <Card
                 key={person.phoneDisplay}
@@ -160,7 +160,7 @@ export default function KontakPage() {
                   className="w-full"
                 >
                   <MessageCircle
-                    className="h-4 w-4"
+                    className="h-4 w-4 shrink-0"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
@@ -174,52 +174,54 @@ export default function KontakPage() {
 
       {/* 3. Alamat, Jam Layanan & Peta */}
       <Section surface="cream">
-        <Container className="grid gap-8 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
-            <SectionHeading
-              eyebrow="Alamat & Layanan Offline"
-              title="Lokasi Pondok Pesantren"
-            />
+        <Container className="space-y-8">
+          <SectionHeading
+            eyebrow="Alamat & Layanan Offline"
+            title="Lokasi Pondok Pesantren"
+          />
 
-            <Card className="space-y-4">
-              <div className="flex items-start gap-3">
-                <MapPin
-                  className="mt-1 h-5 w-5 shrink-0 text-primary"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <div className="space-y-1">
-                  <p className="font-heading text-base font-bold text-ink">
-                    Alamat Pondok
-                  </p>
-                  <p className="text-sm leading-relaxed text-muted md:text-base">
-                    {SITE.address.full}
-                  </p>
-                  <p className="text-sm text-muted">
-                    Sekretariat: {OFFLINE_REGISTRATION.secretariat}
-                  </p>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+            <Card className="flex flex-col justify-between gap-4 lg:col-span-5">
+              <div className="space-y-4">
+                <div className="flex items-start gap-3">
+                  <MapPin
+                    className="mt-1 h-5 w-5 shrink-0 text-primary"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <div className="space-y-1">
+                    <p className="font-heading text-base font-bold text-ink">
+                      Alamat Pondok
+                    </p>
+                    <p className="text-sm leading-relaxed text-muted md:text-base">
+                      {SITE.address.full}
+                    </p>
+                    <p className="text-sm text-muted">
+                      Sekretariat: {OFFLINE_REGISTRATION.secretariat}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex items-start gap-3 border-t border-line pt-4">
-                <Clock
-                  className="mt-1 h-5 w-5 shrink-0 text-primary"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-                <div className="space-y-1">
-                  <p className="font-heading text-base font-bold text-ink">
-                    Jam Layanan Pendaftaran Offline
-                  </p>
-                  <p className="text-sm text-ink md:text-base">
-                    {OFFLINE_REGISTRATION.days}, {OFFLINE_REGISTRATION.hours}
-                  </p>
-                  <p className="text-sm text-muted">
-                    Lokasi: {OFFLINE_REGISTRATION.location}
-                  </p>
-                  <p className="text-xs text-muted">
-                    {OFFLINE_REGISTRATION.note}
-                  </p>
+                <div className="flex items-start gap-3 border-t border-line pt-4">
+                  <Clock
+                    className="mt-1 h-5 w-5 shrink-0 text-primary"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <div className="space-y-1">
+                    <p className="font-heading text-base font-bold text-ink">
+                      Jam Layanan Pendaftaran Offline
+                    </p>
+                    <p className="text-sm text-ink md:text-base">
+                      {OFFLINE_REGISTRATION.days}, {OFFLINE_REGISTRATION.hours}
+                    </p>
+                    <p className="text-sm text-muted">
+                      Lokasi: {OFFLINE_REGISTRATION.location}
+                    </p>
+                    <p className="text-xs text-muted">
+                      {OFFLINE_REGISTRATION.note}
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -231,15 +233,13 @@ export default function KontakPage() {
                   className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                 >
                   <span>Buka Petunjuk Arah di Google Maps</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               </div>
             </Card>
-          </div>
 
-          <div className="lg:col-span-7">
-            <Card className="overflow-hidden p-2">
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-card)-0.375rem)] bg-primary-soft md:aspect-[16/10]">
+            <Card className="overflow-hidden p-2 lg:col-span-7">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-card)-0.375rem)] bg-primary-soft md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[360px]">
                 <iframe
                   title={`Peta lokasi ${SITE.name}`}
                   src={MAPS_EMBED_URL}

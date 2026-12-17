@@ -78,7 +78,7 @@ export function RequirementsChecklist() {
           external
           variant="whatsapp"
         >
-          <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span>Kirim Checklist ke WhatsApp</span>
         </ButtonLink>
       </div>

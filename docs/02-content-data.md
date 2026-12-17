@@ -95,12 +95,12 @@ Website PSB lama juga meminta: email aktif, nomor HP aktif, foto resmi (putri be
 | Nama | Peran | Nomor |
 |---|---|---|
 | Ustadz Alif Muharom | Ketua Panitia | 0852-6439-3799 |
-| Ikhsan Arif Maulana | Bag. Pendaftaran | 0895-30?8-9106 ⚠️ (brosur 3068 / web 3088) |
+| Ikhsan Arif Maulana | Bag. Pendaftaran | 0895-3088-9106 ✅ *(konfirmasi klien: pakai 3088)* |
 | Ustadzah Dhiyah Maharani | Bag. Pendaftaran, konfirmasi bayar | 0851-7305-8418 |
 | Ustadzah Naafi Nur Wasih | Bag. Pendaftaran | 0812-5346-5857 |
 | ❌ 0823-2154-0000 | di halaman syarat PSB lama | jangan dipakai sampai dikonfirmasi |
 
-**Nomor WA resmi website (sementara): 0851-7305-8418** → format link `https://wa.me/6285173058418`. ⚠️ Ganti saat nomor resmi tunggal ditetapkan.
+**Nomor WA resmi/utama website: 0852-6439-3799 (Ustadz Alif Muharom — Ketua Panitia)** → format link `https://wa.me/6285264393799` ✅ *(konfirmasi klien; konfirmasi pembayaran transfer tetap ke Ustadzah Dhiyah Maharani 0851-7305-8418)*.
 Media sosial: Facebook `Tebuirengalishlah` · Instagram `psb_tebuireng4` · TikTok `@tebuireng.alishlah` · YouTube `@tebuireng4al-ishlah393` ⚠️(cek akun resmi pondok vs akun PSB).
 
 ## 7. Copywriting Utama

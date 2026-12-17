@@ -162,7 +162,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
             variant="whatsapp"
             onClick={onClose}
           >
-            <MessageCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            <MessageCircle className="h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span>Tanya via WhatsApp</span>
           </ButtonLink>
           <ButtonLink href="/psb" variant="primary" onClick={onClose}>

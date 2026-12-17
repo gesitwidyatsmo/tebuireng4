@@ -139,7 +139,7 @@ export default function PsbPage() {
                 </ButtonLink>
                 <ButtonLink href={waLink()} external variant="whatsapp">
                   <MessageCircle
-                    className="h-5 w-5"
+                    className="h-5 w-5 shrink-0"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
@@ -301,7 +301,7 @@ export default function PsbPage() {
                   variant="whatsapp"
                 >
                   <MessageCircle
-                    className="h-4 w-4"
+                    className="h-4 w-4 shrink-0"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />

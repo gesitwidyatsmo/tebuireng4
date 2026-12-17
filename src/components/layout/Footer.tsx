@@ -125,7 +125,7 @@ export function Footer() {
                     className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
                   >
                     <span>Buka Google Maps</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
               </li>
@@ -144,7 +144,7 @@ export function Footer() {
                   <span>
                     WA {OFFICIAL_WHATSAPP.phoneDisplay} ({OFFICIAL_WHATSAPP.name})
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

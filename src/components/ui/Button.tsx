@@ -25,12 +25,12 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  md: "min-h-12 px-6 text-base",
-  sm: "min-h-11 px-4 text-sm",
+  md: "min-h-12 px-4 py-2.5 text-[15px] sm:px-6 sm:text-base",
+  sm: "min-h-11 px-3.5 py-2 text-sm sm:px-4",
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] text-center leading-snug transition-colors duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 disabled:pointer-events-none disabled:opacity-50";
 
 interface CommonProps {
   variant?: ButtonVariant;
@@ -90,6 +90,9 @@ export function ButtonLink({
     className,
   );
 
+  const showExternalIcon =
+    external && !hideExternalIcon && variant !== "whatsapp";
+
   if (external) {
     return (
       <a
@@ -100,7 +103,7 @@ export function ButtonLink({
         {...props}
       >
         {children}
-        {!hideExternalIcon && (
+        {showExternalIcon && (
           <ArrowUpRight
             className="h-4 w-4 shrink-0"
             strokeWidth={1.75}

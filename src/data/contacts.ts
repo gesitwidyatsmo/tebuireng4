@@ -9,30 +9,35 @@ export interface ContactPerson {
 }
 
 /**
- * Nomor WhatsApp utama website (sementara menggunakan nomor Ustadzah Dhiyah Maharani
- * sesuai docs/02-content-data.md §6 sampai 1 nomor resmi tunggal ditetapkan klien).
+ * Nomor WhatsApp utama website (Ustadz Alif Muharom — Ketua Panitia PSB)
+ * sesuai konfirmasi klien dan docs/02-content-data.md §6.
  */
 export const OFFICIAL_WHATSAPP: ContactPerson = {
-  name: "Ustadzah Dhiyah Maharani",
-  role: "Bag. Pendaftaran & Konfirmasi Pembayaran",
-  phoneDisplay: "0851-7305-8418",
-  waNumber: "6285173058418",
+  name: "Ustadz Alif Muharom",
+  role: "Ketua Panitia PSB",
+  phoneDisplay: "0852-6439-3799",
+  waNumber: "6285264393799",
   isOfficialWebsiteWa: true,
 };
 
 /**
- * Daftar panitia PSB terverifikasi dari brosur 2027/2028.
- * Catatan: nomor yang masih bertanda ⚠️/❌ di docs/02-content-data.md §6
- * tidak dimasukkan ke daftar publik sebelum dikonfirmasi klien.
+ * Daftar panitia PSB terverifikasi dari brosur 2027/2028 dan konfirmasi klien.
+ * Catatan: nomor bertanda ❌ di docs/02-content-data.md §6 tetap tidak ditampilkan.
  */
 export const COMMITTEE_CONTACTS: ContactPerson[] = [
-  {
-    name: "Ustadz Alif Muharom",
-    role: "Ketua Panitia PSB",
-    phoneDisplay: "0852-6439-3799",
-    waNumber: "6285264393799",
-  },
   OFFICIAL_WHATSAPP,
+  {
+    name: "Ikhsan Arif Maulana",
+    role: "Bag. Pendaftaran",
+    phoneDisplay: "0895-3088-9106",
+    waNumber: "6289530889106",
+  },
+  {
+    name: "Ustadzah Dhiyah Maharani",
+    role: "Bag. Pendaftaran & Konfirmasi Pembayaran",
+    phoneDisplay: "0851-7305-8418",
+    waNumber: "6285173058418",
+  },
   {
     name: "Ustadzah Naafi Nur Wasih",
     role: "Bag. Pendaftaran",

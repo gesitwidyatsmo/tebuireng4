@@ -9,7 +9,7 @@
 - [x] Dokumen panduan proyek
 - [ ] **Klien:** kirim brief ke pengelola PSB (tenggat perbaikan 31 Des)
 - [ ] **Klien:** pulihkan akses akun Niagahoster (tebuireng4.com)
-- [ ] **Klien:** konfirmasi data ⚠️ di `02-content-data.md` + tetapkan 1 nomor WA resmi
+- [ ] **Klien:** konfirmasi sisa data ⚠️ di `02-content-data.md` *(nomor WA utama & Ikhsan sudah dikonfirmasi)*
 - [ ] **Klien:** minta logo vektor ke desainer brosur
 
 ## Fase 1 — Website MVP (target sebelum 4 Jan 2027)
@@ -63,3 +63,4 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-08 | Tambah linimasa Sejarah Berdirinya Tebuireng 4 (2014) ke `src/data/site.ts` & `/profil` | Commit & push seluruh update terbaru ke GitHub/Vercel |
 | 2026-12-15 | Audit live preview `https://tebuireng4.vercel.app/` (desktop/mobile, rute, GA4 `G-M0W2N0M106`), bersihkan aset mentah `public/foto/`, `public/logo/`, & 5 SVG bawaan Next.js | Commit & push pembersihan `public/`, uji Lighthouse, & tunggu konfirmasi data ⚠️ klien |
 | 2026-12-16 | Tetapkan jadwal daftar ulang sesuai brosur & konfirmasi klien (Gel. I: 31 Jan–15 Feb 2027, Gel. II: 23–31 Mei 2027) di `src/data/ppdb.ts`, `faq.ts`, & `ScheduleWaves.tsx` | Uji Lighthouse & tunggu konfirmasi sisa data ⚠️ klien |
+| 2026-12-17 | Tetapkan WA utama ke Ustadz Alif Muharom (`0852-6439-3799`), aktifkan kontak Ikhsan (`0895-3088-9106`), & rapikan tombol WhatsApp di mobile 360px (`Button.tsx`, `shrink-0`, hapus ikon `↗` ganda) | Commit/push perubahan & lanjut uji Lighthouse |
