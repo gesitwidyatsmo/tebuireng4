@@ -29,9 +29,18 @@
 
 **Rencana cadangan:** jika aset/data belum siap, rilis minimal **halaman `/psb`** + Beranda ringkas.
 
-## Fase 1b — Penyempurnaan (Jan–Mar 2027)
+## Fase 1b — Penyempurnaan Profil, Opsi A & Persiapan Admin (Des 2026–Mar 2027)
+- [x] **Rebalancing Beranda (Opsi A — Seimbang):**
+  - [x] Pertahankan eyebrow Hero saat ini (`PSB Tahun Ajaran 2027/2028`), namun rapikan konfigurasi Hero agar siap dikendalikan preset (`mode: 'psb' | 'profil'`) oleh Role Admin nantinya
+  - [x] Tambah section ringkas **Profil & Sejarah Pondok** di Beranda (link ke `/profil`)
+  - [x] Ringkas porsi PSB di Beranda menjadi 1 section Info PSB (menggantikan rincian biaya penuh & 4 langkah teknis di Beranda; detail penuh tetap di `/psb`)
+  - [x] Fokuskan FAQ Beranda ke pertanyaan umum pondok & sekolah, serta sesuaikan CTA penutup & `MobileActionBar` agar seimbang
+- [ ] **Halaman Profil & Kepesantrenan:**
+  - [ ] Tambah profil Pengasuh Pondok & Kepala Unit (SMPIT, SMAIT, Salaf) di `/profil` (setelah data diterima)
+  - [x] Bangun `/kepesantrenan` (jadwal lengkap, Madrasah Diniyah, tradisi pesantren, program & fasilitas) *(catatan aturan penjengukan/HP menunggu data klien)*
+  - [x] Bangun `/profil/legalitas` (SK, NPSN, akreditasi per unit, NSPP, izin Kemenag)
+  - [x] Siapkan `/kabar` & `/kabar/[slug]` dengan struktur berita/pengumuman/prestasi/agenda *(prestasi & berita terbaru menunggu data klien)*
 - [ ] Sesi foto & video (shot list di bawah) → ganti semua placeholder
-- [ ] `/kepesantrenan`, `/profil/legalitas`, `/kabar` (+ pilih CMS)
 - [ ] Section Prestasi, Alumni, Testimoni
 - [ ] Evaluasi data GA4 Gelombang I → perbaiki halaman yang lemah
 - [ ] Sinkronkan ulang jadwal/biaya untuk Gelombang II
@@ -40,6 +49,10 @@
 - [ ] Diskusi dengan pengelola PSB berdasarkan `reference/audit_ppdb_dan_redesain.md` §3–§4
 - [ ] Payment gateway (VA BSI/QRIS), WhatsApp Business API, ekspor Dapodik/EMIS
 - [ ] Tombol "Daftar" website dialihkan ke PPDB v2; data biaya/jadwal dipakai bersama
+
+## Fase 3 — Role Admin & Manajemen Konten (Tahap Akhir)
+- [ ] Rancang arsitektur Role Admin (pilih stack: Headless/Git CMS vs Next.js Server + DB/Auth — mis. Supabase/Postgres)
+- [ ] Fitur setting tampilan Hero/Eyebrow (toggle mode `PSB` vs mode `Profil Pondok`, toggle badge PSB), manajemen `/kabar`, prestasi, pengasuh, jadwal & biaya
 
 ## Shot List Foto (1 hari sesi)
 Mengaji/sorogan · bandongan · kelas formal SMPIT & SMAIT · laboratorium · perpustakaan · masjid saat berjamaah · asrama rapi · makan bersama · olahraga/ekskul · pengasuh & asatidz (potret) · gerbang & foto udara pondok · santri putri (jika ada, berjilbab) · 3 video testimoni wali santri (30–60 dtk) · wisuda Al-Qur'an (arsip).
@@ -64,3 +77,8 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-15 | Audit live preview `https://tebuireng4.vercel.app/` (desktop/mobile, rute, GA4 `G-M0W2N0M106`), bersihkan aset mentah `public/foto/`, `public/logo/`, & 5 SVG bawaan Next.js | Commit & push pembersihan `public/`, uji Lighthouse, & tunggu konfirmasi data ⚠️ klien |
 | 2026-12-16 | Tetapkan jadwal daftar ulang sesuai brosur & konfirmasi klien (Gel. I: 31 Jan–15 Feb 2027, Gel. II: 23–31 Mei 2027) di `src/data/ppdb.ts`, `faq.ts`, & `ScheduleWaves.tsx` | Uji Lighthouse & tunggu konfirmasi sisa data ⚠️ klien |
 | 2026-12-17 | Tetapkan WA utama ke Ustadz Alif Muharom (`0852-6439-3799`), aktifkan kontak Ikhsan (`0895-3088-9106`), & rapikan tombol WhatsApp di mobile 360px (`Button.tsx`, `shrink-0`, hapus ikon `↗` ganda) | Commit/push perubahan & lanjut uji Lighthouse |
+| 2026-12-17 | Catat keputusan orientasi website **Opsi A (Seimbang)**, mempertahankan eyebrow Hero saat ini dengan rencana toggle via **Role Admin**, serta roadmap Fase 1b (`AGENTS.md`, `02`, `03`, `04`, `05`) | Eksekusi rebalancing Beranda (Opsi A), halaman `/kepesantrenan` & `/kabar`, atau perancangan skema Role Admin |
+| 2026-12-17 | Selesaikan **Tahap 1 (Opsi A Seimbang)**: tambah `HERO_PRESETS` (`psb`/`profil`), `ProfileSummarySection`, `PpdbSummarySection`, seimbangkan `FAQ`, `CLOSING_CTA_COPY`, & `MobileActionBar`; lolos `eslint` + `next build` (14 halaman statis) | Lanjut Tahap 2 (`/kepesantrenan`, `/profil/legalitas`, `/kabar`) atau Tahap 3 (arsitektur Role Admin), serta commit/push + uji Lighthouse |
+| 2026-12-17 | Selesaikan **Tahap 2 (Profil & Kepesantrenan)**: bangun `/kepesantrenan` & `/profil/legalitas`, perbaiki multi-dropdown `Navbar` (`Profil ▾`, `Jenjang ▾`), tambah menu ke `Footer`, `ScheduleSection`, `/profil`, & `sitemap.ts` | Lanjut Tahap 3 (arsitektur Role Admin), lengkapi `/kabar` & pengasuh saat data klien siap, serta uji Lighthouse |
+| 2026-12-17 | Pindahkan **Role Admin** ke Fase 3 (akhir); bangun `/kabar`, `/kabar/[slug]`, `KabarFilterList`, `KabarPreviewSection` di Beranda, & data awal terverifikasi (`src/data/kabar.ts`); sesuaikan breakpoint menu `Navbar`/`MobileMenu` ke `lg:` | Commit/push perubahan, uji browser + Lighthouse, & tunggu konfirmasi data ⚠️ klien (pengasuh, prestasi, kabar terbaru) |
+| 2026-12-17 | Review browser 11 rute (`360x800` & `1280x800`) + audit Lighthouse lokal; perbaiki `<dl>` di `/psb`, ubah GA4 ke `lazyOnload`, & tambah `scripts/sync-export-rsc.mjs` (`postbuild`) → Accessibility **100**, Best Practices **100**, SEO **100** (LCP mobile `2.5s` / `/psb` `1.2s`, CLS `0`) | Commit/push ke preview Vercel & uji ulang PageSpeed Insights production URL |

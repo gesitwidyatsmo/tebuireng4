@@ -9,7 +9,7 @@ import { PROGRAMS } from "@/data/schedule";
 
 export function ProgramSection() {
   return (
-    <Section id="program" surface="surface">
+    <Section id="program" surface="cream">
       <Container className="space-y-10">
         <SectionHeading
           eyebrow="Program & Kegiatan"

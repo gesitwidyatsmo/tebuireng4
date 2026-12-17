@@ -51,8 +51,9 @@ export function Navbar() {
           </Link>
 
           <nav
+            ref={dropdownRef}
             aria-label="Navigasi utama"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-0.5 lg:flex lg:gap-1"
           >
             {NAV_ITEMS.map((item) => {
               if (item.children && item.children.length > 0) {
@@ -62,11 +63,7 @@ export function Navbar() {
                 );
 
                 return (
-                  <div
-                    key={item.label}
-                    ref={dropdownRef}
-                    className="relative"
-                  >
+                  <div key={item.label} className="relative">
                     <button
                       type="button"
                       aria-expanded={isOpen}
@@ -75,7 +72,7 @@ export function Navbar() {
                         setDesktopDropdown(isOpen ? null : item.label)
                       }
                       className={cn(
-                        "inline-flex min-h-11 items-center gap-1.5 rounded-[var(--radius-control)] px-3.5 text-[15px] font-medium transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
+                        "inline-flex min-h-11 items-center gap-1 rounded-[var(--radius-control)] px-2.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 lg:gap-1.5 lg:px-3.5 lg:text-[15px]",
                         isChildActive ? "text-primary" : "text-ink",
                       )}
                     >
@@ -93,7 +90,7 @@ export function Navbar() {
                     {isOpen && (
                       <div
                         role="menu"
-                        className="absolute left-0 top-full mt-2 w-48 rounded-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card-hover)]"
+                        className="absolute left-0 top-full mt-2 w-52 rounded-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card-hover)]"
                       >
                         {item.children.map((child) => (
                           <Link
@@ -124,8 +121,9 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-3.5 text-[15px] font-medium transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
-                    pathname === item.href
+                    "inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-2.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 xl:px-3.5 xl:text-[15px]",
+                    pathname === item.href ||
+                      (item.href !== "/" && pathname.startsWith(`${item.href}/`))
                       ? "bg-primary-soft text-primary"
                       : "text-ink",
                   )}
@@ -152,7 +150,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(true)}
               aria-label="Buka menu navigasi"
               aria-expanded={mobileOpen}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-line bg-surface text-ink hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] border border-line bg-surface text-ink hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 lg:hidden"
             >
               <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             </button>

@@ -4,18 +4,26 @@ import { StatusPSBBadge } from "@/components/shared/StatusPSBBadge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { HERO_COPY } from "@/data/site";
+import {
+  ACTIVE_HERO_SETTINGS,
+  HERO_COPY,
+  type HeroDisplaySettings,
+} from "@/data/site";
 
-export function Hero() {
+interface HeroProps {
+  settings?: HeroDisplaySettings;
+}
+
+export function Hero({ settings = ACTIVE_HERO_SETTINGS }: HeroProps) {
   return (
     <Section surface="cream" compact className="pt-10 pb-14 md:pt-14 md:pb-20">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-6 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3">
-              <StatusPSBBadge />
+              {settings.showPsbBadge && <StatusPSBBadge />}
               <span className="text-[13px] font-semibold tracking-widest text-primary uppercase">
-                {HERO_COPY.eyebrow}
+                {settings.eyebrowText}
               </span>
             </div>
 
@@ -28,11 +36,11 @@ export function Hero() {
             </p>
 
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
-              <ButtonLink href="/psb" variant="primary">
-                {HERO_COPY.primaryCtaLabel}
+              <ButtonLink href={settings.primaryCta.href} variant="primary">
+                {settings.primaryCta.label}
               </ButtonLink>
-              <ButtonLink href="/psb#biaya" variant="secondary">
-                {HERO_COPY.secondaryCtaLabel}
+              <ButtonLink href={settings.secondaryCta.href} variant="secondary">
+                {settings.secondaryCta.label}
               </ButtonLink>
             </div>
           </div>

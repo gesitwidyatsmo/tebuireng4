@@ -72,6 +72,30 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/kepesantrenan"
+                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                >
+                  Kepesantrenan &amp; Jadwal
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/kabar"
+                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                >
+                  Kabar &amp; Pengumuman
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/profil/legalitas"
+                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                >
+                  Legalitas &amp; Akreditasi
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/psb#biaya"
                   className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >

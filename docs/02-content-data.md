@@ -104,14 +104,23 @@ Website PSB lama juga meminta: email aktif, nomor HP aktif, foto resmi (putri be
 Media sosial: Facebook `Tebuirengalishlah` · Instagram `psb_tebuireng4` · TikTok `@tebuireng.alishlah` · YouTube `@tebuireng4al-ishlah393` ⚠️(cek akun resmi pondok vs akun PSB).
 
 ## 7. Copywriting Utama
-**Hero**
-- Badge: `PSB 2027/2028 · Gelombang I: 4–30 Januari 2027` (dinamis)
+**Hero (mendukung pengaturan mode Admin di tahap lanjut)**
+- **Catatan saat ini:** Eyebrow Hero **tetap dipertahankan seperti sekarang** (`PSB Tahun Ajaran 2027/2028`). Nantinya melalui **Role Admin**, pengelola dapat memilih/menampilkan mode tampilan Hero sesuai kebutuhan musim:
+  1. **Mode PSB Aktif (default saat musim pendaftaran / kondisi saat ini):**
+     - Badge: `PSB 2027/2028 · Gelombang I: 4–30 Januari 2027` (dinamis)
+     - Eyebrow: `PSB Tahun Ajaran 2027/2028`
+     - CTA: opsi mengarah ke `/psb` & `/psb#biaya` atau seimbang dengan `/profil`
+  2. **Mode Profil Pondok (usulan pengaturan Admin di luar musim puncak PSB):**
+     - Badge opsional (dapat di-toggle Admin on/off)
+     - Eyebrow: `Pondok Pesantren · Indragiri Hulu, Riau` (atau `Berdiri Sejak 2014 · Sanad Tebuireng Jombang`)
+     - CTA seimbang: `Kenali Profil Pondok` (`/profil`) · `Program Pendidikan` (`/#jenjang`) atau `Info PSB` (`/psb`)
 - H1 (utama): **Cabang ke-4 Pesantren Tebuireng di Bumi Lancang Kuning.**
 - H1 alternatif (A/B): *Sanad Keilmuan Tebuireng, Bekal Masa Depan Ananda.* · *Ilmu yang Mencerdaskan, Adab yang Menenangkan Hati Orang Tua.*
 - Sub: *SMPIT, SMAIT, dan Salaf dengan Madrasah Diniyah, sorogan, dan pembiasaan ibadah harian — dalam asuhan tradisi Tebuireng Jombang.*
-- CTA: `Daftar Gelombang I` (primer) · `Lihat Biaya Lengkap` (sekunder)
 
-**CTA penutup:** *Ayo Mondok! Amankan tempat Ananda di Gelombang I.* → `Daftar Sekarang` · `Tanya Panitia via WhatsApp`
+**CTA penutup:**
+- **Halaman non-PSB (Beranda, Profil, Kepesantrenan):** arahkan ke pengenalan pondok/konsultasi & informasi PSB secara proporsional (mis. `Kenali Pondok & Konsultasi` / `Info PSB 2027` · `Tanya Panitia via WhatsApp`).
+- **Halaman `/psb`:** *Ayo Mondok! Amankan tempat Ananda di Gelombang I.* → `Isi Formulir Pendaftaran ↗` · `Tanya Panitia via WhatsApp`.
 
 **Pesan WA otomatis:** `Assalamu'alaikum, saya ingin bertanya tentang PSB Tebuireng 4 Al-Ishlah untuk jenjang ___.`
 

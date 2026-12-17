@@ -44,12 +44,16 @@ export const SITE = {
 } as const;
 
 /**
- * Menu navigasi Fase 1: hanya menampilkan route yang sudah aktif di Fase 1
- * agar tidak ada tautan mati. Menu Kepesantrenan, Legalitas, dan Kabar akan
- * ditambahkan pada Fase 1b.
+ * Menu navigasi aktif: mencakup rute profil, jenjang, kepesantrenan, kabar, PSB, & kontak.
  */
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Profil", href: "/profil" },
+  {
+    label: "Profil",
+    children: [
+      { label: "Tentang & Sejarah", href: "/profil" },
+      { label: "Legalitas Lembaga", href: "/profil/legalitas" },
+    ],
+  },
   {
     label: "Jenjang",
     children: [
@@ -58,6 +62,8 @@ export const NAV_ITEMS: NavItem[] = [
       { label: "Salaf", href: "/jenjang/salaf" },
     ],
   },
+  { label: "Kepesantrenan", href: "/kepesantrenan" },
+  { label: "Kabar", href: "/kabar" },
   { label: "Biaya & PSB", href: "/psb" },
   { label: "Kontak", href: "/kontak" },
 ];
@@ -89,13 +95,47 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
 ];
 
+export type HeroDisplayMode = "psb" | "profil";
+
+export interface HeroDisplaySettings {
+  mode: HeroDisplayMode;
+  showPsbBadge: boolean;
+  eyebrowText: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+}
+
+export const HERO_PRESETS: Record<HeroDisplayMode, HeroDisplaySettings> = {
+  psb: {
+    mode: "psb",
+    showPsbBadge: true,
+    eyebrowText: "PSB Tahun Ajaran 2027/2028",
+    primaryCta: { label: "Daftar PSB 2027", href: "/psb" },
+    secondaryCta: { label: "Kenali Profil Pondok", href: "/profil" },
+  },
+  profil: {
+    mode: "profil",
+    showPsbBadge: false,
+    eyebrowText: "Pondok Pesantren · Indragiri Hulu, Riau",
+    primaryCta: { label: "Kenali Profil Pondok", href: "/profil" },
+    secondaryCta: { label: "Program Pendidikan", href: "/#jenjang" },
+  },
+};
+
+/**
+ * Pengaturan tampilan Hero aktif.
+ * Saat ini menggunakan mode 'psb' (eyebrow PSB tetap dipertahankan);
+ * disiapkan untuk dapat diubah melalui Role Admin di tahap selanjutnya.
+ */
+export const ACTIVE_HERO_SETTINGS: HeroDisplaySettings = HERO_PRESETS.psb;
+
 export const HERO_COPY = {
-  eyebrow: "PSB Tahun Ajaran 2027/2028",
+  eyebrow: ACTIVE_HERO_SETTINGS.eyebrowText,
   headline: "Cabang ke-4 Pesantren Tebuireng di Bumi Lancang Kuning.",
   subheadline:
     "SMPIT, SMAIT, dan Salaf dengan Madrasah Diniyah, sorogan, dan pembiasaan ibadah harian — dalam asuhan tradisi Tebuireng Jombang.",
-  primaryCtaLabel: "Daftar PSB 2027",
-  secondaryCtaLabel: "Lihat Biaya Lengkap",
+  primaryCtaLabel: ACTIVE_HERO_SETTINGS.primaryCta.label,
+  secondaryCtaLabel: ACTIVE_HERO_SETTINGS.secondaryCta.label,
 } as const;
 
 export const TRUST_BAR_ITEMS = [
@@ -155,11 +195,11 @@ export const FACILITIES = [
 ] as const;
 
 export const CLOSING_CTA_COPY = {
-  eyebrow: "Penerimaan Santri Baru 2027/2028",
-  headline: "Ayo Mondok! Siapkan Langkah Ananda di Tebuireng 4.",
+  eyebrow: "Pondok Pesantren Tebuireng 4 Al-Ishlah",
+  headline: "Kenali Lebih Dekat Lingkungan Belajar & Pengasuhan Santri.",
   description:
-    "Pelajari rincian biaya dan jadwal gelombang secara terbuka, atau konsultasikan pilihan jenjang bersama panitia melalui WhatsApp.",
-  primaryCtaLabel: "Daftar Sekarang",
+    "Kunjungi pondok pada jam layanan, pelajari pilihan jenjang serta informasi PSB 2027/2028, atau konsultasikan langsung bersama pengurus via WhatsApp.",
+  primaryCtaLabel: "Info PSB 2027",
   secondaryCtaLabel: "Tanya Panitia via WhatsApp",
 } as const;
 

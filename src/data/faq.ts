@@ -19,10 +19,22 @@ export const FAQ_ITEMS: FaqItem[] = [
     scope: "umum",
   },
   {
+    question: "Bagaimana keseharian santri dan pembinaan ibadah di asrama?",
+    answer:
+      "Aktivitas santri dimulai pukul 04.00 dengan sholat tahajud dan subuh berjamaah, dilanjutkan fasholatan Al-Qur'an, sholat dhuha, KBM sekolah formal, Madrasah Diniyah sore, sorogan Al-Qur'an, serta bandongan/syawir dan mutholaah malam hingga pukul 22.00.",
+    scope: "umum",
+  },
+  {
+    question: "Apa saja fasilitas yang tersedia untuk menunjang kegiatan santri?",
+    answer:
+      "Pondok menyediakan asrama santri, masjid, ruang kelas formal dan diniyah, laboratorium, perpustakaan, lapangan olahraga, serta konsumsi makan 3 kali sehari.",
+    scope: "umum",
+  },
+  {
     question: "Bagaimana cara mendaftar PSB 2027/2028 secara online?",
     answer:
       "Ayah/Bunda dapat mengisi formulir melalui portal resmi psbtebuireng4.com/formulir, kemudian mentransfer biaya pendaftaran Rp 180.000 ke rekening BSI 7266673517 a.n. Yayasan Al Ishlah Kuala Gading dan mengirim bukti transfer ke WhatsApp 0851-7305-8418 (Ustadzah Dhiyah Maharani).",
-    scope: "umum",
+    scope: "psb",
   },
   {
     question: "Kapan jadwal pendaftaran Gelombang I dan Gelombang II?",
@@ -34,7 +46,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: "Apakah pendaftaran bisa dilakukan secara langsung (offline)?",
     answer:
       "Bisa. Layanan pendaftaran offline dibuka setiap hari Sabtu & Minggu pukul 08.00–12.00 WIB di Gedung Perpustakaan PP Tebuireng 4. Mohon konfirmasi kedatangan terlebih dahulu melalui WhatsApp panitia.",
-    scope: "umum",
+    scope: "psb",
   },
   {
     question: "Apakah biaya daftar ulang bisa diangsur atau dikembalikan jika batal?",

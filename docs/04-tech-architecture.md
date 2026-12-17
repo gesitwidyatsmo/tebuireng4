@@ -7,8 +7,8 @@
 | Styling | **Tailwind CSS v4** (token di `globals.css` via `@theme`, lihat `01-design-system.md`) |
 | Ikon | `lucide-react` |
 | Font | `next/font/google`: Plus Jakarta Sans, Inter, Noto Naskh Arabic |
-| Konten statis | Data TypeScript di `src/data/`; berita fase 2 via MDX atau CMS (Keystatic/Sanity/Decap — diputuskan nanti) |
-| Build | `output: 'export'` (static) — `images: { unoptimized: true }` atau loader statis; siapkan gambar WebP/AVIF sendiri |
+| Konten statis | Data TypeScript di `src/data/`; tahap lanjut dengan **Role Admin** (pilihan: Git/Headless CMS + rebuild statis, atau migrasi parsial ke server/SSR + Database + Auth — diputuskan sebelum implementasi Admin) |
+| Build | `output: 'export'` (static) pada fase awal — `images: { unoptimized: true }` atau loader statis; siapkan gambar WebP/AVIF sendiri *(catatan: jika `/admin` dibangun langsung di aplikasi Next.js dengan runtime DB, perlu evaluasi melepas `output: 'export'` atau memisahkan admin API/CMS)* |
 | Hosting | **Cloudflare Pages** (preview per branch); DNS `tebuireng4.com` dipindah saat launch |
 | Analytics | GA4 (+ Meta Pixel opsional) — event `click_daftar_psb`, `click_whatsapp`, `view_biaya` |
 | Package manager | `npm` (konsisten, commit `package-lock.json`) |
@@ -70,6 +70,15 @@ export const BIAYA_PENDAFTARAN = 180_000;
 export interface Gelombang { nama: string; daftarMulai: string; daftarSelesai: string; tes: string; pengumuman: string; daftarUlang?: { mulai: string; selesai: string } | null; }
 export const PSB_FORM_URL = 'https://psbtebuireng4.com/formulir';
 export const PSB_STATUS_URL = 'https://psbtebuireng4.com/status';
+
+// Rencana struktur pengaturan tampilan Hero untuk Role Admin (src/data/site.ts -> nantinya dapat di-override dari CMS/DB)
+export type HeroDisplayMode = 'psb' | 'profil';
+export interface HeroDisplaySettings {
+  mode: HeroDisplayMode;          // 'psb' (default saat ini) vs 'profil' (usulan profil pondok)
+  showPsbBadge: boolean;          // toggle StatusPSBBadge
+  eyebrowText: string;            // contoh: "PSB Tahun Ajaran 2027/2028" vs "Pondok Pesantren · Indragiri Hulu, Riau"
+  primaryCtaMode: 'psb' | 'profil';
+}
 ```
 Aturan:
 - **Total biaya dihitung** dari `FEE_ITEMS`. Jika ≠ `BROCHURE_TOTAL`, `console.warn` saat build (jangan diam-diam).

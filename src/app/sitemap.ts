@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { KABAR_ITEMS } from "@/data/kabar";
 import { SITE } from "@/data/site";
 import { UNITS } from "@/data/units";
 
@@ -9,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE.url}/jenjang/${unit.slug}`,
     changeFrequency: "monthly",
     priority: 0.85,
+  }));
+
+  const kabarRoutes: MetadataRoute.Sitemap = KABAR_ITEMS.map((item) => ({
+    url: `${SITE.url}/kabar/${item.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.65,
   }));
 
   return [
@@ -28,6 +35,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.75,
     },
+    {
+      url: `${SITE.url}/profil/legalitas`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE.url}/kepesantrenan`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE.url}/kabar`,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    },
+    ...kabarRoutes,
     {
       url: `${SITE.url}/kontak`,
       changeFrequency: "monthly",

@@ -325,36 +325,36 @@ export default function PsbPage() {
               <h2 className="font-heading text-2xl font-bold text-ink">
                 Pendaftaran Offline
               </h2>
-              <dl className="space-y-3 text-sm md:text-base">
-                <div className="flex items-start gap-2.5">
+              <ul className="space-y-3 text-sm md:text-base">
+                <li className="flex items-start gap-2.5">
                   <Clock
                     className="mt-1 h-4 w-4 shrink-0 text-primary"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <div>
-                    <dt className="font-semibold text-ink">
+                    <p className="font-semibold text-ink">
                       {OFFLINE_REGISTRATION.days}
-                    </dt>
-                    <dd className="text-muted">{OFFLINE_REGISTRATION.hours}</dd>
+                    </p>
+                    <p className="text-muted">{OFFLINE_REGISTRATION.hours}</p>
                   </div>
-                </div>
-                <div className="flex items-start gap-2.5">
+                </li>
+                <li className="flex items-start gap-2.5">
                   <MapPin
                     className="mt-1 h-4 w-4 shrink-0 text-primary"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
                   <div>
-                    <dt className="font-semibold text-ink">
+                    <p className="font-semibold text-ink">
                       {OFFLINE_REGISTRATION.location}
-                    </dt>
-                    <dd className="text-muted">
+                    </p>
+                    <p className="text-muted">
                       {OFFLINE_REGISTRATION.secretariat}
-                    </dd>
+                    </p>
                   </div>
-                </div>
-              </dl>
+                </li>
+              </ul>
               <p className="rounded-[var(--radius-control)] bg-cream p-3.5 text-sm text-muted">
                 {OFFLINE_REGISTRATION.note}
               </p>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { FaqSection } from "@/components/sections/FaqSection";
-import { FeeSection } from "@/components/sections/FeeSection";
 import { Hero } from "@/components/sections/Hero";
+import { KabarPreviewSection } from "@/components/sections/KabarPreviewSection";
+import { PpdbSummarySection } from "@/components/sections/PpdbSummarySection";
+import { ProfileSummarySection } from "@/components/sections/ProfileSummarySection";
 import { ProgramSection } from "@/components/sections/ProgramSection";
 import { ScheduleSection } from "@/components/sections/ScheduleSection";
-import { StepFlowSection } from "@/components/sections/StepFlowSection";
 import { TrustBar } from "@/components/sections/TrustBar";
 import { UnitCardsSection } from "@/components/sections/UnitCardsSection";
 import { WhyUs } from "@/components/sections/WhyUs";
@@ -59,12 +60,13 @@ export default function HomePage() {
       />
       <Hero />
       <TrustBar />
+      <ProfileSummarySection />
       <UnitCardsSection />
       <WhyUs />
       <ScheduleSection />
       <ProgramSection />
-      <FeeSection />
-      <StepFlowSection />
+      <KabarPreviewSection />
+      <PpdbSummarySection />
       <FaqSection />
       <ClosingCTA />
     </main>

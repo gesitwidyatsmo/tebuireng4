@@ -186,6 +186,16 @@ export default function ProfilPage() {
                 <dd className="text-muted">{SITE.yayasan}</dd>
               </div>
             </dl>
+
+            <div className="border-t border-line pt-4">
+              <Link
+                href="/profil/legalitas"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+              >
+                <span>Lihat legalitas, NPSN &amp; akreditasi tiap unit</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
           </Card>
         </Container>
       </Section>

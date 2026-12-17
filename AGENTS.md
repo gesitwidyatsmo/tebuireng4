@@ -7,28 +7,32 @@
 |---|---|
 | Klien | Pondok Pesantren Tebuireng 4 Al-Ishlah — Kuala Gading, Batang Cenaku, Indragiri Hulu, Riau |
 | Unit | **SMPIT**, **SMAIT**, **Salaf** (+ Madrasah Diniyah untuk semua santri — bukan pilihan daftar) |
-| Tujuan | (1) Menaikkan pendaftar PSB/PPDB online, (2) citra modern & terpercaya |
-| Audiens | Orang tua kelas menengah (mayoritas via HP, sering dari link WhatsApp) & calon santri |
+| Tujuan | (1) Website resmi profil pondok & sekolah yang modern dan terpercaya sepanjang tahun, (2) menaikkan pendaftar PSB/PPDB online secara proporsional |
+| Audiens | Orang tua kelas menengah (mayoritas via HP, sering dari link WhatsApp), wali santri, & calon santri |
 | Domain | `tebuireng4.com` (website utama, akan diganti) · `psbtebuireng4.com` (sistem PSB lama, dipegang pihak lain) |
 | Bahasa situs | Bahasa Indonesia (istilah pesantren boleh: syahriyah, sorogan, ro'an, musyrif, dll.) |
 
 ## 2. Keputusan yang Sudah Final
 1. **Bangun website baru dulu**, sistem PSB **tetap pakai yang lama** (`psbtebuireng4.com`). Tombol "Daftar" → link keluar ke `https://psbtebuireng4.com/formulir?utm_source=website&utm_medium=cta`.
 2. Rancangan **PPDB v2 disimpan** untuk dibangun setelah PSB 2027 selesai → `docs/reference/audit_ppdb_dan_redesain.md` §3–§4.
-3. **Biaya ditampilkan terbuka** di website.
-4. Stack: **Next.js (App Router) + TypeScript + Tailwind CSS v4**, **static export** di awal, deploy **Cloudflare Pages** (bukan hosting Niagahoster lama — PHP 5.6/shared hosting).
-5. **Satu sumber data**: jadwal, biaya, syarat, kontak hanya di `src/data/*.ts`. Dilarang menulis angka biaya/tanggal langsung di komponen.
-6. Aset foto **belum ada** → pakai placeholder dengan rasio terkunci; mudah diganti nanti.
+3. **Orientasi Website Utama — Opsi A (Seimbang)**: Beranda diposisikan sebagai **profil resmi pondok & sekolah** (profil singkat, sejarah & sanad, jenjang pendidikan, keseharian santri, program/ekskul, fasilitas), sedangkan PSB muncul secara proporsional sebagai **1 section ringkas** (jadwal gelombang + CTA ke `/psb`) dan di navigasi. Detail lengkap PSB terpusat di `/psb`.
+4. **Pengaturan Hero & Role Admin**: Saat ini **eyebrow Hero dipertahankan seperti sekarang** (`"PSB Tahun Ajaran 2027/2028"`). Ke depan akan dibangun **Role Admin** untuk mengatur isi website, termasuk opsi/toggle tampilan Hero (mode **PSB Aktif** vs mode **Profil Pondok**), konten `/kabar`, profil pengasuh, dan data pondok lainnya.
+5. **Biaya ditampilkan terbuka** di website (terutama di `/psb` dan unit terkait).
+6. Stack: **Next.js (App Router) + TypeScript + Tailwind CSS v4**, **static export** di awal, deploy **Cloudflare Pages** (bukan hosting Niagahoster lama — PHP 5.6/shared hosting). Catatan: saat Role Admin/CMS diaktifkan, perlu penyesuaian arsitektur (headless/Git CMS atau mode server/SSR + auth).
+7. **Satu sumber data**: jadwal, biaya, syarat, kontak hanya di `src/data/*.ts`. Dilarang menulis angka biaya/tanggal langsung di komponen.
+8. Aset foto **belum ada** → pakai placeholder dengan rasio terkunci; mudah diganti nanti.
 
 ## 3. Status Saat Ini (update tiap sesi!)
 - [x] Konsep UI/UX, audit brosur & sistem PSB, brief perbaikan PSB
 - [x] Dokumen panduan (`AGENTS.md` + `docs/`)
 - [x] Scaffold Next.js + design tokens
-- [x] Halaman Beranda
+- [x] Halaman Beranda (rebalanced ke Opsi A Seimbang sesuai kesepakatan 17 Des 2026)
 - [x] Halaman Biaya & PPDB
-- [x] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Kontak
+- [x] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Legalitas (`/profil/legalitas`), Kepesantrenan (`/kepesantrenan`), Kabar (`/kabar`), Kontak
 - [x] Deploy preview Vercel (`https://tebuireng4.vercel.app/`) & pembersihan aset mentah `public/`
+- [ ] Profil pengasuh/kepala unit & berita/prestasi terbaru (tunggu data klien)
 - [ ] Uji Lighthouse + konfirmasi data ⚠️ klien + launch domain (`tebuireng4.com`)
+- [ ] Tahap akhir: Role Admin & manajemen konten dinamis (setelah launch & PPDB v2)
 Detail lengkap: `docs/05-roadmap-tasks.md`.
 
 ## 4. Peta Dokumen

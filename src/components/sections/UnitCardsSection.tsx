@@ -6,7 +6,7 @@ import { MADRASAH_DINIYAH, UNITS } from "@/data/units";
 
 export function UnitCardsSection() {
   return (
-    <Section id="jenjang" surface="cream">
+    <Section id="jenjang" surface="surface">
       <Container className="space-y-10">
         <SectionHeading
           eyebrow="Pilihan Jenjang"

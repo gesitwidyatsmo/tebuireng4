@@ -43,7 +43,7 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Menu navigasi"
-      className="fixed inset-0 z-50 flex flex-col bg-cream md:hidden"
+      className="fixed inset-0 z-50 flex flex-col bg-cream lg:hidden"
     >
       <div className="flex min-h-14 items-center justify-between border-b border-line px-5">
         <Link

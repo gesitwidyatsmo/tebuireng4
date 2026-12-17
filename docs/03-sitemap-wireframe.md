@@ -3,24 +3,25 @@
 ## 1. Sitemap & Prioritas
 | Route | Halaman | Fase |
 |---|---|---|
-| `/` | Beranda | 1 (sebelum 4 Jan) |
-| `/psb` | Biaya & PSB (jadwal, biaya, syarat, alur, FAQ) | 1 |
+| `/` | Beranda (Opsi A — Seimbang: Profil Pondok & Sekolah + 1 section ringkas PSB) | 1 (rebalance) |
+| `/psb` | Biaya & PSB (jadwal, biaya, syarat, alur, FAQ lengkap) | 1 |
 | `/jenjang/smpit` · `/jenjang/smait` · `/jenjang/salaf` | Landing per unit | 1 |
-| `/profil` | Tentang, sejarah & sanad Tebuireng, pengasuh | 1 (ringkas) |
+| `/profil` | Tentang, sejarah & sanad Tebuireng, visi-misi, pengasuh & pimpinan unit, fasilitas | 1 (diperkuat) |
 | `/kontak` | Alamat, peta, WA, jam layanan | 1 |
-| `/kepesantrenan` | Jadwal harian/mingguan/tahunan, Madrasah Diniyah, asrama, kesehatan | 2 |
-| `/profil/legalitas` | Izin, NPSN, akreditasi | 2 |
-| `/kabar` · `/kabar/[slug]` | Berita, prestasi, galeri (filter) | 2 |
-| `/kebijakan-privasi` | Privasi | 2 |
+| `/kepesantrenan` | Jadwal harian/mingguan/tahunan, Madrasah Diniyah, tradisi sorogan/bandongan/syawir/ro'an, asrama, aturan kunjungan & kesehatan | 1b (prioritas profil) |
+| `/profil/legalitas` | Izin Kemenag/NSPP, SK, NPSN, akreditasi tiap unit | 1b |
+| `/kabar` · `/kabar/[slug]` | Berita, prestasi santri, galeri kegiatan | 1b (dikelola Admin) |
+| `/kebijakan-privasi` | Privasi | 1b |
+| `/admin` *(rencana)* | Panel Role Admin: atur konten website, mode tampilan Hero/Eyebrow (PSB vs Profil), toggle badge PSB, kelola Kabar/Prestasi/Pengasuh/Jadwal | Tahap Admin/CMS |
 
 ## 2. Navbar
-Desktop: `[Logo]  Profil▾  Jenjang▾  Kepesantrenan  Kabar  Kontak   [Daftar PSB 2027]`
-- Profil ▾: Tentang & Sanad · Pengasuh & Asatidz · Legalitas · Fasilitas
+Desktop: `[Logo]  Profil▾  Jenjang▾  Kepesantrenan  Kabar  Biaya & PSB  Kontak   [Daftar PSB 2027]`
+- Profil ▾: Tentang & Sanad · Sejarah & Visi-Misi · Pengasuh & Pimpinan · Legalitas · Fasilitas
 - Jenjang ▾: SMPIT · SMAIT · Salaf
 - Tombol "Daftar PSB" → `/psb` (bukan langsung ke formulir; halaman PSB yang punya tombol keluar ke formulir).
-- Fase 1: menu yang halamannya belum ada **disembunyikan**, jangan link mati.
+- Menu yang halamannya belum dirilis **disembunyikan** agar tidak ada tautan mati.
 
-Mobile: header sticky 56px (`Logo` · tombol `Daftar` kecil · hamburger) → menu full-screen sheet dengan accordion + nomor WA di bawah. `MobileActionBar` sticky di bawah setelah scroll 1 layar.
+Mobile: header sticky 56px (`Logo` · tombol `Daftar` kecil · hamburger) → menu full-screen sheet dengan accordion + nomor WA di bawah. `MobileActionBar` sticky di bawah setelah scroll 1 layar (di halaman non-PSB tampil netral: `Tanya via WA` + `Info PSB` / `Hubungi Pondok`; di `/psb` tampil `Tanya via WA` + `Daftar`).
 
 ## 3. Footer
 | Identitas | Jenjang | Informasi | Hubungi |
@@ -28,23 +29,25 @@ Mobile: header sticky 56px (`Logo` · tombol `Daftar` kecil · hamburger) → me
 | Logo, 1 kalimat positioning, "Bagian dari jaringan Pesantren Tebuireng", ikon sosmed | SMPIT · SMAIT · Salaf · PSB 2027 | Profil · Kepesantrenan · Kabar · FAQ · Kebijakan Privasi | Alamat (link Maps) · WA resmi · jam layanan |
 Baris bawah: © 2027 Yayasan Al-Ishlah Kuala Gading · NSPP 510314020009.
 
-## 4. Beranda (`/`)
-Urutan mengikuti pertanyaan orang tua: *Apa ini? → Bisa dipercaya? → Cocok? → Anak aman? → Biaya? → Cara daftar?*
+## 4. Beranda (`/`) — Opsi A (Seimbang: Profil Pondok & Sekolah)
+Urutan mengikuti pertanyaan orang tua saat mengenal lembaga: *Pesantren apa ini? → Bagaimana sejarah & sanadnya? → Apa saja jenjangnya? → Bagaimana keseharian & pembinaannya? → Bagaimana fasilitas & kabarnya? → Kalau mau mendaftar bagaimana?*
 
 | # | Section | Isi | CTA |
 |---|---|---|---|
-| 1 | **Hero** | `StatusPSBBadge`, H1, sub, 1 foto (ArchFrame) — tanpa slider | `Daftar Gelombang I` → `/psb` · `Lihat Biaya Lengkap` → `/psb#biaya` |
+| 1 | **Hero** | **Eyebrow saat ini tetap** (`PSB Tahun Ajaran 2027/2028`), `StatusPSBBadge`, H1, sub, 1 foto (ArchFrame). *Ke depan Admin dapat toggle antara mode PSB vs mode Profil Pondok.* | CTA seimbang: `Kenali Profil Pondok` (`/profil`) & `Info PSB & Biaya` (`/psb`) — atau sesuai preset mode Admin |
 | 2 | **Trust bar** | Diresmikan 2014 oleh Gus Sholah · Izin Kemenag sejak 2015 · SMPIT & SMAIT terakreditasi · Silaturahmi tahunan ke Tebuireng Jombang · Makan 3× sehari | — |
-| 3 | **Pilih Jenjang** | 3 `UnitCard` (usia, fokus, "biaya daftar ulang mulai Rp …") | `Lihat program →` |
-| 4 | **Kenapa Kami** | 4 poin + bukti: Sanad Tebuireng · Formal + Diniyah terpadu · Pembiasaan ibadah 24 jam · Fasilitas asrama & makan 3× | — |
-| 5 | **Sehari di Pesantren** | `DailyTimeline` 8 titik + tab Mingguan/Tahunan | `Lihat jadwal lengkap` |
-| 6 | **Program & Kegiatan** | Kartu scroll horizontal (mobile): Madrasah Diniyah, Sorogan Al-Qur'an, Bandongan & Syawir, Ekstrakurikuler, Wisuda Al-Qur'an | — |
-| 7 | **Prestasi & Alumni** | `TODO(data)` — sembunyikan section bila data belum ada | — |
-| 8 | **Testimoni Wali** | `TODO(data)` — sembunyikan bila belum ada | — |
-| 9 | **Biaya Transparan** | 3 `FeeCard` ringkas + syahriyah | `Lihat rincian biaya` → `/psb#biaya` |
-| 10 | **Alur PSB** | `StepFlow`: Isi formulir online → Bayar Rp 180.000 → Tes masuk → Pengumuman & daftar ulang | `Mulai Pendaftaran` |
-| 11 | **FAQ** | 6–8 pertanyaan (`FAQAccordion`) | — |
-| 12 | **CTA Penutup** | Latar `primary-dark` + `GeoPattern`, "Ayo Mondok!" | `Daftar Sekarang` · `Tanya via WA` |
+| 3 | **Profil & Sejarah Singkat** *(baru)* | Ringkasan berdirinya pondok (2014, hibah lahan 2 ha, gotong royong warga Kuala Gading & Gus Sholah) + Visi pondok & pengasuhan | `Baca Sejarah & Profil Lengkap →` (`/profil`) |
+| 4 | **Pilih Jenjang** | 3 `UnitCard` (SMPIT, SMAIT, Salaf — fokus pendidikan, usia, & Madrasah Diniyah wajib) | `Lihat program →` (`/jenjang/[unit]`) |
+| 5 | **Kenapa Kami** | 4 poin + bukti: Sanad Tebuireng · Formal + Diniyah terpadu · Pembiasaan ibadah 24 jam · Fasilitas asrama & makan 3× | — |
+| 6 | **Sehari di Pesantren** | `DailyTimeline` 8 titik + tab Mingguan/Tahunan | `Lihat kehidupan kepesantrenan` (`/kepesantrenan`) |
+| 7 | **Program, Ekskul & Fasilitas** | Kartu Madrasah Diniyah, Sorogan Al-Qur'an, Bandongan & Syawir, Ekstrakurikuler (⚠️ data klien), Wisuda Al-Qur'an + highlight fasilitas | — |
+| 8 | **Kabar & Prestasi Santri** | Ringkasan berita/kegiatan & prestasi (`TODO(data)` — sembunyikan bila data belum ada; dikelola Admin) | `Lihat semua kabar →` (`/kabar`) |
+| 9 | **Testimoni Wali** | `TODO(data)` — sembunyikan bila belum ada | — |
+| 10 | **Ringkasan Info PSB** *(menggantikan FeeSection penuh + StepFlowSection teknis di Beranda)* | 1 section ringkas: status Gelombang I/II, kisaran biaya daftar ulang & syahriyah, serta ringkasan 4 langkah pendaftaran | `Lihat Biaya, Syarat & Alur PSB →` (`/psb`) |
+| 11 | **FAQ Umum Pondok & Sekolah** | 5–6 pertanyaan tentang kehidupan santri, perbedaan SMPIT/SMAIT/Salaf, Madrasah Diniyah, asrama (`FAQAccordion`) | `Lihat semua FAQ PSB →` (`/psb#faq`) |
+| 12 | **CTA Penutup** | Latar `primary-dark` + `GeoPattern`, ajakan mengenal pondok / konsultasi pendidikan & info PSB | `Info PSB 2027` (`/psb`) · `Tanya via WA` |
+
+> **Catatan transisi:** Detail tabel/kartu biaya lengkap (`FeeCard`/`FeeTable`), checklist syarat, rekening BSI, dan alur 4 langkah detail tetap lengkap di `/psb`.
 
 ## 5. Biaya & PSB (`/psb`) — halaman konversi utama
 | # | Section | Isi |

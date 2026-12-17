@@ -8,7 +8,7 @@ const WHY_ICONS = [Landmark, BookOpen, Clock, Building2] as const;
 
 export function WhyUs() {
   return (
-    <Section surface="surface">
+    <Section surface="cream">
       <Container className="space-y-10">
         <SectionHeading
           eyebrow="Karakter Pendidikan"

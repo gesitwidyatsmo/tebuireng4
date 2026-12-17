@@ -25,7 +25,7 @@ export function MobileActionBar() {
 
   return (
     <div
-      aria-label="Aksi cepat pendaftaran"
+      aria-label={isPsbPage ? "Aksi cepat pendaftaran" : "Aksi cepat"}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgb(6_59_48_/_0.08)] backdrop-blur-sm md:hidden"
     >
       <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
@@ -58,7 +58,7 @@ export function MobileActionBar() {
             size="md"
             className="px-3 text-sm"
           >
-            Daftar
+            Info PSB
           </ButtonLink>
         )}
       </div>

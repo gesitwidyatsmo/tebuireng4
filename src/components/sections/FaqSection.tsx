@@ -6,13 +6,13 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 
 export function FaqSection() {
   return (
-    <Section id="faq" surface="cream">
+    <Section id="faq" surface="surface">
       <Container className="space-y-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             eyebrow="Tanya Jawab"
             title="Pertanyaan yang sering diajukan orang tua"
-            description="Ringkasan informasi seputar jenjang pendidikan, jadwal gelombang, biaya, dan pendaftaran."
+            description="Ringkasan informasi seputar jenjang pendidikan, keseharian santri di pondok, fasilitas, serta jadwal dan biaya."
           />
 
           <ButtonLink href="/psb#faq" variant="ghost" className="shrink-0 self-start md:self-end">
