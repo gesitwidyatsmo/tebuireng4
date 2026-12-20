@@ -4,14 +4,12 @@ import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import {
   BIAYA_PENDAFTARAN,
-  BULAN_PER_TAHUN,
   FEE_ITEMS,
   SYAHRIYAH_PER_BULAN,
 } from "@/data/fees";
 import { UNITS, type UnitSlug } from "@/data/units";
 import { cn } from "@/lib/cn";
 import {
-  estimasiTahunPertama,
   formatRupiah,
   hitungTotalDaftarUlang,
 } from "@/lib/fees";
@@ -110,12 +108,6 @@ export function FeeTable() {
                 <span>Syahriyah / bulan</span>
                 <span className="font-semibold text-ink tabular-nums">
                   {formatRupiah(SYAHRIYAH_PER_BULAN)}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-3 border-t border-line pt-2 font-semibold text-ink">
-                <span>Estimasi Tahun Ke-1 ({BULAN_PER_TAHUN} bln)</span>
-                <span className="tabular-nums">
-                  {formatRupiah(estimasiTahunPertama(activeUnit.slug))}
                 </span>
               </div>
             </div>
@@ -224,19 +216,6 @@ export function FeeTable() {
                     className="px-6 py-3.5 text-right font-semibold text-ink tabular-nums"
                   >
                     {formatRupiah(SYAHRIYAH_PER_BULAN)}
-                  </td>
-                ))}
-              </tr>
-              <tr className="border-t border-line bg-cream">
-                <th scope="row" className="px-6 py-4 font-heading font-bold text-ink">
-                  Estimasi Total Tahun Ke-1 ({BULAN_PER_TAHUN} bulan syahriyah)
-                </th>
-                {UNITS.map((unit) => (
-                  <td
-                    key={unit.slug}
-                    className="px-6 py-4 text-right font-heading text-base font-bold text-ink tabular-nums"
-                  >
-                    {formatRupiah(estimasiTahunPertama(unit.slug))}
                   </td>
                 ))}
               </tr>

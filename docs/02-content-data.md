@@ -88,7 +88,7 @@ Website PSB lama juga meminta: email aktif, nomor HP aktif, foto resmi (putri be
 
 - **Syahriyah (SPP): Rp 900.000/bulan** ✅ — ⚠️ sama untuk semua unit? berapa bulan/tahun? apa saja yang termasuk?
 - Ketentuan ✅: daftar ulang belum termasuk SPP · SPP dibayar setelah santri aktif · tidak ada pengembalian jika mengundurkan diri · daftar ulang tidak boleh diangsur (lunas).
-- Estimasi tahun pertama (asumsi 12 bulan ⚠️): SMPIT 15.580.000 · SMAIT 15.915.000 · Salaf 14.205.000 → **hitung otomatis di kode**, jangan hardcode.
+- Estimasi tahun pertama (asumsi 12 bulan): ~~SMPIT 15.580.000 · SMAIT 15.915.000 · Salaf 14.205.000~~ *(dihilangkan dari tampilan website sesuai keputusan klien 20 Des 2026)*.
 - ⚠️ Total SMPIT: jika seragam 1.160.000 maka jumlah = 4.580.000. Kode harus menghitung total dari rincian dan memberi peringatan saat build jika berbeda dari total brosur.
 
 ## 6. Kontak

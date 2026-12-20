@@ -118,21 +118,21 @@ export function PpdbSummarySection() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3.5">
+                <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3 xl:p-3.5">
                   <p className="text-xs text-muted">Pendaftaran</p>
-                  <p className="mt-1 font-heading text-base font-bold text-ink tabular-nums">
+                  <p className="mt-1 font-heading text-sm font-bold text-ink tabular-nums xl:text-base">
                     {formatRupiah(BIAYA_PENDAFTARAN)}
                   </p>
                 </div>
-                <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3.5">
+                <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3 xl:p-3.5">
                   <p className="text-xs text-muted">Daftar ulang mulai</p>
-                  <p className="mt-1 font-heading text-base font-bold text-primary tabular-nums">
+                  <p className="mt-1 font-heading text-sm font-bold text-primary tabular-nums xl:text-base">
                     {formatRupiah(minDaftarUlang)}
                   </p>
                 </div>
-                <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3.5">
+                <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3 xl:p-3.5">
                   <p className="text-xs text-muted">Syahriyah / bulan</p>
-                  <p className="mt-1 font-heading text-base font-bold text-ink tabular-nums">
+                  <p className="mt-1 font-heading text-sm font-bold text-ink tabular-nums xl:text-base">
                     {formatRupiah(SYAHRIYAH_PER_BULAN)}
                   </p>
                 </div>

@@ -1,6 +1,12 @@
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, Compass } from "lucide-react";
-import { ArchFrame } from "@/components/shared/ArchFrame";
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Compass,
+  MapPin,
+  ShieldCheck,
+} from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -37,30 +43,59 @@ export function ProfileSummarySection() {
               </div>
             </Card>
 
-            <div className="grid grid-cols-3 gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4 md:p-5">
-              <div>
-                <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
-                  2014
-                </p>
-                <p className="text-xs text-muted md:text-sm">
-                  Diresmikan Gus Sholah
-                </p>
+            <div className="space-y-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:space-y-0 sm:rounded-[var(--radius-card)] sm:border sm:border-line sm:bg-surface sm:p-5">
+              <div className="grid grid-cols-2 gap-3 sm:contents">
+                <div className="rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+                  <div className="flex items-center gap-2.5 sm:block">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary-soft text-primary sm:hidden">
+                      <Calendar
+                        className="h-4 w-4"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
+                      2014
+                    </p>
+                  </div>
+                  <p className="mt-2 text-xs leading-snug text-muted sm:mt-0.5 md:text-sm">
+                    Diresmikan Gus Sholah
+                  </p>
+                </div>
+
+                <div className="rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+                  <div className="flex items-center gap-2.5 sm:block">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary-soft text-primary sm:hidden">
+                      <MapPin
+                        className="h-4 w-4"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
+                      2 Ha
+                    </p>
+                  </div>
+                  <p className="mt-2 text-xs leading-snug text-muted sm:mt-0.5 md:text-sm">
+                    Luas lahan awal pondok
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
-                  2 Ha
-                </p>
-                <p className="text-xs text-muted md:text-sm">
-                  Hibah lahan desa
-                </p>
-              </div>
-              <div>
-                <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
+
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-card)] border border-line bg-surface px-4 py-3.5 sm:flex-col-reverse sm:items-start sm:justify-start sm:gap-0.5 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
+                <div className="flex items-center gap-2.5">
+                  <ShieldCheck
+                    className="h-4 w-4 shrink-0 text-primary sm:hidden"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-medium text-muted sm:font-normal md:text-sm">
+                    NSPP Izin Kemenag
+                  </span>
+                </div>
+                <span className="rounded-md bg-primary-soft/70 px-2.5 py-1 font-mono text-sm font-bold text-primary tabular-nums sm:rounded-none sm:bg-transparent sm:p-0 sm:font-heading sm:text-lg sm:font-extrabold md:text-xl">
                   {SITE.nspp}
-                </p>
-                <p className="text-xs text-muted md:text-sm">
-                  NSPP Izin Kemenag
-                </p>
+                </span>
               </div>
             </div>
 
@@ -77,8 +112,8 @@ export function ProfileSummarySection() {
           </div>
 
           <div className="space-y-5 lg:col-span-5">
-            <ArchFrame>
-              <div className="aspect-[16/10] w-full overflow-hidden bg-primary-soft/40">
+            <div className="overflow-hidden rounded-tl-[2.5rem] rounded-tr-[var(--radius-card)] rounded-br-[2.5rem] rounded-bl-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-tl-[calc(2.5rem-0.375rem)] rounded-tr-[calc(var(--radius-card)-0.375rem)] rounded-br-[calc(2.5rem-0.375rem)] rounded-bl-[calc(var(--radius-card)-0.375rem)] bg-primary-soft/40">
                 <Image
                   src="/images/gedung-kelas.webp"
                   alt="Gedung ruang kelas tiga lantai dan lapangan olahraga Pondok Pesantren Tebuireng 4 Al-Ishlah"
@@ -88,7 +123,7 @@ export function ProfileSummarySection() {
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-            </ArchFrame>
+            </div>
 
             <Card className="space-y-3 p-5">
               <p className="text-xs font-semibold tracking-widest text-primary uppercase">

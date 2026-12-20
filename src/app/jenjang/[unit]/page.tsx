@@ -300,7 +300,7 @@ export default async function UnitDetailPage({
             <SectionHeading
               eyebrow="Rincian Biaya"
               title={`Biaya pendidikan ${unit.shortName}`}
-              description="Rincian biaya daftar ulang, syahriyah bulanan, serta estimasi tahun pertama."
+              description="Rincian biaya daftar ulang dan syahriyah bulanan."
             />
             <p className="text-sm leading-relaxed text-muted">
               {SYAHRIYAH_NOTE} Pembayaran daftar ulang dilakukan lunas sesuai

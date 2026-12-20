@@ -2,13 +2,11 @@ import { ChevronDown } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import {
-  BULAN_PER_TAHUN,
   FEE_ITEMS,
   SYAHRIYAH_PER_BULAN,
 } from "@/data/fees";
 import type { EducationUnit } from "@/data/units";
 import {
-  estimasiTahunPertama,
   formatRupiah,
   hitungTotalDaftarUlang,
 } from "@/lib/fees";
@@ -20,7 +18,6 @@ interface FeeCardProps {
 
 export function FeeCard({ unit, defaultOpen = false }: FeeCardProps) {
   const daftarUlang = hitungTotalDaftarUlang(unit.slug);
-  const estimasiTahun1 = estimasiTahunPertama(unit.slug);
   const items = FEE_ITEMS.filter((item) => item.amount[unit.slug] !== undefined);
 
   return (
@@ -51,16 +48,7 @@ export function FeeCard({ unit, defaultOpen = false }: FeeCardProps) {
           </p>
         </div>
 
-        <div className="flex items-baseline justify-between gap-2 border-b border-line pb-3 text-sm">
-          <span className="text-muted">
-            Estimasi tahun ke-1 ({BULAN_PER_TAHUN} bln + daftar)
-          </span>
-          <span className="font-semibold text-ink tabular-nums">
-            {formatRupiah(estimasiTahun1)}
-          </span>
-        </div>
-
-        <details open={defaultOpen} className="group">
+        <details open={defaultOpen} className="group border-t border-line pt-2">
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 [&::-webkit-details-marker]:hidden">
             <span>Lihat rincian {items.length} komponen</span>
             <ChevronDown

@@ -1,9 +1,6 @@
 import {
-  BIAYA_PENDAFTARAN,
   BROCHURE_TOTAL,
-  BULAN_PER_TAHUN,
   FEE_ITEMS,
-  SYAHRIYAH_PER_BULAN,
 } from "@/data/fees";
 import type { UnitSlug } from "@/data/units";
 
@@ -39,15 +36,6 @@ export function hitungTotalDaftarUlang(unit: UnitSlug): number {
   }
 
   return computed;
-}
-
-/** Menghitung estimasi total biaya tahun pertama (pendaftaran + daftar ulang + syahriyah). */
-export function estimasiTahunPertama(unit: UnitSlug): number {
-  return (
-    BIAYA_PENDAFTARAN +
-    hitungTotalDaftarUlang(unit) +
-    SYAHRIYAH_PER_BULAN * BULAN_PER_TAHUN
-  );
 }
 
 /** Mengembalikan total daftar ulang terendah di antara ketiga jenjang. */

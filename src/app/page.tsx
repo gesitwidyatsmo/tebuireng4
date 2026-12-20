@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { GallerySection } from "@/components/sections/GallerySection";
 import { Hero } from "@/components/sections/Hero";
 import { KabarPreviewSection } from "@/components/sections/KabarPreviewSection";
 import { PpdbSummarySection } from "@/components/sections/PpdbSummarySection";
@@ -65,6 +66,7 @@ export default function HomePage() {
       <WhyUs />
       <ScheduleSection />
       <ProgramSection />
+      <GallerySection />
       <KabarPreviewSection />
       <PpdbSummarySection />
       <FaqSection />

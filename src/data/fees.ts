@@ -69,14 +69,8 @@ export const BROCHURE_TOTAL: Record<UnitSlug, number> = {
 export const BIAYA_PENDAFTARAN = 180_000;
 export const SYAHRIYAH_PER_BULAN = 900_000;
 
-/**
- * Asumsi 12 bulan/tahun untuk estimasi biaya tahun pertama.
- * Menunggu konfirmasi final mengenai jumlah bulan tagihan & cakupan per unit.
- */
-export const BULAN_PER_TAHUN = 12;
-
 export const SYAHRIYAH_NOTE =
-  "Estimasi tahun pertama menggunakan acuan 12 bulan syahriyah (Rp 900.000/bulan) sesuai informasi awal brosur.";
+  "Syahriyah (SPP) bulanan sebesar Rp 900.000/bulan; rincian cakupan per unit dapat dikonfirmasi ke panitia PSB.";
 
 export const ALUMNI_INTERNAL_SMAIT = {
   amount: 2_000_000,

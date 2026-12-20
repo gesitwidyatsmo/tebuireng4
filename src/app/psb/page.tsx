@@ -186,7 +186,7 @@ export default function PsbPage() {
           <SectionHeading
             eyebrow="Rincian Biaya"
             title="Transparan untuk semua jenjang"
-            description="Rincian biaya daftar ulang per komponen, syahriyah bulanan, dan estimasi total tahun pertama."
+            description="Rincian biaya pendaftaran, daftar ulang per komponen, serta syahriyah bulanan."
           />
 
           <FeeTable />

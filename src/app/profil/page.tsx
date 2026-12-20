@@ -216,7 +216,9 @@ export default function ProfilPage() {
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
                   2 Ha
                 </p>
-                <p className="text-xs text-muted">Hibah lahan desa</p>
+                <p className="text-xs text-muted">
+                  Luas lahan awal pondok
+                </p>
               </div>
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">

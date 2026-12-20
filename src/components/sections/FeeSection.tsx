@@ -15,7 +15,7 @@ export function FeeSection() {
           <SectionHeading
             eyebrow="Biaya Transparan"
             title="Rincian biaya pendidikan terbuka sejak awal"
-            description="Orang tua dapat mengetahui biaya pendaftaran, daftar ulang, syahriyah bulanan, hingga estimasi tahun pertama sebelum mendaftar."
+            description="Orang tua dapat mengetahui biaya pendaftaran, daftar ulang, hingga syahriyah bulanan sebelum mendaftar."
           />
 
           <ButtonLink href="/psb#biaya" variant="secondary" className="shrink-0">
