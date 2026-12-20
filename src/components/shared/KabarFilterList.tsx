@@ -56,7 +56,7 @@ export function KabarFilterList() {
 
       {filteredItems.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {filteredItems.map((item) => (
+          {filteredItems.map((item, index) => (
             <Card
               key={item.slug}
               interactive
@@ -69,7 +69,9 @@ export function KabarFilterList() {
                     alt={item.image.alt}
                     width={item.image.width}
                     height={item.image.height}
-                    loading="lazy"
+                    priority={index === 0}
+                    fetchPriority={index === 0 ? "high" : undefined}
+                    loading={index === 0 ? undefined : "lazy"}
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
@@ -113,7 +115,7 @@ export function KabarFilterList() {
 
                 <Link
                   href={`/kabar/${item.slug}`}
-                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                 >
                   <span>Baca selengkapnya</span>
                   <ArrowRight
@@ -142,7 +144,7 @@ export function KabarFilterList() {
           <button
             type="button"
             onClick={() => setSelectedCategory("Semua")}
-            className="inline-flex min-h-10 items-center text-sm font-semibold text-primary hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
           >
             Tampilkan semua kabar &rarr;
           </button>

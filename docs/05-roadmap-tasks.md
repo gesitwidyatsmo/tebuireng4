@@ -23,7 +23,8 @@
 - [x] `/profil` ringkas, `/kontak`
 - [x] SEO dasar (metadata, OG image, sitemap, robots, JSON-LD)
 - [x] GA4 + event klik Daftar/WA
-- [ ] Uji mobile (Android/iPhone nyata), aksesibilitas (axe/WAVE), & Lighthouse
+- [x] Audit aksesibilitas (`axe-core`: 0 pelanggaran di 8 rute) & Lighthouse (Accessibility/Best Practices/SEO **100**, CLS **0**, LCP mobile `/` `2.4s`, `/psb` `1.0s`)
+- [ ] Uji langsung di perangkat mobile nyata (Android & iPhone fisik)
 - [x] Deploy preview Vercel (`https://tebuireng4.vercel.app/`) & audit browser 360px/1280px
 - [ ] Review klien → launch domain `tebuireng4.com` (Cloudflare Pages / Vercel saat DNS siap)
 
@@ -82,3 +83,4 @@ Format: landscape & portrait, cahaya pagi/sore, izin tampil dari wali.
 | 2026-12-17 | Selesaikan **Tahap 2 (Profil & Kepesantrenan)**: bangun `/kepesantrenan` & `/profil/legalitas`, perbaiki multi-dropdown `Navbar` (`Profil ▾`, `Jenjang ▾`), tambah menu ke `Footer`, `ScheduleSection`, `/profil`, & `sitemap.ts` | Lanjut Tahap 3 (arsitektur Role Admin), lengkapi `/kabar` & pengasuh saat data klien siap, serta uji Lighthouse |
 | 2026-12-17 | Pindahkan **Role Admin** ke Fase 3 (akhir); bangun `/kabar`, `/kabar/[slug]`, `KabarFilterList`, `KabarPreviewSection` di Beranda, & data awal terverifikasi (`src/data/kabar.ts`); sesuaikan breakpoint menu `Navbar`/`MobileMenu` ke `lg:` | Commit/push perubahan, uji browser + Lighthouse, & tunggu konfirmasi data ⚠️ klien (pengasuh, prestasi, kabar terbaru) |
 | 2026-12-17 | Review browser 11 rute (`360x800` & `1280x800`) + audit Lighthouse lokal; perbaiki `<dl>` di `/psb`, ubah GA4 ke `lazyOnload`, & tambah `scripts/sync-export-rsc.mjs` (`postbuild`) → Accessibility **100**, Best Practices **100**, SEO **100** (LCP mobile `2.5s` / `/psb` `1.2s`, CLS `0`) | Commit/push ke preview Vercel & uji ulang PageSpeed Insights production URL |
+| 2026-12-20 | Audit `axe-core` (8 rute 360px) & Lighthouse (10 run mobile/desktop + Vercel preview); perbaiki `scrollable-region-focusable` (`ProgramSection`, `FeeTable`), target sentuh ≥ 44px (`Footer`, `PpdbSummarySection`, `Kabar*`, `profil`, `kepesantrenan`), `fetchPriority="high"` hero/LCP, & `preload: false` font Arab → `axe` **0 violation**, Lighthouse A11y/BP/SEO **100**, LCP mobile `/` `2.4s` | Commit/push pembaruan ke Vercel, uji di HP Android/iPhone fisik, & tunggu konfirmasi data ⚠️ klien |

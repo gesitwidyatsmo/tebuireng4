@@ -125,7 +125,12 @@ export function FeeTable() {
 
       {/* Desktop: Tabel 3 kolom jenjang */}
       <Card className="hidden overflow-hidden p-0 md:block">
-        <div className="overflow-x-auto">
+        <div
+          role="region"
+          aria-label="Tabel rincian biaya pendidikan antar jenjang"
+          tabIndex={0}
+          className="overflow-x-auto focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
+        >
           <table className="w-full border-collapse text-left text-sm lg:text-base">
             <thead>
               <tr className="border-b border-line bg-primary-soft/60">

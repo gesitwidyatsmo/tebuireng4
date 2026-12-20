@@ -31,7 +31,8 @@
 - [x] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Legalitas (`/profil/legalitas`), Kepesantrenan (`/kepesantrenan`), Kabar (`/kabar`), Kontak
 - [x] Deploy preview Vercel (`https://tebuireng4.vercel.app/`) & pembersihan aset mentah `public/`
 - [ ] Profil pengasuh/kepala unit & berita/prestasi terbaru (tunggu data klien)
-- [ ] Uji Lighthouse + konfirmasi data ⚠️ klien + launch domain (`tebuireng4.com`)
+- [x] Audit aksesibilitas (`axe-core` 0 violation) & Lighthouse (A11y/BP/SEO 100, CLS 0, LCP mobile `/` 2.4s)
+- [ ] Uji di perangkat mobile fisik (Android/iPhone) + konfirmasi data ⚠️ klien + launch domain (`tebuireng4.com`)
 - [ ] Tahap akhir: Role Admin & manajemen konten dinamis (setelah launch & PPDB v2)
 Detail lengkap: `docs/05-roadmap-tasks.md`.
 

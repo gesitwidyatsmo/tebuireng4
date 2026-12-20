@@ -146,6 +146,7 @@ export default async function KabarDetailPage({
                   width={item.image.width}
                   height={item.image.height}
                   priority
+                  fetchPriority="high"
                   className="aspect-[16/9] w-full object-cover object-center"
                 />
               </div>

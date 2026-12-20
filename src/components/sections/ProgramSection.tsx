@@ -21,7 +21,12 @@ export function ProgramSection() {
           Geser ke samping untuk melihat program lainnya &rarr;
         </p>
 
-        <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+        <div
+          role="region"
+          aria-label="Daftar program dan kegiatan santri"
+          tabIndex={0}
+          className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto rounded-[var(--radius-card)] px-5 pb-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
+        >
           {PROGRAMS.map((program) => (
             <Card
               key={program.title}

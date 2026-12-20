@@ -164,16 +164,16 @@ export function PpdbSummarySection() {
               </ol>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 text-sm">
               <Link
                 href="/psb#biaya"
-                className="font-semibold text-primary hover:underline"
+                className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline"
               >
                 Rincian biaya per komponen &rarr;
               </Link>
               <Link
                 href="/psb#syarat"
-                className="font-semibold text-primary hover:underline"
+                className="inline-flex min-h-11 items-center font-semibold text-primary hover:underline"
               >
                 Cek syarat berkas &rarr;
               </Link>

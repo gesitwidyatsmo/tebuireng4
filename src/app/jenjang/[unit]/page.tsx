@@ -139,7 +139,6 @@ export default async function UnitDetailPage({
                   alt={unit.logo.alt}
                   width={unit.logo.width}
                   height={unit.logo.height}
-                  priority
                   className="h-14 w-auto shrink-0 object-contain"
                 />
                 <div className="flex flex-wrap items-center gap-2">
@@ -191,6 +190,7 @@ export default async function UnitDetailPage({
                       width={unit.heroImage.width}
                       height={unit.heroImage.height}
                       priority
+                      fetchPriority="high"
                       className="h-full w-full object-cover object-center"
                     />
                   </div>

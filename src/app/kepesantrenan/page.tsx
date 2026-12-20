@@ -145,6 +145,7 @@ export default function KepesantrenanPage() {
                     width={1200}
                     height={652}
                     priority
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
@@ -367,7 +368,7 @@ export default function KepesantrenanPage() {
               </div>
               <Link
                 href="/kontak"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
               >
                 <span>Hubungi Pengurus Pondok</span>
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />

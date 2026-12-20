@@ -90,7 +90,7 @@ export function KabarPreviewSection() {
 
                 <Link
                   href={`/kabar/${item.slug}`}
-                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                 >
                   <span>Baca selengkapnya</span>
                   <ArrowRight

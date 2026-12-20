@@ -107,6 +107,7 @@ export default function ProfilPage() {
                     width={1200}
                     height={588}
                     priority
+                    fetchPriority="high"
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
@@ -187,10 +188,10 @@ export default function ProfilPage() {
               </div>
             </dl>
 
-            <div className="border-t border-line pt-4">
+            <div className="border-t border-line pt-2">
               <Link
                 href="/profil/legalitas"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
               >
                 <span>Lihat legalitas, NPSN &amp; akreditasi tiap unit</span>
                 <span aria-hidden="true">&rarr;</span>

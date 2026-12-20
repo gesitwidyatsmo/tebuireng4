@@ -18,7 +18,7 @@ export function Footer() {
           <div className="space-y-4">
             <Link
               href="/"
-              className="inline-flex rounded-[var(--radius-control)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/40"
+              className="inline-flex min-h-11 items-center rounded-[var(--radius-control)] py-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent/40"
             >
               <BrandMark tone="light" />
             </Link>
@@ -35,12 +35,12 @@ export function Footer() {
             <h2 className="font-heading text-sm font-bold tracking-wider text-accent uppercase">
               Jenjang
             </h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-0.5 text-sm">
               {UNITS.map((unit) => (
                 <li key={unit.slug}>
                   <Link
                     href={`/jenjang/${unit.slug}`}
-                    className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                    className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                   >
                     {unit.shortName} — {unit.levelLabel}
                   </Link>
@@ -49,7 +49,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/psb"
-                  className="inline-flex min-h-9 items-center font-medium text-accent transition-colors hover:underline"
+                  className="inline-flex min-h-11 items-center font-medium text-accent transition-colors hover:underline"
                 >
                   PSB 2027/2028
                 </Link>
@@ -61,11 +61,11 @@ export function Footer() {
             <h2 className="font-heading text-sm font-bold tracking-wider text-accent uppercase">
               Informasi
             </h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-0.5 text-sm">
               <li>
                 <Link
                   href="/profil"
-                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >
                   Profil &amp; Sanad Pondok
                 </Link>
@@ -73,7 +73,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/kepesantrenan"
-                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >
                   Kepesantrenan &amp; Jadwal
                 </Link>
@@ -81,7 +81,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/kabar"
-                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >
                   Kabar &amp; Pengumuman
                 </Link>
@@ -89,7 +89,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/profil/legalitas"
-                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >
                   Legalitas &amp; Akreditasi
                 </Link>
@@ -97,7 +97,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/psb#biaya"
-                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >
                   Rincian Biaya &amp; Syahriyah
                 </Link>
@@ -105,7 +105,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/psb#syarat"
-                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >
                   Syarat &amp; Alur Daftar
                 </Link>
@@ -113,7 +113,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/psb#faq"
-                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >
                   Pertanyaan Umum (FAQ)
                 </Link>
@@ -121,7 +121,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/kontak"
-                  className="inline-flex min-h-9 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >
                   Kontak &amp; Lokasi
                 </Link>
@@ -146,7 +146,7 @@ export function Footer() {
                     href={SITE.address.mapsSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent hover:underline"
                   >
                     <span>Buka Google Maps</span>
                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MessageCircle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                  className="mt-2.5 h-4 w-4 shrink-0 text-accent"
                   strokeWidth={1.75}
                   aria-hidden="true"
                 />
@@ -163,7 +163,7 @@ export function Footer() {
                   href={waLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-white hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1 hover:text-white hover:underline"
                 >
                   <span>
                     WA {OFFICIAL_WHATSAPP.phoneDisplay} ({OFFICIAL_WHATSAPP.name})
