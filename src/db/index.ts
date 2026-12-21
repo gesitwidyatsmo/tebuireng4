@@ -34,7 +34,22 @@ function getPool(): Pool {
     queueLimit: 0,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
-    timezone: "+07:00",
+    // Drizzle membaca kolom TIMESTAMP sebagai UTC (+0000). Samakan sesi
+    // MySQL ke UTC agar nilai defaultNow()/onUpdateNow() tidak bergeser;
+    // konversi ke WIB dilakukan saat memformat tampilan (Asia/Jakarta).
+    timezone: "Z",
+  });
+
+  pool.pool.on("connection", (connection) => {
+    connection.query("SET time_zone = '+00:00'", (error) => {
+      if (error) {
+        console.error(
+          "[db] Gagal menyetel time_zone sesi MySQL ke UTC:",
+          error.message,
+        );
+        connection.destroy();
+      }
+    });
   });
 
   if (process.env.NODE_ENV !== "production") {

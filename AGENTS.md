@@ -34,7 +34,7 @@
 - [x] Audit aksesibilitas (`axe-core` 0 violation) & Lighthouse (A11y/BP/SEO 100, CLS 0, LCP mobile `/` 2.4s)
 - [x] Peningkatan animasi & micro-interaction (`GSAP` word-by-word heading reveal & count-up, `Motion` card reveal/hover & `layoutId` tab, `Lenis` smooth scroll tersinkron `ScrollTrigger`)
 - [ ] Uji di perangkat mobile fisik (Android/iPhone) + konfirmasi data ⚠️ klien + launch domain (`tebuireng4.com`)
-- [x] Tahap akhir: Role Admin & manajemen konten dinamis — **Arsitektur Opsi B (Next.js SSR/Cache + MySQL + Auth + Cloudflare R2), skema/seed, proteksi Proxy, API CRUD, dashboard `/admin` (layout dashboard konvensional: sidebar + topbar sticky + drawer mobile + kartu KPI/grafik/timeline audit berlabel WIB/`Asia/Jakarta`), dan tampilan `/admin/login` yang dipoles (kartu statis, label/hint otomatis, ring fokus & target sentuh WCAG 2.2 AA) telah dibangun & terverifikasi `tsc`/`eslint`/`build`; tinggal mengisi kredensial R2 & MySQL Hostinger saat deploy produksi**
+- [x] Tahap akhir: Role Admin & manajemen konten dinamis — **Arsitektur Opsi B (Next.js SSR/Cache + MySQL + Auth + Cloudflare R2), skema/seed, proteksi Proxy, API CRUD, dashboard `/admin` (layout dashboard konvensional: sidebar + topbar sticky + drawer mobile + kartu KPI/grafik/timeline audit berlabel WIB/`Asia/Jakarta` dengan sesi DB UTC), dan tampilan `/admin/login` yang dipoles (kartu statis, label/hint otomatis, ring fokus & target sentuh WCAG 2.2 AA) telah dibangun & terverifikasi `tsc`/`eslint`/`build`; tinggal mengisi kredensial R2 & MySQL Hostinger saat deploy produksi**
 Detail lengkap: `docs/05-roadmap-tasks.md`.
 
 ## 4. Peta Dokumen
