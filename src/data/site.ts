@@ -63,6 +63,7 @@ export const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: "Kepesantrenan", href: "/kepesantrenan" },
+  { label: "Galeri", href: "/galeri" },
   { label: "Kabar", href: "/kabar" },
   { label: "Biaya & PSB", href: "/psb" },
   { label: "Kontak", href: "/kontak" },

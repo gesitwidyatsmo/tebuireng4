@@ -80,6 +80,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/galeri"
+                  className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
+                >
+                  Galeri Pondok
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/kabar"
                   className="inline-flex min-h-11 items-center text-white/85 transition-colors hover:text-white hover:underline"
                 >

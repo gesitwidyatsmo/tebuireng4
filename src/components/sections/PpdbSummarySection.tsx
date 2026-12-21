@@ -25,28 +25,17 @@ export function PpdbSummarySection() {
 
   return (
     <Section id="info-psb" surface="cream">
-      <Container className="space-y-10">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="space-y-4">
-            <StatusPSBBadge />
-            <SectionHeading
-              eyebrow="Penerimaan Santri Baru"
-              title={`Info PSB Tahun Ajaran ${ACADEMIC_YEAR}`}
-              description="Jadwal gelombang, rincian biaya per jenjang, daftar persyaratan, dan alur pendaftaran online tersedia terbuka di halaman khusus PSB."
-            />
-          </div>
-
-          <ButtonLink href="/psb" variant="primary" className="shrink-0">
-            <span>Lihat Biaya &amp; Syarat Lengkap</span>
-            <ArrowRight
-              className="h-4 w-4"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </ButtonLink>
+      <Container className="grid gap-y-8 md:grid-cols-[1fr_auto] md:items-end md:gap-x-6 md:gap-y-10">
+        <div className="space-y-4 md:col-start-1 md:row-start-1">
+          <StatusPSBBadge />
+          <SectionHeading
+            eyebrow="Penerimaan Santri Baru"
+            title={`Info PSB Tahun Ajaran ${ACADEMIC_YEAR}`}
+            description="Jadwal gelombang, rincian biaya per jenjang, daftar persyaratan, dan alur pendaftaran online tersedia terbuka di halaman khusus PSB."
+          />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="grid gap-6 md:col-span-2 md:row-start-2 lg:grid-cols-2 lg:gap-8">
           <Card className="flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-center gap-2.5 text-primary">
@@ -179,6 +168,21 @@ export function PpdbSummarySection() {
               </Link>
             </div>
           </Card>
+        </div>
+
+        <div className="md:col-start-2 md:row-start-1 md:justify-self-end">
+          <ButtonLink
+            href="/psb"
+            variant="primary"
+            className="w-full shrink-0 sm:w-auto"
+          >
+            <span>Lihat Biaya &amp; Syarat Lengkap</span>
+            <ArrowRight
+              className="h-4 w-4"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </ButtonLink>
         </div>
       </Container>
     </Section>

@@ -4,18 +4,34 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SantriCutout } from "@/components/shared/SantriCutout";
+import {
+  GALLERY_FILTER_GROUPS,
+  type GalleryFilterGroup,
+  type GalleryItem,
+} from "@/data/gallery";
 import { cn } from "@/lib/cn";
-import type { GalleryItem } from "@/data/gallery";
 
 interface GalleryLightboxGridProps {
   items: GalleryItem[];
+  enableFilter?: boolean;
 }
 
-export function GalleryLightboxGrid({ items }: GalleryLightboxGridProps) {
+type FilterValue = "Semua" | GalleryFilterGroup;
+
+export function GalleryLightboxGrid({
+  items,
+  enableFilter = false,
+}: GalleryLightboxGridProps) {
+  const [selectedGroup, setSelectedGroup] = useState<FilterValue>("Semua");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const lastTriggerIndex = useRef<number | null>(null);
+
+  const visibleItems =
+    enableFilter && selectedGroup !== "Semua"
+      ? items.filter((item) => item.filterGroup === selectedGroup)
+      : items;
 
   const openLightbox = (index: number) => {
     lastTriggerIndex.current = index;
@@ -34,15 +50,17 @@ export function GalleryLightboxGrid({ items }: GalleryLightboxGridProps) {
 
   const showPrev = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? null : (prev - 1 + items.length) % items.length,
+      prev === null
+        ? null
+        : (prev - 1 + visibleItems.length) % visibleItems.length,
     );
-  }, [items.length]);
+  }, [visibleItems.length]);
 
   const showNext = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? null : (prev + 1) % items.length,
+      prev === null ? null : (prev + 1) % visibleItems.length,
     );
-  }, [items.length]);
+  }, [visibleItems.length]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -68,12 +86,44 @@ export function GalleryLightboxGrid({ items }: GalleryLightboxGridProps) {
     };
   }, [activeIndex, closeLightbox, showPrev, showNext]);
 
-  const activeItem = activeIndex !== null ? items[activeIndex] : null;
+  const activeItem = activeIndex !== null ? visibleItems[activeIndex] : null;
 
   return (
-    <>
+    <div className="space-y-6">
+      {enableFilter && (
+        <div
+          role="tablist"
+          aria-label="Filter kategori galeri foto pondok"
+          className="flex flex-wrap gap-2"
+        >
+          {GALLERY_FILTER_GROUPS.map((group) => {
+            const isSelected = selectedGroup === group;
+            return (
+              <button
+                key={group}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => {
+                  setSelectedGroup(group);
+                  setActiveIndex(null);
+                }}
+                className={cn(
+                  "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
+                  isSelected
+                    ? "border-primary bg-primary text-white"
+                    : "border-line bg-surface text-ink hover:bg-primary-soft hover:text-primary",
+                )}
+              >
+                {group}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       <div className="columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
-        {items.map((item, index) => (
+        {visibleItems.map((item, index) => (
           <button
             key={item.id}
             ref={(el) => {
@@ -117,7 +167,7 @@ export function GalleryLightboxGrid({ items }: GalleryLightboxGridProps) {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`Pratinjau foto ${activeIndex + 1} dari ${items.length}`}
+          aria-label={`Pratinjau foto ${activeIndex + 1} dari ${visibleItems.length}`}
           onClick={closeLightbox}
           className="fixed inset-0 z-50 flex flex-col justify-between bg-black/90 p-4 backdrop-blur-xs sm:p-6"
         >
@@ -126,7 +176,7 @@ export function GalleryLightboxGrid({ items }: GalleryLightboxGridProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="text-sm font-medium text-white/85 tabular-nums">
-              {activeIndex + 1} / {items.length}
+              {activeIndex + 1} / {visibleItems.length}
             </div>
 
             <button
@@ -195,6 +245,6 @@ export function GalleryLightboxGrid({ items }: GalleryLightboxGridProps) {
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

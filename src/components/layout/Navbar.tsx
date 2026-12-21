@@ -53,7 +53,7 @@ export function Navbar() {
           <nav
             ref={dropdownRef}
             aria-label="Navigasi utama"
-            className="hidden items-center gap-0.5 lg:flex lg:gap-1"
+            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
           >
             {NAV_ITEMS.map((item) => {
               if (item.children && item.children.length > 0) {
@@ -72,7 +72,7 @@ export function Navbar() {
                         setDesktopDropdown(isOpen ? null : item.label)
                       }
                       className={cn(
-                        "inline-flex min-h-11 items-center gap-1 rounded-[var(--radius-control)] px-2.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 lg:gap-1.5 lg:px-3.5 lg:text-[15px]",
+                        "inline-flex min-h-11 items-center gap-1 rounded-[var(--radius-control)] px-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 xl:gap-1.5 xl:px-3.5 xl:text-[15px]",
                         isChildActive ? "text-primary" : "text-ink",
                       )}
                     >
@@ -121,7 +121,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-2.5 text-sm font-medium whitespace-nowrap transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 xl:px-3.5 xl:text-[15px]",
+                    "inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-primary-soft hover:text-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 xl:px-3.5 xl:text-[15px]",
                     pathname === item.href ||
                       (item.href !== "/" && pathname.startsWith(`${item.href}/`))
                       ? "bg-primary-soft text-primary"
@@ -134,12 +134,12 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <ButtonLink
               href="/psb"
               variant="primary"
               size="sm"
-              className="md:min-h-11 md:px-5 md:text-[15px]"
+              className="whitespace-nowrap md:min-h-11 md:px-4 md:text-sm xl:px-5 xl:text-[15px]"
             >
               <span className="md:hidden">Daftar</span>
               <span className="hidden md:inline">Daftar PSB 2027</span>

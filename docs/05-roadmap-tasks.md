@@ -40,6 +40,7 @@
   - [ ] Tambah profil Pengasuh Pondok & Kepala Unit (SMPIT, SMAIT, Salaf) di `/profil` (setelah data diterima)
   - [x] Bangun `/kepesantrenan` (jadwal lengkap, Madrasah Diniyah, tradisi pesantren, program & fasilitas) *(catatan aturan penjengukan/HP menunggu data klien)*
   - [x] Bangun `/profil/legalitas` (SK, NPSN, akreditasi per unit, NSPP, izin Kemenag)
+  - [x] Bangun `/galeri` (masonry ala Pinterest, filter kategori, & popup fullscreen) terpisah dari `/kabar`
   - [x] Siapkan `/kabar` & `/kabar/[slug]` dengan struktur berita/pengumuman/prestasi/agenda *(prestasi & berita terbaru menunggu data klien)*
 - [ ] Sesi foto & video (shot list di bawah) → ganti semua placeholder
 - [ ] Section Prestasi, Alumni, Testimoni

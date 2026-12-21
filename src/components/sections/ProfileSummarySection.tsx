@@ -17,8 +17,8 @@ export function ProfileSummarySection() {
   return (
     <Section id="profil-ringkas" surface="cream">
       <Container>
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-6 lg:col-span-7">
+        <div className="grid gap-y-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+          <div className="space-y-6 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
             <SectionHeading
               eyebrow="Profil & Sejarah Pondok"
               title="Lahir dari gotong royong warga Kuala Gading dan restu Tebuireng Pusat"
@@ -99,19 +99,9 @@ export function ProfileSummarySection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href="/profil" variant="secondary">
-                <span>Baca Sejarah &amp; Profil Lengkap</span>
-                <ArrowRight
-                  className="h-4 w-4"
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </ButtonLink>
-            </div>
           </div>
 
-          <div className="space-y-5 lg:col-span-5">
+          <div className="space-y-5 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
             <div className="overflow-hidden rounded-tl-[2.5rem] rounded-tr-[var(--radius-card)] rounded-br-[2.5rem] rounded-bl-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
               <div className="aspect-[16/10] w-full overflow-hidden rounded-tl-[calc(2.5rem-0.375rem)] rounded-tr-[calc(var(--radius-card)-0.375rem)] rounded-br-[calc(2.5rem-0.375rem)] rounded-bl-[calc(var(--radius-card)-0.375rem)] bg-primary-soft/40">
                 <Image
@@ -145,6 +135,21 @@ export function ProfileSummarySection() {
                 ))}
               </ul>
             </Card>
+          </div>
+
+          <div className="lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start">
+            <ButtonLink
+              href="/profil"
+              variant="secondary"
+              className="w-full sm:w-auto"
+            >
+              <span>Baca Sejarah &amp; Profil Lengkap</span>
+              <ArrowRight
+                className="h-4 w-4"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </ButtonLink>
           </div>
         </div>
       </Container>

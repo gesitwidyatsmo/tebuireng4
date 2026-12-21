@@ -10,7 +10,8 @@
 | `/kontak` | Alamat, peta, WA, jam layanan | 1 |
 | `/kepesantrenan` | Jadwal harian/mingguan/tahunan, Madrasah Diniyah, tradisi sorogan/bandongan/syawir/ro'an, asrama, aturan kunjungan & kesehatan | 1b (prioritas profil) |
 | `/profil/legalitas` | Izin Kemenag/NSPP, SK, NPSN, akreditasi tiap unit | 1b |
-| `/kabar` · `/kabar/[slug]` | Berita, prestasi santri, galeri kegiatan | 1b (dikelola Admin) |
+| `/galeri` | Galeri foto lingkungan & kegiatan santri (masonry Pinterest + filter kategori + popup fullscreen) | 1b |
+| `/kabar` · `/kabar/[slug]` | Berita, pengumuman, prestasi santri, agenda pondok | 1b (dikelola Admin) |
 | `/kebijakan-privasi` | Privasi | 1b |
 | `/admin` *(rencana)* | Panel Role Admin: atur konten website, mode tampilan Hero/Eyebrow (PSB vs Profil), toggle badge PSB, kelola Kabar/Prestasi/Pengasuh/Jadwal | Tahap Admin/CMS |
 

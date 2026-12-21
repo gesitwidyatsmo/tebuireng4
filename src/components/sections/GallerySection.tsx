@@ -10,21 +10,29 @@ export function GallerySection() {
 
   return (
     <Section id="galeri" surface="cream">
-      <Container className="space-y-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <Container className="grid gap-y-8 md:grid-cols-[1fr_auto] md:items-end md:gap-x-6 md:gap-y-8">
+        <div className="md:col-start-1 md:row-start-1">
           <SectionHeading
             eyebrow="Galeri Pondok"
             title="Potret lingkungan dan keseharian santri"
             description="Ketuk foto untuk memperbesar dan melihat gambaran suasana belajar, gedung kelas, serta kegiatan santri."
           />
+        </div>
 
-          <ButtonLink href="/kepesantrenan" variant="secondary" className="shrink-0">
-            <span>Lihat Kehidupan Santri</span>
+        <div className="md:col-span-2 md:row-start-2">
+          <GalleryLightboxGrid items={items} />
+        </div>
+
+        <div className="md:col-start-2 md:row-start-1 md:justify-self-end">
+          <ButtonLink
+            href="/galeri"
+            variant="secondary"
+            className="w-full shrink-0 sm:w-auto"
+          >
+            <span>Lihat Semua Galeri</span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </ButtonLink>
         </div>
-
-        <GalleryLightboxGrid items={items} />
       </Container>
     </Section>
   );
