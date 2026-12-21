@@ -1086,7 +1086,8 @@ export function AdminDashboardClient({
                                 Aktivitas Terbaru
                               </h2>
                               <p className="text-xs text-muted">
-                                Perubahan konten dan akun oleh pengurus.
+                                Perubahan konten dan akun oleh pengurus (waktu
+                                WIB).
                               </p>
                             </div>
                           </div>

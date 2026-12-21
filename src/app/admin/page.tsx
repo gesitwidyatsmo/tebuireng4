@@ -118,9 +118,13 @@ export default async function AdminDashboardPage() {
     entityType: row.entityType,
     entityId: row.entityId,
     createdAt: new Intl.DateTimeFormat("id-ID", {
-      dateStyle: "medium",
-      timeStyle: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
       timeZone: "Asia/Jakarta",
+      timeZoneName: "short",
     }).format(row.createdAt),
   }));
 
