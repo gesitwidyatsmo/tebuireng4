@@ -196,10 +196,14 @@ export default function KepesantrenanPage() {
           </Card>
 
           <div className="grid gap-5 md:grid-cols-2 md:gap-8">
-            {TRADISI_ITEMS.map((item) => {
+            {TRADISI_ITEMS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Card key={item.title} className="flex items-start gap-4">
+                <Card
+                  key={item.title}
+                  delayIndex={idx}
+                  className="flex items-start gap-4"
+                >
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary-soft text-primary">
                     <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   </div>
@@ -310,9 +314,11 @@ export default function KepesantrenanPage() {
           />
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {PROGRAMS.map((program) => (
+            {PROGRAMS.map((program, idx) => (
               <Card
                 key={program.title}
+                interactive
+                delayIndex={idx}
                 className="flex flex-col gap-4 overflow-hidden p-0"
               >
                 {program.image ? (
@@ -329,7 +335,7 @@ export default function KepesantrenanPage() {
                         width={program.image.width}
                         height={program.image.height}
                         loading="lazy"
-                        className="h-full w-full object-cover object-center"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out md:group-hover:scale-[1.04]"
                       />
                     </div>
                   )

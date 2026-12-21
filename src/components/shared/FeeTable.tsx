@@ -1,6 +1,8 @@
 "use client";
 
+import { m } from "motion/react";
 import { useState } from "react";
+import { CALM_EASE, MotionTabPill } from "@/components/motion/MotionPrimitives";
 import { Card } from "@/components/ui/Card";
 import {
   BIAYA_PENDAFTARAN,
@@ -43,24 +45,29 @@ export function FeeTable() {
                 type="button"
                 onClick={() => setSelectedUnit(unit.slug)}
                 className={cn(
-                  "min-h-11 rounded-[var(--radius-control)] px-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
+                  "relative min-h-11 rounded-[var(--radius-control)] px-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
                   isSelected
-                    ? "bg-primary text-white"
+                    ? "text-white"
                     : "text-muted hover:bg-primary-soft hover:text-primary",
                 )}
               >
-                {unit.shortName}
+                {isSelected && <MotionTabPill layoutId="fee-mobile-tab" />}
+                <span className="relative z-10">{unit.shortName}</span>
               </button>
             );
           })}
         </div>
 
-        <div
+        <m.div
+          key={activeUnit.slug}
           role="tabpanel"
           id={`fee-panel-${activeUnit.slug}`}
           aria-labelledby={`fee-tab-${activeUnit.slug}`}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: CALM_EASE }}
         >
-          <Card className="p-0 overflow-hidden">
+          <Card reveal={false} className="p-0 overflow-hidden">
             <div className="border-b border-line bg-primary-soft/50 px-5 py-4">
               <h3 className="font-heading text-lg font-bold text-ink">
                 Rincian Biaya {activeUnit.shortName}
@@ -112,7 +119,7 @@ export function FeeTable() {
               </div>
             </div>
           </Card>
-        </div>
+        </m.div>
       </div>
 
       {/* Desktop: Tabel 3 kolom jenjang */}

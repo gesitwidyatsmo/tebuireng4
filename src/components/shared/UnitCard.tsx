@@ -8,13 +8,18 @@ import { formatRupiah, hitungTotalDaftarUlang } from "@/lib/fees";
 
 interface UnitCardProps {
   unit: EducationUnit;
+  delayIndex?: number;
 }
 
-export function UnitCard({ unit }: UnitCardProps) {
+export function UnitCard({ unit, delayIndex = 0 }: UnitCardProps) {
   const totalDaftarUlang = hitungTotalDaftarUlang(unit.slug);
 
   return (
-    <Card interactive className="flex h-full flex-col justify-between gap-6">
+    <Card
+      interactive
+      delayIndex={delayIndex}
+      className="flex h-full flex-col justify-between gap-6"
+    >
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Badge variant="primary-soft">{unit.levelLabel}</Badge>

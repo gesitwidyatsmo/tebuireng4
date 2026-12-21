@@ -7,6 +7,8 @@ import {
   MapPin,
   ShieldCheck,
 } from "lucide-react";
+import { GsapCountUp } from "@/components/motion/GsapSplitHeading";
+import { MotionReveal } from "@/components/motion/MotionPrimitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -43,7 +45,10 @@ export function ProfileSummarySection() {
               </div>
             </Card>
 
-            <div className="space-y-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:space-y-0 sm:rounded-[var(--radius-card)] sm:border sm:border-line sm:bg-surface sm:p-5">
+            <MotionReveal
+              delay={0.08}
+              className="space-y-3 sm:grid sm:grid-cols-3 sm:gap-4 sm:space-y-0 sm:rounded-[var(--radius-card)] sm:border sm:border-line sm:bg-surface sm:p-5"
+            >
               <div className="grid grid-cols-2 gap-3 sm:contents">
                 <div className="rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
                   <div className="flex items-center gap-2.5 sm:block">
@@ -55,7 +60,7 @@ export function ProfileSummarySection() {
                       />
                     </div>
                     <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
-                      2014
+                      <GsapCountUp value={2014} startFrom={1995} />
                     </p>
                   </div>
                   <p className="mt-2 text-xs leading-snug text-muted sm:mt-0.5 md:text-sm">
@@ -73,7 +78,7 @@ export function ProfileSummarySection() {
                       />
                     </div>
                     <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
-                      2 Ha
+                      <GsapCountUp value={2} startFrom={0} suffix=" Ha" />
                     </p>
                   </div>
                   <p className="mt-2 text-xs leading-snug text-muted sm:mt-0.5 md:text-sm">
@@ -97,25 +102,27 @@ export function ProfileSummarySection() {
                   {SITE.nspp}
                 </span>
               </div>
-            </div>
+            </MotionReveal>
 
           </div>
 
           <div className="space-y-5 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
-            <div className="overflow-hidden rounded-tl-[2.5rem] rounded-tr-[var(--radius-card)] rounded-br-[2.5rem] rounded-bl-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-tl-[calc(2.5rem-0.375rem)] rounded-tr-[calc(var(--radius-card)-0.375rem)] rounded-br-[calc(2.5rem-0.375rem)] rounded-bl-[calc(var(--radius-card)-0.375rem)] bg-primary-soft/40">
-                <Image
-                  src="/images/gedung-kelas.webp"
-                  alt="Gedung ruang kelas tiga lantai dan lapangan olahraga Pondok Pesantren Tebuireng 4 Al-Ishlah"
-                  width={1200}
-                  height={588}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-center"
-                />
+            <MotionReveal delay={0.1}>
+              <div className="overflow-hidden rounded-tl-[2.5rem] rounded-tr-[var(--radius-card)] rounded-br-[2.5rem] rounded-bl-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
+                <div className="aspect-[16/10] w-full overflow-hidden rounded-tl-[calc(2.5rem-0.375rem)] rounded-tr-[calc(var(--radius-card)-0.375rem)] rounded-br-[calc(2.5rem-0.375rem)] rounded-bl-[calc(var(--radius-card)-0.375rem)] bg-primary-soft/40">
+                  <Image
+                    src="/images/gedung-kelas.webp"
+                    alt="Gedung ruang kelas tiga lantai dan lapangan olahraga Pondok Pesantren Tebuireng 4 Al-Ishlah"
+                    width={1200}
+                    height={588}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.02]"
+                  />
+                </div>
               </div>
-            </div>
+            </MotionReveal>
 
-            <Card className="space-y-3 p-5">
+            <Card delayIndex={1} className="space-y-3 p-5">
               <p className="text-xs font-semibold tracking-widest text-primary uppercase">
                 Sarana &amp; Fasilitas Pondok
               </p>

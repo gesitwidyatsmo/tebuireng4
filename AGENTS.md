@@ -32,6 +32,7 @@
 - [x] Deploy preview Vercel (`https://tebuireng4.vercel.app/`) & pembersihan aset mentah `public/`
 - [ ] Profil pengasuh/kepala unit & berita/prestasi terbaru (tunggu data klien)
 - [x] Audit aksesibilitas (`axe-core` 0 violation) & Lighthouse (A11y/BP/SEO 100, CLS 0, LCP mobile `/` 2.4s)
+- [x] Peningkatan animasi & micro-interaction (`GSAP` word-by-word heading reveal & count-up, `Motion` card reveal/hover & `layoutId` tab, `Lenis` smooth scroll tersinkron `ScrollTrigger`)
 - [ ] Uji di perangkat mobile fisik (Android/iPhone) + konfirmasi data ⚠️ klien + launch domain (`tebuireng4.com`)
 - [ ] Tahap akhir: Role Admin & manajemen konten dinamis (setelah launch & PPDB v2)
 Detail lengkap: `docs/05-roadmap-tasks.md`.

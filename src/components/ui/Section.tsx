@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { GsapSectionHeader } from "@/components/motion/GsapSplitHeading";
 import { cn } from "@/lib/cn";
 
 export type SectionSurface =
@@ -61,52 +62,14 @@ export function SectionHeading({
   tone = "light",
   className,
 }: SectionHeadingProps) {
-  const isCenter = align === "center";
-  const isDark = tone === "dark";
-
   return (
-    <div
-      className={cn(
-        "max-w-2xl space-y-3",
-        isCenter && "mx-auto text-center",
-        className,
-      )}
-    >
-      {eyebrow && (
-        <div className={cn("space-y-2", isCenter && "flex flex-col items-center")}>
-          <p
-            className={cn(
-              "text-[13px] font-semibold tracking-widest uppercase",
-              isDark ? "text-accent" : "text-primary",
-            )}
-          >
-            {eyebrow}
-          </p>
-          <span
-            className="block h-0.5 w-10 rounded-full bg-accent"
-            aria-hidden="true"
-          />
-        </div>
-      )}
-      <h2
-        className={cn(
-          "font-heading text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.2] font-bold tracking-tight",
-          isDark ? "text-white" : "text-ink",
-        )}
-      >
-        {title}
-      </h2>
-      {description && (
-        <p
-          className={cn(
-            "max-w-prose text-base leading-relaxed md:text-[17px]",
-            isDark ? "text-white/85" : "text-muted",
-            isCenter && "mx-auto",
-          )}
-        >
-          {description}
-        </p>
-      )}
-    </div>
+    <GsapSectionHeader
+      eyebrow={eyebrow}
+      title={title}
+      description={description}
+      align={align}
+      tone={tone}
+      className={className}
+    />
   );
 }

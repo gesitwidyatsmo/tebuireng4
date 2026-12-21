@@ -27,10 +27,11 @@ export function ProgramSection() {
           tabIndex={0}
           className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto rounded-[var(--radius-card)] px-5 pb-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
         >
-          {PROGRAMS.map((program) => (
+          {PROGRAMS.map((program, idx) => (
             <Card
               key={program.title}
               interactive
+              delayIndex={idx}
               className="flex w-[82vw] max-w-sm shrink-0 snap-start flex-col gap-4 p-0 overflow-hidden md:w-auto md:max-w-none"
             >
               {program.image ? (
@@ -47,7 +48,7 @@ export function ProgramSection() {
                       width={program.image.width}
                       height={program.image.height}
                       loading="lazy"
-                      className="h-full w-full object-cover object-center"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out md:group-hover:scale-[1.04]"
                     />
                   </div>
                 )

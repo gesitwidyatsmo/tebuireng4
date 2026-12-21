@@ -220,9 +220,10 @@ export default function LegalitasPage() {
           />
 
           <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
-            {UNITS.map((unit) => (
+            {UNITS.map((unit, idx) => (
               <Card
                 key={unit.slug}
+                delayIndex={idx}
                 className="flex flex-col justify-between gap-6"
               >
                 <div className="space-y-5">

@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { ChevronDown, MessageCircle, X } from "lucide-react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
+import { CALM_EASE } from "@/components/motion/MotionPrimitives";
+import { useSmoothScroll } from "@/components/motion/MotionProvider";
 import { BrandMark } from "@/components/shared/BrandMark";
 import { ButtonLink } from "@/components/ui/Button";
 import { OFFICIAL_WHATSAPP } from "@/data/contacts";
@@ -18,6 +21,7 @@ interface MobileMenuProps {
 
 export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
   const [openDropdown, setOpenDropdown] = useState<string | null>("Jenjang");
+  const { stop, start } = useSmoothScroll();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -28,23 +32,30 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    stop();
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = prevOverflow;
+      start();
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  }, [isOpen, onClose, stop, start]);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Menu navigasi"
-      className="fixed inset-0 z-50 flex flex-col bg-cream lg:hidden"
-    >
+    <AnimatePresence>
+      {isOpen && (
+        <m.div
+          key="mobile-menu-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu navigasi"
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: 24 }}
+          transition={{ duration: 0.24, ease: CALM_EASE }}
+          className="fixed inset-0 z-50 flex flex-col bg-cream lg:hidden"
+        >
       <div className="flex min-h-14 items-center justify-between border-b border-line px-5">
         <Link
           href="/"
@@ -170,6 +181,8 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
           </ButtonLink>
         </div>
       </div>
-    </div>
+        </m.div>
+      )}
+    </AnimatePresence>
   );
 }

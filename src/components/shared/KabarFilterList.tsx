@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Newspaper } from "lucide-react";
 import { useState } from "react";
+import { MotionTabPill } from "@/components/motion/MotionPrimitives";
 import { PlaceholderImage } from "@/components/shared/PlaceholderImage";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -42,13 +43,19 @@ export function KabarFilterList() {
               aria-selected={isSelected}
               onClick={() => setSelectedCategory(category)}
               className={cn(
-                "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
+                "relative inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30",
                 isSelected
-                  ? "border-primary bg-primary text-white"
+                  ? "border-transparent text-white"
                   : "border-line bg-surface text-ink hover:bg-primary-soft hover:text-primary",
               )}
             >
-              {category}
+              {isSelected && (
+                <MotionTabPill
+                  layoutId="kabar-filter-tab"
+                  className="rounded-full"
+                />
+              )}
+              <span className="relative z-10">{category}</span>
             </button>
           );
         })}
@@ -60,6 +67,7 @@ export function KabarFilterList() {
             <Card
               key={item.slug}
               interactive
+              delayIndex={index}
               className="flex h-full flex-col overflow-hidden p-0"
             >
               {item.image ? (
@@ -72,7 +80,7 @@ export function KabarFilterList() {
                     priority={index === 0}
                     fetchPriority={index === 0 ? "high" : undefined}
                     loading={index === 0 ? undefined : "lazy"}
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out md:group-hover:scale-[1.04]"
                   />
                 </div>
               ) : (

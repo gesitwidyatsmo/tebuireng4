@@ -4,9 +4,9 @@ import { PSB_STEPS } from "@/data/ppdb";
 export function StepFlow() {
   return (
     <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-      {PSB_STEPS.map((step) => (
+      {PSB_STEPS.map((step, idx) => (
         <li key={step.stepNumber} className="h-full">
-          <Card className="flex h-full flex-col gap-4">
+          <Card delayIndex={idx} className="flex h-full flex-col gap-4">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-base font-bold text-white tabular-nums">
                 {step.stepNumber}

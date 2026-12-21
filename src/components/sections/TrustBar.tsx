@@ -1,4 +1,5 @@
 import { ShieldCheck } from "lucide-react";
+import { MotionReveal } from "@/components/motion/MotionPrimitives";
 import { Container } from "@/components/ui/Container";
 import { TRUST_BAR_ITEMS } from "@/data/site";
 
@@ -10,8 +11,14 @@ export function TrustBar() {
     >
       <Container>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-          {TRUST_BAR_ITEMS.map((item) => (
-            <li key={item.title} className="flex items-start gap-3">
+          {TRUST_BAR_ITEMS.map((item, idx) => (
+            <MotionReveal
+              key={item.title}
+              as="li"
+              delay={idx * 0.05}
+              y={12}
+              className="flex items-start gap-3"
+            >
               <ShieldCheck
                 className="mt-0.5 h-5 w-5 shrink-0 text-primary"
                 strokeWidth={1.75}
@@ -23,7 +30,7 @@ export function TrustBar() {
                 </p>
                 <p className="text-sm leading-snug text-muted">{item.detail}</p>
               </div>
-            </li>
+            </MotionReveal>
           ))}
         </ul>
       </Container>

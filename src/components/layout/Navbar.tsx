@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { CALM_EASE } from "@/components/motion/MotionPrimitives";
 import { BrandMark } from "@/components/shared/BrandMark";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -87,29 +89,35 @@ export function Navbar() {
                       />
                     </button>
 
-                    {isOpen && (
-                      <div
-                        role="menu"
-                        className="absolute left-0 top-full mt-2 w-52 rounded-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card-hover)]"
-                      >
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            role="menuitem"
-                            onClick={() => setDesktopDropdown(null)}
-                            className={cn(
-                              "flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-sm font-medium transition-colors hover:bg-primary-soft hover:text-primary",
-                              pathname === child.href
-                                ? "bg-primary-soft text-primary"
-                                : "text-ink",
-                            )}
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
+                    <AnimatePresence>
+                      {isOpen && (
+                        <m.div
+                          role="menu"
+                          initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                          transition={{ duration: 0.16, ease: CALM_EASE }}
+                          className="absolute left-0 top-full mt-2 w-52 origin-top-left rounded-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card-hover)]"
+                        >
+                          {item.children.map((child) => (
+                            <Link
+                              key={child.href}
+                              href={child.href}
+                              role="menuitem"
+                              onClick={() => setDesktopDropdown(null)}
+                              className={cn(
+                                "flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-sm font-medium transition-colors hover:bg-primary-soft hover:text-primary",
+                                pathname === child.href
+                                  ? "bg-primary-soft text-primary"
+                                  : "text-ink",
+                              )}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </m.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               }

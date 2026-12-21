@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Building2, CheckCircle2, Compass, Landmark, ShieldCheck } from "lucide-react";
+import { GsapCountUp } from "@/components/motion/GsapSplitHeading";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { ArchFrame } from "@/components/shared/ArchFrame";
 import { Badge } from "@/components/ui/Badge";
@@ -214,7 +215,7 @@ export default function ProfilPage() {
             <div className="grid grid-cols-3 gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4">
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
-                  2 Ha
+                  <GsapCountUp value={2} startFrom={0} suffix=" Ha" />
                 </p>
                 <p className="text-xs text-muted">
                   Luas lahan awal pondok
@@ -222,13 +223,13 @@ export default function ProfilPage() {
               </div>
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
-                  45
+                  <GsapCountUp value={45} startFrom={0} />
                 </p>
                 <p className="text-xs text-muted">Santri perdana 2014</p>
               </div>
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
-                  2014
+                  <GsapCountUp value={2014} startFrom={1995} />
                 </p>
                 <p className="text-xs text-muted">Diresmikan Gus Sholah</p>
               </div>
@@ -333,8 +334,8 @@ export default function ProfilPage() {
           />
 
           <div className="grid gap-5 md:grid-cols-2">
-            {WHY_US_ITEMS.map((item) => (
-              <Card key={item.title} className="space-y-2">
+            {WHY_US_ITEMS.map((item, idx) => (
+              <Card key={item.title} delayIndex={idx} className="space-y-2">
                 <h3 className="font-heading text-lg font-bold text-ink">
                   {item.title}
                 </h3>
@@ -375,8 +376,12 @@ export default function ProfilPage() {
           />
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FACILITIES.map((facility) => (
-              <Card key={facility} className="flex items-center gap-3 p-5">
+            {FACILITIES.map((facility, idx) => (
+              <Card
+                key={facility}
+                delayIndex={idx}
+                className="flex items-center gap-3 p-5"
+              >
                 <CheckCircle2
                   className="h-5 w-5 shrink-0 text-primary"
                   strokeWidth={1.75}

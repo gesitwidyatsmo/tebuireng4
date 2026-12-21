@@ -1,4 +1,6 @@
 import { MessageCircle } from "lucide-react";
+import { GsapSplitHeading } from "@/components/motion/GsapSplitHeading";
+import { MotionReveal } from "@/components/motion/MotionPrimitives";
 import { GeoPattern } from "@/components/shared/GeoPattern";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -31,17 +33,27 @@ export function ClosingCTA({
       <GeoPattern />
       <Container className="relative">
         <div className="mx-auto max-w-3xl space-y-6 text-center">
-          <p className="text-[13px] font-semibold tracking-widest text-accent uppercase">
-            {eyebrow}
-          </p>
-          <h2 className="font-heading text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.15] font-extrabold tracking-tight text-white">
-            {headline}
-          </h2>
-          <p className="mx-auto max-w-prose text-base leading-relaxed text-white/85 md:text-lg">
-            {description}
-          </p>
+          <MotionReveal y={10}>
+            <p className="text-[13px] font-semibold tracking-widest text-accent uppercase">
+              {eyebrow}
+            </p>
+          </MotionReveal>
+          <GsapSplitHeading
+            as="h2"
+            text={headline}
+            className="font-heading text-[clamp(1.75rem,3.5vw,2.75rem)] leading-[1.15] font-extrabold tracking-tight text-white"
+          />
+          <MotionReveal delay={0.12} y={12}>
+            <p className="mx-auto max-w-prose text-base leading-relaxed text-white/85 md:text-lg">
+              {description}
+            </p>
+          </MotionReveal>
 
-          <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
+          <MotionReveal
+            delay={0.2}
+            y={14}
+            className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row"
+          >
             {directToForm ? (
               <ButtonLink
                 href={psbFormUrl("closing-cta")}
@@ -74,7 +86,7 @@ export function ClosingCTA({
               />
               <span>{CLOSING_CTA_COPY.secondaryCtaLabel}</span>
             </ButtonLink>
-          </div>
+          </MotionReveal>
           {footnote && (
             <p className="text-xs text-white/75">{footnote}</p>
           )}

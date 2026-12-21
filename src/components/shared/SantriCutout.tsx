@@ -36,7 +36,7 @@ export function SantriCutout({
         priority={priority}
         fetchPriority={priority ? "high" : undefined}
         loading={priority ? undefined : "lazy"}
-        className="relative z-10 h-full w-full object-contain object-bottom px-3 pt-4"
+        className="relative z-10 h-full w-full object-contain object-bottom px-3 pt-4 transition-transform duration-500 ease-out md:group-hover:scale-[1.03]"
       />
     </div>
   );

@@ -24,10 +24,11 @@ export function KabarPreviewSection() {
         </div>
 
         <div className="grid gap-6 md:col-span-2 md:row-start-2 md:grid-cols-3 md:gap-8">
-          {latestItems.map((item) => (
+          {latestItems.map((item, idx) => (
             <Card
               key={item.slug}
               interactive
+              delayIndex={idx}
               className="flex h-full flex-col overflow-hidden p-0"
             >
               {item.image ? (
@@ -38,7 +39,7 @@ export function KabarPreviewSection() {
                     width={item.image.width}
                     height={item.image.height}
                     loading="lazy"
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 ease-out md:group-hover:scale-[1.04]"
                   />
                 </div>
               ) : (

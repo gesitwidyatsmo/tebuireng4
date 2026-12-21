@@ -1,4 +1,5 @@
 import { BookOpenCheck } from "lucide-react";
+import { MotionReveal } from "@/components/motion/MotionPrimitives";
 import { UnitCard } from "@/components/shared/UnitCard";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -15,12 +16,15 @@ export function UnitCardsSection() {
         />
 
         <div className="grid gap-6 md:grid-cols-3 md:gap-8">
-          {UNITS.map((unit) => (
-            <UnitCard key={unit.slug} unit={unit} />
+          {UNITS.map((unit, idx) => (
+            <UnitCard key={unit.slug} unit={unit} delayIndex={idx} />
           ))}
         </div>
 
-        <div className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-primary/20 bg-primary-soft/60 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+        <MotionReveal
+          delay={0.12}
+          className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-primary/20 bg-primary-soft/60 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6"
+        >
           <div className="flex items-start gap-3">
             <BookOpenCheck
               className="mt-0.5 h-5 w-5 shrink-0 text-primary"
@@ -37,7 +41,7 @@ export function UnitCardsSection() {
               </p>
             </div>
           </div>
-        </div>
+        </MotionReveal>
       </Container>
     </Section>
   );

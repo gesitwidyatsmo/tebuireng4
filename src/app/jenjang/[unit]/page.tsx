@@ -211,8 +211,12 @@ export default async function UnitDetailPage({
           />
 
           <div className="grid gap-4 md:grid-cols-3 md:gap-6">
-            {unit.focus.map((point) => (
-              <Card key={point} className="flex items-start gap-3">
+            {unit.focus.map((point, idx) => (
+              <Card
+                key={point}
+                delayIndex={idx}
+                className="flex items-start gap-3"
+              >
                 <Check
                   className="mt-0.5 h-5 w-5 shrink-0 text-primary"
                   strokeWidth={2}

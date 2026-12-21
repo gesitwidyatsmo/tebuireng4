@@ -82,7 +82,7 @@ export default function KontakPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <Card className="border-primary/25 bg-surface p-6 md:p-8 space-y-5">
+              <Card reveal={false} className="border-primary/25 bg-surface p-6 md:p-8 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge variant="primary-soft">WhatsApp Utama PSB</Badge>
                   <span className="text-xs font-medium text-muted">
@@ -128,9 +128,10 @@ export default function KontakPage() {
           />
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {COMMITTEE_CONTACTS.map((person) => (
+            {COMMITTEE_CONTACTS.map((person, idx) => (
               <Card
                 key={person.phoneDisplay}
+                delayIndex={idx}
                 className="flex flex-col justify-between gap-5"
               >
                 <div className="space-y-2">

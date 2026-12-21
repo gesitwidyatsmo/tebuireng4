@@ -37,7 +37,7 @@ export function ScheduleWaves() {
 
   return (
     <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-      {GELOMBANG_LIST.map((wave) => {
+      {GELOMBANG_LIST.map((wave, idx) => {
         const isHighlighted = clientStatus?.gelombang.id === wave.id;
         const badgeLabel = isHighlighted
           ? clientStatus.status === "dibuka"
@@ -50,6 +50,7 @@ export function ScheduleWaves() {
         return (
           <Card
             key={wave.id}
+            delayIndex={idx}
             className={cn(
               "flex flex-col gap-5",
               isHighlighted && "border-primary ring-2 ring-primary/15",

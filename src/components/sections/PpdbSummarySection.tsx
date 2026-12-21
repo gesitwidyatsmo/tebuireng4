@@ -36,7 +36,7 @@ export function PpdbSummarySection() {
         </div>
 
         <div className="grid gap-6 md:col-span-2 md:row-start-2 lg:grid-cols-2 lg:gap-8">
-          <Card className="flex flex-col justify-between gap-6">
+          <Card delayIndex={0} className="flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-center gap-2.5 text-primary">
                 <CalendarDays
@@ -93,7 +93,7 @@ export function PpdbSummarySection() {
             </div>
           </Card>
 
-          <Card className="flex flex-col justify-between gap-6">
+          <Card delayIndex={1} className="flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-center gap-2.5 text-primary">
                 <Wallet

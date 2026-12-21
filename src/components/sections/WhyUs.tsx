@@ -20,7 +20,11 @@ export function WhyUs() {
           {WHY_US_ITEMS.map((item, idx) => {
             const Icon = WHY_ICONS[idx % WHY_ICONS.length];
             return (
-              <Card key={item.title} className="flex items-start gap-4">
+              <Card
+                key={item.title}
+                delayIndex={idx}
+                className="flex items-start gap-4"
+              >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-control)] bg-primary-soft text-primary">
                   <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 </div>
