@@ -10,7 +10,15 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { FACILITIES, FOUNDING_HISTORY, SITE, VISI_MISI, WHY_US_ITEMS } from "@/data/site";
+import {
+  FACILITIES,
+  FOUNDING_HISTORY,
+  HISTORY_STATS,
+  SITE,
+  SITE_MEDIA,
+  VISI_MISI,
+  WHY_US_ITEMS,
+} from "@/data/site";
 import { UNITS } from "@/data/units";
 import { formatTanggalID } from "@/lib/ppdb";
 
@@ -103,10 +111,10 @@ export default function ProfilPage() {
               <ArchFrame>
                 <div className="aspect-[16/10] w-full overflow-hidden bg-primary-soft/40">
                   <Image
-                    src="/images/gedung-kelas.webp"
-                    alt="Gedung ruang kelas tiga lantai dan lapangan olahraga Pondok Pesantren Tebuireng 4 Al-Ishlah"
-                    width={1200}
-                    height={588}
+                    src={SITE_MEDIA.profileHero.src}
+                    alt={SITE_MEDIA.profileHero.alt}
+                    width={SITE_MEDIA.profileHero.width}
+                    height={SITE_MEDIA.profileHero.height}
                     priority
                     fetchPriority="high"
                     className="h-full w-full object-cover object-center"
@@ -215,23 +223,37 @@ export default function ProfilPage() {
             <div className="grid grid-cols-3 gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4">
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
-                  <GsapCountUp value={2} startFrom={0} suffix=" Ha" />
+                  <GsapCountUp
+                    value={HISTORY_STATS.initialLandArea.value}
+                    startFrom={0}
+                    suffix={HISTORY_STATS.initialLandArea.suffix}
+                  />
                 </p>
                 <p className="text-xs text-muted">
-                  Luas lahan awal pondok
+                  {HISTORY_STATS.initialLandArea.label}
                 </p>
               </div>
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
-                  <GsapCountUp value={45} startFrom={0} />
+                  <GsapCountUp
+                    value={HISTORY_STATS.pioneerStudents.value}
+                    startFrom={0}
+                  />
                 </p>
-                <p className="text-xs text-muted">Santri perdana 2014</p>
+                <p className="text-xs text-muted">
+                  {HISTORY_STATS.pioneerStudents.label}
+                </p>
               </div>
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
-                  <GsapCountUp value={2014} startFrom={1995} />
+                  <GsapCountUp
+                    value={HISTORY_STATS.establishedYear.value}
+                    startFrom={1995}
+                  />
                 </p>
-                <p className="text-xs text-muted">Diresmikan Gus Sholah</p>
+                <p className="text-xs text-muted">
+                  {HISTORY_STATS.establishedYear.label}
+                </p>
               </div>
             </div>
           </div>

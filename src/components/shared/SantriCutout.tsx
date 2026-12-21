@@ -1,8 +1,12 @@
 import Image from "next/image";
 import { GeoPattern } from "@/components/shared/GeoPattern";
+import { SITE_MEDIA } from "@/data/site";
 import { cn } from "@/lib/cn";
 
 interface SantriCutoutProps {
+  src?: string;
+  width?: number;
+  height?: number;
   alt: string;
   aspectClass?: string;
   priority?: boolean;
@@ -14,6 +18,9 @@ interface SantriCutoutProps {
  * agar seluruh santri tampil utuh tanpa terpotong di berbagai rasio layar.
  */
 export function SantriCutout({
+  src = SITE_MEDIA.heroCutout.src,
+  width = SITE_MEDIA.heroCutout.width,
+  height = SITE_MEDIA.heroCutout.height,
   alt,
   aspectClass = "aspect-[4/3]",
   priority = false,
@@ -29,10 +36,10 @@ export function SantriCutout({
     >
       <GeoPattern className="text-primary opacity-[0.06]" />
       <Image
-        src="/images/hero-santri.webp"
+        src={src}
         alt={alt}
-        width={960}
-        height={858}
+        width={width}
+        height={height}
         priority={priority}
         fetchPriority={priority ? "high" : undefined}
         loading={priority ? undefined : "lazy"}

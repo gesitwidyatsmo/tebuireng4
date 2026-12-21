@@ -13,7 +13,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { FACILITIES, FOUNDING_HISTORY, SITE, VISI_MISI } from "@/data/site";
+import {
+  FACILITIES,
+  FOUNDING_HISTORY,
+  HISTORY_STATS,
+  SITE,
+  SITE_MEDIA,
+  VISI_MISI,
+} from "@/data/site";
 
 export function ProfileSummarySection() {
   return (
@@ -60,11 +67,14 @@ export function ProfileSummarySection() {
                       />
                     </div>
                     <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
-                      <GsapCountUp value={2014} startFrom={1995} />
+                      <GsapCountUp
+                        value={HISTORY_STATS.establishedYear.value}
+                        startFrom={1995}
+                      />
                     </p>
                   </div>
                   <p className="mt-2 text-xs leading-snug text-muted sm:mt-0.5 md:text-sm">
-                    Diresmikan Gus Sholah
+                    {HISTORY_STATS.establishedYear.label}
                   </p>
                 </div>
 
@@ -78,11 +88,15 @@ export function ProfileSummarySection() {
                       />
                     </div>
                     <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
-                      <GsapCountUp value={2} startFrom={0} suffix=" Ha" />
+                      <GsapCountUp
+                        value={HISTORY_STATS.initialLandArea.value}
+                        startFrom={0}
+                        suffix={HISTORY_STATS.initialLandArea.suffix}
+                      />
                     </p>
                   </div>
                   <p className="mt-2 text-xs leading-snug text-muted sm:mt-0.5 md:text-sm">
-                    Luas lahan awal pondok
+                    {HISTORY_STATS.initialLandArea.label}
                   </p>
                 </div>
               </div>
@@ -111,10 +125,10 @@ export function ProfileSummarySection() {
               <div className="overflow-hidden rounded-tl-[2.5rem] rounded-tr-[var(--radius-card)] rounded-br-[2.5rem] rounded-bl-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-tl-[calc(2.5rem-0.375rem)] rounded-tr-[calc(var(--radius-card)-0.375rem)] rounded-br-[calc(2.5rem-0.375rem)] rounded-bl-[calc(var(--radius-card)-0.375rem)] bg-primary-soft/40">
                   <Image
-                    src="/images/gedung-kelas.webp"
-                    alt="Gedung ruang kelas tiga lantai dan lapangan olahraga Pondok Pesantren Tebuireng 4 Al-Ishlah"
-                    width={1200}
-                    height={588}
+                    src={SITE_MEDIA.profileSummary.src}
+                    alt={SITE_MEDIA.profileSummary.alt}
+                    width={SITE_MEDIA.profileSummary.width}
+                    height={SITE_MEDIA.profileSummary.height}
                     loading="lazy"
                     className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.02]"
                   />

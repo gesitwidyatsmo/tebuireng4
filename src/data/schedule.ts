@@ -141,3 +141,42 @@ export const PROGRAMS: ProgramItem[] = [
       "Apresiasi capaian belajar santri setiap akhir tahun ajaran bersama wali santri dan tradisi silaturahmi ke Tebuireng Pusat Jombang.",
   },
 ];
+
+export type TraditionIconName =
+  | "book-open"
+  | "moon-star"
+  | "clock"
+  | "heart-handshake";
+
+export interface TraditionItem {
+  iconName: TraditionIconName;
+  title: string;
+  description: string;
+}
+
+export const TRADISI_ITEMS: TraditionItem[] = [
+  {
+    iconName: "book-open",
+    title: "Sorogan Al-Qur'an & Fasholatan",
+    description:
+      "Pembinaan bacaan Al-Qur'an dan hafalan surat pendek pagi hari (05.20–06.10 WIB), dilanjutkan setoran langsung ba'da Maghrib (18.45–19.30 WIB).",
+  },
+  {
+    iconName: "moon-star",
+    title: "Bandongan, Syawir & Ubudiyah",
+    description:
+      "Kajian kitab kuning secara kolektif, diskusi ilmiah santri (syawir), dan pembiasaan praktik ibadah setiap malam pukul 20.10–21.00 WIB.",
+  },
+  {
+    iconName: "clock",
+    title: "Pembiasaan Ibadah Berjamaah",
+    description:
+      "Ritme harian dimulai pukul 04.00 WIB dengan sholat tahajud, sholat fardhu lima waktu berjamaah, hingga sholat dhuha bersama sebelum kelas formal.",
+  },
+  {
+    iconName: "heart-handshake",
+    title: "Ta'dib, Ro'an & Ziarah Masyayikh",
+    description:
+      "Pembinaan kamar dan akhlak tiap pekan, kerja bakti (ro'an) Jumat pagi, istighosah bulanan, serta tradisi silaturahmi tahunan ke Tebuireng Pusat.",
+  },
+];

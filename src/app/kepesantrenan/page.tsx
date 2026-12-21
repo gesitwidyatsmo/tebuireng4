@@ -25,9 +25,11 @@ import {
   ANNUAL_ACTIVITIES,
   DAILY_SCHEDULE,
   PROGRAMS,
+  TRADISI_ITEMS,
   WEEKLY_ACTIVITIES,
+  type TraditionIconName,
 } from "@/data/schedule";
-import { FACILITIES, SITE } from "@/data/site";
+import { FACILITIES, SITE, SITE_MEDIA } from "@/data/site";
 import { MADRASAH_DINIYAH } from "@/data/units";
 
 export const metadata: Metadata = {
@@ -62,32 +64,12 @@ const kepesantrenanJsonLd = {
   ],
 };
 
-const TRADISI_ITEMS = [
-  {
-    icon: BookOpen,
-    title: "Sorogan Al-Qur'an & Fasholatan",
-    description:
-      "Pembinaan bacaan Al-Qur'an dan hafalan surat pendek pagi hari (05.20–06.10 WIB), dilanjutkan setoran langsung ba'da Maghrib (18.45–19.30 WIB).",
-  },
-  {
-    icon: MoonStar,
-    title: "Bandongan, Syawir & Ubudiyah",
-    description:
-      "Kajian kitab kuning secara kolektif, diskusi ilmiah santri (syawir), dan pembiasaan praktik ibadah setiap malam pukul 20.10–21.00 WIB.",
-  },
-  {
-    icon: Clock,
-    title: "Pembiasaan Ibadah Berjamaah",
-    description:
-      "Ritme harian dimulai pukul 04.00 WIB dengan sholat tahajud, sholat fardhu lima waktu berjamaah, hingga sholat dhuha bersama sebelum kelas formal.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Ta'dib, Ro'an & Ziarah Masyayikh",
-    description:
-      "Pembinaan kamar dan akhlak tiap pekan, kerja bakti (ro'an) Jumat pagi, istighosah bulanan, serta tradisi silaturahmi tahunan ke Tebuireng Pusat.",
-  },
-] as const;
+const TRADISI_ICON_MAP: Record<TraditionIconName, typeof BookOpen> = {
+  "book-open": BookOpen,
+  "moon-star": MoonStar,
+  clock: Clock,
+  "heart-handshake": HeartHandshake,
+};
 
 export default function KepesantrenanPage() {
   return (
@@ -140,10 +122,10 @@ export default function KepesantrenanPage() {
               <ArchFrame>
                 <div className="aspect-[16/10] w-full overflow-hidden bg-primary-soft/40">
                   <Image
-                    src="/images/santri-putri.webp"
-                    alt="Santri putri Pondok Pesantren Tebuireng 4 Al-Ishlah membaca Al-Qur'an dan kitab"
-                    width={1200}
-                    height={652}
+                    src={SITE_MEDIA.kepesantrenanHero.src}
+                    alt={SITE_MEDIA.kepesantrenanHero.alt}
+                    width={SITE_MEDIA.kepesantrenanHero.width}
+                    height={SITE_MEDIA.kepesantrenanHero.height}
                     priority
                     fetchPriority="high"
                     className="h-full w-full object-cover object-center"
@@ -197,7 +179,7 @@ export default function KepesantrenanPage() {
 
           <div className="grid gap-5 md:grid-cols-2 md:gap-8">
             {TRADISI_ITEMS.map((item, idx) => {
-              const Icon = item.icon;
+              const Icon = TRADISI_ICON_MAP[item.iconName];
               return (
                 <Card
                   key={item.title}

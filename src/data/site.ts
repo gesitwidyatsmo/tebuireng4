@@ -39,6 +39,8 @@ export const SITE = {
     psbOffice: "Kantor PSB, Jl. Perintis No. 03, Desa Kuala Gading",
     mapsSearchUrl:
       "https://www.google.com/maps/search/?api=1&query=Pondok+Pesantren+Tebuireng+4+Al-Ishlah+Kuala+Gading+Indragiri+Hulu",
+    mapsEmbedUrl:
+      "https://maps.google.com/maps?q=Pondok+Pesantren+Tebuireng+4+Al-Ishlah+Kuala+Gading+Indragiri+Hulu&t=&z=14&ie=UTF8&iwloc=&output=embed",
   },
   copyrightYear: 2027,
 } as const;
@@ -254,3 +256,58 @@ export const FOUNDING_HISTORY = {
     },
   ],
 } as const;
+
+export interface HistoryStat {
+  value: number;
+  suffix?: string;
+  label: string;
+}
+
+export const HISTORY_STATS: {
+  establishedYear: HistoryStat;
+  initialLandArea: HistoryStat;
+  pioneerStudents: HistoryStat;
+} = {
+  establishedYear: { value: 2014, label: "Diresmikan Gus Sholah" },
+  initialLandArea: { value: 2, suffix: " Ha", label: "Luas lahan awal pondok" },
+  pioneerStudents: { value: 45, label: "Santri perdana 2014" },
+};
+
+export interface MediaAsset {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export const SITE_MEDIA: {
+  heroCutout: MediaAsset;
+  profileSummary: MediaAsset;
+  profileHero: MediaAsset;
+  kepesantrenanHero: MediaAsset;
+} = {
+  heroCutout: {
+    src: "/images/hero-santri.webp",
+    width: 960,
+    height: 858,
+    alt: "Santri Pondok Pesantren Tebuireng 4 Al-Ishlah mengaji bersama",
+  },
+  profileSummary: {
+    src: "/images/gedung-kelas.webp",
+    width: 1200,
+    height: 588,
+    alt: "Gedung ruang kelas tiga lantai dan lapangan olahraga Pondok Pesantren Tebuireng 4 Al-Ishlah",
+  },
+  profileHero: {
+    src: "/images/gedung-kelas.webp",
+    width: 1200,
+    height: 588,
+    alt: "Gedung ruang kelas tiga lantai dan lapangan olahraga Pondok Pesantren Tebuireng 4 Al-Ishlah",
+  },
+  kepesantrenanHero: {
+    src: "/images/santri-putri.webp",
+    width: 1200,
+    height: 652,
+    alt: "Santri putri Pondok Pesantren Tebuireng 4 Al-Ishlah membaca Al-Qur'an dan kitab",
+  },
+};

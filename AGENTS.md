@@ -34,7 +34,7 @@
 - [x] Audit aksesibilitas (`axe-core` 0 violation) & Lighthouse (A11y/BP/SEO 100, CLS 0, LCP mobile `/` 2.4s)
 - [x] Peningkatan animasi & micro-interaction (`GSAP` word-by-word heading reveal & count-up, `Motion` card reveal/hover & `layoutId` tab, `Lenis` smooth scroll tersinkron `ScrollTrigger`)
 - [ ] Uji di perangkat mobile fisik (Android/iPhone) + konfirmasi data ⚠️ klien + launch domain (`tebuireng4.com`)
-- [ ] Tahap akhir: Role Admin & manajemen konten dinamis (setelah launch & PPDB v2)
+- [ ] Tahap akhir: Role Admin & manajemen konten dinamis — **Arsitektur Opsi B (Next.js SSR + MySQL Hostinger + Auth + Cloudflare R2) & fondasi skema/seed selesai; UI & API `/admin` tahap berikutnya**
 Detail lengkap: `docs/05-roadmap-tasks.md`.
 
 ## 4. Peta Dokumen
@@ -45,6 +45,7 @@ Detail lengkap: `docs/05-roadmap-tasks.md`.
 | `docs/03-sitemap-wireframe.md` | Navigasi, footer, wireframe tiap halaman | Sebelum membuat halaman |
 | `docs/04-tech-architecture.md` | Struktur folder, konvensi kode, SEO, performa, deploy | Sebelum menulis kode |
 | `docs/05-roadmap-tasks.md` | Fase & checklist tugas | Awal & akhir tiap sesi |
+| `docs/06-admin-architecture.md` | Arsitektur Role Admin Opsi B (MySQL Hostinger, Drizzle, Auth, R2) | Sebelum membangun modul `/admin` |
 | `docs/reference/` | Konsep awal, audit PSB + spesifikasi PPDB v2, brief untuk pengelola PSB, scan brosur | Referensi/alasan di balik keputusan |
 
 ## 5. Aturan Kerja (wajib)

@@ -43,9 +43,6 @@ const kontakJsonLd = {
   ],
 };
 
-const MAPS_EMBED_URL =
-  "https://maps.google.com/maps?q=Pondok+Pesantren+Tebuireng+4+Al-Ishlah+Kuala+Gading+Indragiri+Hulu&t=&z=14&ie=UTF8&iwloc=&output=embed";
-
 export default function KontakPage() {
   return (
     <main>
@@ -243,7 +240,7 @@ export default function KontakPage() {
               <div className="aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-card)-0.375rem)] bg-primary-soft md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[360px]">
                 <iframe
                   title={`Peta lokasi ${SITE.name}`}
-                  src={MAPS_EMBED_URL}
+                  src={SITE.address.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="h-full w-full border-0"

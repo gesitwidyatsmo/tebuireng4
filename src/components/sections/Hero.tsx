@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/Section";
 import {
   ACTIVE_HERO_SETTINGS,
   HERO_COPY,
+  SITE_MEDIA,
   type HeroDisplaySettings,
 } from "@/data/site";
 
@@ -48,7 +49,10 @@ export function Hero({ settings = ACTIVE_HERO_SETTINGS }: HeroProps) {
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             <ArchFrame>
               <SantriCutout
-                alt="Santri Pondok Pesantren Tebuireng 4 Al-Ishlah mengaji bersama"
+                src={SITE_MEDIA.heroCutout.src}
+                width={SITE_MEDIA.heroCutout.width}
+                height={SITE_MEDIA.heroCutout.height}
+                alt={SITE_MEDIA.heroCutout.alt}
                 aspectClass="aspect-[4/4] md:aspect-[4/4]"
                 priority
               />
