@@ -1,6 +1,7 @@
 import {
   BROCHURE_TOTAL,
   FEE_ITEMS,
+  type FeeItem,
 } from "@/data/fees";
 import type { UnitSlug } from "@/data/units";
 
@@ -18,16 +19,19 @@ export function formatRupiah(amount: number): string {
 }
 
 /**
- * Menghitung total biaya daftar ulang dari rincian FEE_ITEMS.
- * Mengeluarkan peringatan build/runtime jika hasil hitung berbeda dari BROCHURE_TOTAL.
+ * Menghitung total biaya daftar ulang dari rincian `items` dan membandingkannya dengan `brochureTotal`.
  */
-export function hitungTotalDaftarUlang(unit: UnitSlug): number {
-  const computed = FEE_ITEMS.reduce(
+export function computeTotalDaftarUlang(
+  unit: UnitSlug,
+  items: FeeItem[] = FEE_ITEMS,
+  brochureTotal: Record<UnitSlug, number> = BROCHURE_TOTAL,
+): number {
+  const computed = items.reduce(
     (sum, item) => sum + (item.amount[unit] ?? 0),
     0,
   );
 
-  const brochure = BROCHURE_TOTAL[unit];
+  const brochure = brochureTotal[unit];
   if (computed !== brochure && !warnedUnits.has(unit)) {
     warnedUnits.add(unit);
     console.warn(
@@ -38,10 +42,20 @@ export function hitungTotalDaftarUlang(unit: UnitSlug): number {
   return computed;
 }
 
+/**
+ * Menghitung total biaya daftar ulang dari rincian FEE_ITEMS default.
+ */
+export function hitungTotalDaftarUlang(unit: UnitSlug): number {
+  return computeTotalDaftarUlang(unit, FEE_ITEMS, BROCHURE_TOTAL);
+}
+
 /** Mengembalikan total daftar ulang terendah di antara ketiga jenjang. */
-export function getMinimumDaftarUlang(): number {
+export function getMinimumDaftarUlang(
+  items: FeeItem[] = FEE_ITEMS,
+  brochureTotal: Record<UnitSlug, number> = BROCHURE_TOTAL,
+): number {
   const totals: number[] = (["smpit", "smait", "salaf"] as UnitSlug[]).map(
-    (unit) => hitungTotalDaftarUlang(unit),
+    (unit) => computeTotalDaftarUlang(unit, items, brochureTotal),
   );
   return Math.min(...totals);
 }
