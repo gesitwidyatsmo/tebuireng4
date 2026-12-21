@@ -132,5 +132,5 @@ Media sosial: Facebook `Tebuirengalishlah` · Instagram `psb_tebuireng4` · TikT
 3. Daftar ekstrakurikuler & program unggulan (tahfidz? target hafalan?).
 4. Foto & video asli, logo vektor, foto peresmian Gus Sholah.
 5. Testimoni wali santri (nama, kota, izin tampil).
-6. Aturan kunjungan/penjengukan, kebijakan HP, layanan kesehatan (untuk FAQ).
-7. Apakah ada asrama putri? (ada panitia ustadzah & syarat "berjilbab untuk putri").
+6. Aturan kunjungan/penjengukan & layanan kesehatan (kebijakan HP & alat elektronik sudah terkonfirmasi dilarang sesuai lembaran perlengkapan PSB 2027/2028).
+7. ~~Apakah ada asrama putri?~~ ✅ **Terkonfirmasi ada asrama Putra & Putri** (terdapat lembaran resmi *Peralatan yang Harus Dibawa & Barang-Barang yang Dilarang* untuk Putra dan Putri Tahun Pelajaran 2027/2028; data terpasang di `src/data/packing.ts`).

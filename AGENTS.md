@@ -27,7 +27,7 @@
 - [x] Dokumen panduan (`AGENTS.md` + `docs/`)
 - [x] Scaffold Next.js + design tokens
 - [x] Halaman Beranda (rebalanced ke Opsi A Seimbang sesuai kesepakatan 17 Des 2026)
-- [x] Halaman Biaya & PPDB
+- [x] Halaman Biaya & PPDB (termasuk daftar perlengkapan masuk pondok & barang dilarang Putra/Putri di `/psb#perlengkapan`)
 - [x] Halaman Jenjang (SMPIT/SMAIT/Salaf), Profil, Legalitas (`/profil/legalitas`), Kepesantrenan (`/kepesantrenan`), Kabar (`/kabar`), Kontak
 - [x] Deploy preview Vercel (`https://tebuireng4.vercel.app/`) & pembersihan aset mentah `public/`
 - [ ] Profil pengasuh/kepala unit & berita/prestasi terbaru (tunggu data klien)

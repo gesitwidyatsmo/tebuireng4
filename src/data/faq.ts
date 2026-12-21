@@ -31,6 +31,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     scope: "umum",
   },
   {
+    question: "Apakah santri boleh membawa HP, dan perlengkapan apa yang wajib dibawa?",
+    answer:
+      "Santri dilarang membawa HP dan alat elektronik lainnya (seperti setrika, MP3, dan pemanas air). Perlengkapan yang wajib dibawa meliputi pakaian ibadah dan harian sesuai ketentuan Putra/Putri (misalnya sarung dan peci hitam untuk putra; mukena putih terusan, gamis, dan jilbab tidak menerawang min. 115 × 115 cm untuk putri), perlengkapan mandi, alat makan, buku tulis, serta atribut Pramuka. Daftar lengkap 22 item Putra, 24 item Putri, dan barang terlarang tersedia di bagian Perlengkapan Masuk Pondok pada halaman Biaya & PSB.",
+    scope: "umum",
+  },
+  {
     question: "Bagaimana cara mendaftar PSB 2027/2028 secara online?",
     answer:
       "Ayah/Bunda dapat mengisi formulir melalui portal resmi psbtebuireng4.com/formulir, kemudian mentransfer biaya pendaftaran Rp 180.000 ke rekening BSI 7266673517 a.n. Yayasan Al Ishlah Kuala Gading dan mengirim bukti transfer ke WhatsApp 0851-7305-8418 (Ustadzah Dhiyah Maharani).",

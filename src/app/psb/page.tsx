@@ -14,6 +14,7 @@ import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { CopyButton } from "@/components/shared/CopyButton";
 import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { FeeTable } from "@/components/shared/FeeTable";
+import { PackingGuideTabs } from "@/components/shared/PackingGuideTabs";
 import { RequirementsChecklist } from "@/components/shared/RequirementsChecklist";
 import { ScheduleWaves } from "@/components/shared/ScheduleWaves";
 import { StatusPSBBadge } from "@/components/shared/StatusPSBBadge";
@@ -411,8 +412,21 @@ export default function PsbPage() {
         </Container>
       </Section>
 
-      {/* 7. FAQ PSB */}
-      <Section id="faq" surface="cream">
+      {/* 7. Perlengkapan Masuk Pondok & Barang Dilarang */}
+      <Section id="perlengkapan" surface="cream">
+        <Container className="space-y-8">
+          <SectionHeading
+            eyebrow="Perlengkapan Masuk Pondok"
+            title="Barang yang harus dibawa & barang yang dilarang"
+            description="Panduan resmi perlengkapan pribadi, pakaian, peralatan belajar, serta barang terlarang untuk santri putra dan putri."
+          />
+
+          <PackingGuideTabs />
+        </Container>
+      </Section>
+
+      {/* 8. FAQ PSB */}
+      <Section id="faq" surface="surface">
         <Container className="space-y-8">
           <SectionHeading
             eyebrow="FAQ PSB"
@@ -423,7 +437,7 @@ export default function PsbPage() {
         </Container>
       </Section>
 
-      {/* 8. CTA Akhir */}
+      {/* 9. CTA Akhir */}
       <ClosingCTA
         directToForm
         headline={`Siap Daftarkan Ananda di PSB ${ACADEMIC_YEAR}?`}

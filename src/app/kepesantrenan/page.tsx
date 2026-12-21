@@ -364,21 +364,32 @@ export default function KepesantrenanPage() {
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-1">
                 <h2 className="font-heading text-xl font-bold text-ink">
-                  Fasilitas Asrama &amp; Informasi Wali Santri
+                  Fasilitas Asrama &amp; Ketentuan Barang Bawaan
                 </h2>
-                <p className="text-sm text-muted md:text-base">
-                  Rincian tata tertib kunjungan wali santri, ketentuan gawai, dan
-                  daftar ekstrakurikuler lengkap dapat dikonfirmasi langsung ke
-                  pengurus pondok.
+                <p className="max-w-prose text-sm text-muted md:text-base">
+                  Santri tidak diperbolehkan membawa HP maupun alat elektronik
+                  lainnya ke asrama. Daftar perlengkapan wajib Putra/Putri dan
+                  barang terlarang tersedia lengkap pada panduan PSB, sementara
+                  rincian jadwal kunjungan dan ekstrakurikuler dapat
+                  dikonfirmasi ke pengurus pondok.
                 </p>
               </div>
-              <Link
-                href="/kontak"
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-              >
-                <span>Hubungi Pengurus Pondok</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href="/psb#perlengkapan"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                >
+                  <span>Cek Perlengkapan &amp; Larangan</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/kontak"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                >
+                  <span>Hubungi Pengurus Pondok</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
