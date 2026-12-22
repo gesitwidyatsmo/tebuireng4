@@ -6,6 +6,7 @@ import { recordAuditLog } from "@/lib/audit";
 import { authorizeAdmin, handleAdminApiError } from "@/lib/auth/api-guard";
 import { getClientIp } from "@/lib/auth/rate-limit";
 import { CACHE_TAGS, invalidateContent } from "@/lib/cache";
+import { deleteR2Object } from "@/lib/r2";
 
 const ctaSchema = z.object({
   label: z.string().trim().min(1).max(80),
@@ -33,6 +34,7 @@ const heroPayloadSchema = z.object({
       width: z.number().int().positive(),
       height: z.number().int().positive(),
       alt: z.string().trim().min(1).max(255),
+      r2Key: z.string().trim().max(255).optional(),
     })
     .optional(),
 });
@@ -86,6 +88,8 @@ export async function PUT(request: NextRequest) {
     if (data.heroImage) {
       const currentMedia =
         (await getSettingValue<typeof SITE_MEDIA>("site_media")) ?? SITE_MEDIA;
+      const oldHeroR2Key = currentMedia.heroCutout.r2Key;
+
       await upsertSiteSetting(
         "site_media",
         {
@@ -94,6 +98,16 @@ export async function PUT(request: NextRequest) {
         },
         auth.session.userId,
       );
+
+      // Hapus objek lama hanya setelah site_media baru tersimpan dan key-nya berganti.
+      if (oldHeroR2Key && oldHeroR2Key !== data.heroImage.r2Key) {
+        await deleteR2Object(oldHeroR2Key).catch((error) => {
+          console.error(
+            "[hero] Gagal menghapus foto hero lama dari Cloudflare R2:",
+            error,
+          );
+        });
+      }
     }
 
     await recordAuditLog({

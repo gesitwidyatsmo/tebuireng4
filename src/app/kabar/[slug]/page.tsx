@@ -9,14 +9,13 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { KABAR_ITEMS, getKabarBySlug } from "@/data/kabar";
-import { SITE } from "@/data/site";
-
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return KABAR_ITEMS.map((item) => ({ slug: item.slug }));
-}
+import {
+  getContactsData,
+  getPsbData,
+  getPublishedKabarBySlug,
+  getPublishedKabarPosts,
+  getSiteContent,
+} from "@/lib/repositories/content";
 
 export async function generateMetadata({
   params,
@@ -24,7 +23,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = getKabarBySlug(slug);
+  const [item, siteBundle] = await Promise.all([
+    getPublishedKabarBySlug(slug),
+    getSiteContent(),
+  ]);
   if (!item) return {};
 
   return {
@@ -34,10 +36,10 @@ export async function generateMetadata({
       canonical: `/kabar/${item.slug}`,
     },
     openGraph: {
-      title: `${item.title} | ${SITE.name}`,
+      title: `${item.title} | ${siteBundle.site.name}`,
       description: item.excerpt,
-      url: `${SITE.url}/kabar/${item.slug}`,
-      siteName: SITE.name,
+      url: `${siteBundle.site.url}/kabar/${item.slug}`,
+      siteName: siteBundle.site.name,
       locale: "id_ID",
       type: "article",
     },
@@ -50,30 +52,40 @@ export default async function KabarDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = getKabarBySlug(slug);
+  const [item, allPosts, siteBundle, contacts, psb] = await Promise.all([
+    getPublishedKabarBySlug(slug),
+    getPublishedKabarPosts(),
+    getSiteContent(),
+    getContactsData(),
+    getPsbData(),
+  ]);
 
   if (!item) {
     notFound();
   }
 
-  const otherItems = KABAR_ITEMS.filter((entry) => entry.slug !== item.slug);
+  const otherItems = allPosts
+    .filter((entry) => entry.slug !== item.slug)
+    .slice(0, 4);
+
+  const { site, closingCta } = siteBundle;
 
   const detailJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
+      { "@type": "ListItem", position: 1, name: "Beranda", item: site.url },
       {
         "@type": "ListItem",
         position: 2,
         name: "Kabar & Pengumuman",
-        item: `${SITE.url}/kabar`,
+        item: `${site.url}/kabar`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: item.title,
-        item: `${SITE.url}/kabar/${item.slug}`,
+        item: `${site.url}/kabar/${item.slug}`,
       },
     ],
   };
@@ -153,8 +165,8 @@ export default async function KabarDetailPage({
             )}
 
             <div className="space-y-5 text-base leading-relaxed text-ink md:text-lg">
-              {item.content.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {item.content.map((paragraph, idx) => (
+                <p key={`${idx}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
               ))}
             </div>
 
@@ -214,7 +226,15 @@ export default async function KabarDetailPage({
         </Container>
       </Section>
 
-      <ClosingCTA />
+      <ClosingCTA
+        eyebrow={closingCta.eyebrow}
+        headline={closingCta.headline}
+        description={closingCta.description}
+        primaryLabel={closingCta.primaryCtaLabel}
+        secondaryLabel={closingCta.secondaryCtaLabel}
+        officialWaNumber={contacts.officialWhatsapp.waNumber}
+        psbFormBaseUrl={psb.formUrl}
+      />
     </main>
   );
 }

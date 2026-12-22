@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import {
   DeleteObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
@@ -103,6 +104,15 @@ export function buildR2ObjectKey(
   return `${folder}/${year}/${month}/${crypto.randomUUID()}.${ext}`;
 }
 
+const R2_OBJECT_KEY_PATTERN = new RegExp(
+  `^(?:${R2_ALLOWED_FOLDERS.join("|")})/\\d{4}/\\d{2}/[A-Za-z0-9-]+\\.(?:${Object.values(MIME_TO_EXT).join("|")})$`,
+);
+
+/** Validasi key hanya untuk objek hasil upload admin (folder yang diizinkan). */
+export function isR2UploadKey(key: string): boolean {
+  return key.length <= 255 && !key.includes("..") && R2_OBJECT_KEY_PATTERN.test(key);
+}
+
 export function getR2PublicUrl(key: string): string {
   const { publicUrl } = getR2Config();
   return `${publicUrl}/${key.replace(/^\/+/, "")}`;
@@ -155,4 +165,43 @@ export async function deleteR2Object(key: string): Promise<void> {
       Key: key,
     }),
   );
+}
+
+export interface R2ObjectInfo {
+  key: string;
+  lastModified: Date | null;
+}
+
+/**
+ * Daftar seluruh objek di bucket R2 (paginasi ListObjectsV2).
+ * Dipakai orphan sweeper untuk membandingkan objek dengan referensi DB.
+ */
+export async function listR2Objects(): Promise<R2ObjectInfo[]> {
+  const config = getR2Config();
+  const client = getR2Client();
+  const objects: R2ObjectInfo[] = [];
+  let continuationToken: string | undefined;
+
+  do {
+    const response = await client.send(
+      new ListObjectsV2Command({
+        Bucket: config.bucketName,
+        ContinuationToken: continuationToken,
+      }),
+    );
+
+    for (const item of response.Contents ?? []) {
+      if (!item.Key) continue;
+      objects.push({
+        key: item.Key,
+        lastModified: item.LastModified ?? null,
+      });
+    }
+
+    continuationToken = response.IsTruncated
+      ? response.NextContinuationToken
+      : undefined;
+  } while (continuationToken);
+
+  return objects;
 }

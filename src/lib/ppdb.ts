@@ -83,10 +83,14 @@ export function formatRentangTanggalID(
 }
 
 /** Menghitung status gelombang PSB aktif/berikutnya berdasarkan tanggal Asia/Jakarta. */
-export function getStatusGelombang(now: Date = new Date()): PpdbStatus {
+export function getStatusGelombang(
+  now: Date = new Date(),
+  waves: Gelombang[] = GELOMBANG_LIST,
+  academicYear: string = ACADEMIC_YEAR,
+): PpdbStatus {
   const todayIso = getJakartaDateString(now);
 
-  for (const gelombang of GELOMBANG_LIST) {
+  for (const gelombang of waves) {
     if (todayIso < gelombang.daftarMulai) {
       const sisaHari = diffDays(todayIso, gelombang.daftarMulai);
       return {
@@ -110,11 +114,11 @@ export function getStatusGelombang(now: Date = new Date()): PpdbStatus {
     }
   }
 
-  const lastWave = GELOMBANG_LIST[GELOMBANG_LIST.length - 1];
+  const lastWave = waves[waves.length - 1] ?? GELOMBANG_LIST[0];
   return {
     status: "ditutup",
     gelombang: lastWave,
     sisaHari: 0,
-    label: `PSB ${ACADEMIC_YEAR} ditutup`,
+    label: `PSB ${academicYear} ditutup`,
   };
 }

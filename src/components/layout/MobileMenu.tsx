@@ -8,7 +8,7 @@ import { CALM_EASE } from "@/components/motion/MotionPrimitives";
 import { useSmoothScroll } from "@/components/motion/MotionProvider";
 import { BrandMark } from "@/components/shared/BrandMark";
 import { ButtonLink } from "@/components/ui/Button";
-import { OFFICIAL_WHATSAPP } from "@/data/contacts";
+import { OFFICIAL_WHATSAPP, type ContactPerson } from "@/data/contacts";
 import { NAV_ITEMS } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { waLink } from "@/lib/links";
@@ -17,9 +17,19 @@ interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   pathname: string;
+  officialWhatsapp?: ContactPerson;
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
-export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
+export function MobileMenu({
+  isOpen,
+  onClose,
+  pathname,
+  officialWhatsapp = OFFICIAL_WHATSAPP,
+  ctaLabel = "Daftar PSB 2027",
+  ctaHref = "/psb",
+}: MobileMenuProps) {
   const [openDropdown, setOpenDropdown] = useState<string | null>("Jenjang");
   const { stop, start } = useSmoothScroll();
 
@@ -163,12 +173,12 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
         <div className="text-sm text-muted">
           <p className="font-medium text-ink">WhatsApp Panitia PSB</p>
           <p>
-            {OFFICIAL_WHATSAPP.phoneDisplay} ({OFFICIAL_WHATSAPP.name})
+            {officialWhatsapp.phoneDisplay} ({officialWhatsapp.name})
           </p>
         </div>
         <div className="grid grid-cols-1 gap-3">
           <ButtonLink
-            href={waLink()}
+            href={waLink(undefined, officialWhatsapp.waNumber)}
             external
             variant="whatsapp"
             onClick={onClose}
@@ -176,8 +186,8 @@ export function MobileMenu({ isOpen, onClose, pathname }: MobileMenuProps) {
             <MessageCircle className="h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span>Tanya via WhatsApp</span>
           </ButtonLink>
-          <ButtonLink href="/psb" variant="primary" onClick={onClose}>
-            Daftar PSB 2027
+          <ButtonLink href={ctaHref} variant="primary" onClick={onClose}>
+            {ctaLabel}
           </ButtonLink>
         </div>
       </div>

@@ -21,16 +21,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
+import type { TraditionIconName } from "@/data/schedule";
+import { SITE } from "@/data/site";
 import {
-  ANNUAL_ACTIVITIES,
-  DAILY_SCHEDULE,
-  PROGRAMS,
-  TRADISI_ITEMS,
-  WEEKLY_ACTIVITIES,
-  type TraditionIconName,
-} from "@/data/schedule";
-import { FACILITIES, SITE, SITE_MEDIA } from "@/data/site";
-import { MADRASAH_DINIYAH } from "@/data/units";
+  getContactsData,
+  getPsbData,
+  getScheduleData,
+  getSiteContent,
+} from "@/lib/repositories/content";
 
 export const metadata: Metadata = {
   title: "Kepesantrenan",
@@ -50,20 +48,6 @@ export const metadata: Metadata = {
   },
 };
 
-const kepesantrenanJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Kepesantrenan",
-      item: `${SITE.url}/kepesantrenan`,
-    },
-  ],
-};
-
 const TRADISI_ICON_MAP: Record<TraditionIconName, typeof BookOpen> = {
   "book-open": BookOpen,
   "moon-star": MoonStar,
@@ -71,7 +55,31 @@ const TRADISI_ICON_MAP: Record<TraditionIconName, typeof BookOpen> = {
   "heart-handshake": HeartHandshake,
 };
 
-export default function KepesantrenanPage() {
+export default async function KepesantrenanPage() {
+  const [siteBundle, schedule, contacts, psb] = await Promise.all([
+    getSiteContent(),
+    getScheduleData(),
+    getContactsData(),
+    getPsbData(),
+  ]);
+
+  const { site, madrasahDiniyah, tradisiItems, facilities, siteMedia } =
+    siteBundle;
+
+  const kepesantrenanJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: site.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Kepesantrenan",
+        item: `${site.url}/kepesantrenan`,
+      },
+    ],
+  };
+
   return (
     <main>
       <script
@@ -103,7 +111,7 @@ export default function KepesantrenanPage() {
                 Pendidikan 24 jam dalam tradisi Tebuireng
               </h1>
               <p className="max-w-prose text-base leading-relaxed text-muted md:text-lg">
-                Di {SITE.name}, pembinaan santri berjalan sepanjang hari —
+                Di {site.name}, pembinaan santri berjalan sepanjang hari —
                 memadukan kelas formal pagi, Madrasah Diniyah sore, kajian
                 kitab kuning, dan pembiasaan akhlak di lingkungan asrama.
               </p>
@@ -122,10 +130,10 @@ export default function KepesantrenanPage() {
               <ArchFrame>
                 <div className="aspect-[16/10] w-full overflow-hidden bg-primary-soft/40">
                   <Image
-                    src={SITE_MEDIA.kepesantrenanHero.src}
-                    alt={SITE_MEDIA.kepesantrenanHero.alt}
-                    width={SITE_MEDIA.kepesantrenanHero.width}
-                    height={SITE_MEDIA.kepesantrenanHero.height}
+                    src={siteMedia.kepesantrenanHero.src}
+                    alt={siteMedia.kepesantrenanHero.alt}
+                    width={siteMedia.kepesantrenanHero.width}
+                    height={siteMedia.kepesantrenanHero.height}
                     priority
                     fetchPriority="high"
                     className="h-full w-full object-cover object-center"
@@ -159,16 +167,16 @@ export default function KepesantrenanPage() {
                     Program Wajib Seluruh Santri
                   </p>
                   <h2 className="font-heading text-xl font-bold text-ink md:text-2xl">
-                    {MADRASAH_DINIYAH.name} (16.00–18.15 WIB)
+                    {madrasahDiniyah.name} (16.00–18.15 WIB)
                   </h2>
                   <p className="max-w-prose text-base leading-relaxed text-muted">
-                    {MADRASAH_DINIYAH.summary}
+                    {madrasahDiniyah.summary}
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-2 md:max-w-xs md:justify-end">
-                {MADRASAH_DINIYAH.subjects.map((subject) => (
+                {madrasahDiniyah.subjects.map((subject) => (
                   <Badge key={subject} variant="primary-soft">
                     {subject}
                   </Badge>
@@ -178,7 +186,7 @@ export default function KepesantrenanPage() {
           </Card>
 
           <div className="grid gap-5 md:grid-cols-2 md:gap-8">
-            {TRADISI_ITEMS.map((item, idx) => {
+            {tradisiItems.map((item, idx) => {
               const Icon = TRADISI_ICON_MAP[item.iconName];
               return (
                 <Card
@@ -223,7 +231,7 @@ export default function KepesantrenanPage() {
               </div>
 
               <ol className="divide-y divide-line">
-                {DAILY_SCHEDULE.map((item) => (
+                {schedule.daily.map((item) => (
                   <li
                     key={item.time}
                     className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-5"
@@ -248,7 +256,7 @@ export default function KepesantrenanPage() {
                   </h2>
                 </div>
                 <ul className="space-y-2.5 text-sm leading-relaxed text-ink md:text-base">
-                  {WEEKLY_ACTIVITIES.map((activity) => (
+                  {schedule.weekly.map((activity) => (
                     <li key={activity} className="flex items-start gap-2.5">
                       <CheckCircle2
                         className="mt-1 h-4 w-4 shrink-0 text-primary"
@@ -269,7 +277,7 @@ export default function KepesantrenanPage() {
                   </h2>
                 </div>
                 <ul className="space-y-2.5 text-sm leading-relaxed text-ink md:text-base">
-                  {ANNUAL_ACTIVITIES.map((activity) => (
+                  {schedule.annual.map((activity) => (
                     <li key={activity} className="flex items-start gap-2.5">
                       <CheckCircle2
                         className="mt-1 h-4 w-4 shrink-0 text-primary"
@@ -296,7 +304,7 @@ export default function KepesantrenanPage() {
           />
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {PROGRAMS.map((program, idx) => (
+            {schedule.programs.map((program, idx) => (
               <Card
                 key={program.title}
                 interactive
@@ -306,6 +314,9 @@ export default function KepesantrenanPage() {
                 {program.image ? (
                   program.image.isCutout ? (
                     <SantriCutout
+                      src={program.image.src}
+                      width={program.image.width}
+                      height={program.image.height}
                       alt={program.image.alt}
                       aspectClass="aspect-[4/3]"
                     />
@@ -375,7 +386,7 @@ export default function KepesantrenanPage() {
             </div>
 
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {FACILITIES.map((facility) => (
+              {facilities.map((facility) => (
                 <li
                   key={facility}
                   className="flex items-center gap-2.5 rounded-[var(--radius-control)] border border-line bg-surface px-4 py-3 text-sm font-medium text-ink"
@@ -393,7 +404,15 @@ export default function KepesantrenanPage() {
         </Container>
       </Section>
 
-      <ClosingCTA />
+      <ClosingCTA
+        eyebrow={siteBundle.closingCta.eyebrow}
+        headline={siteBundle.closingCta.headline}
+        description={siteBundle.closingCta.description}
+        primaryLabel={siteBundle.closingCta.primaryCtaLabel}
+        secondaryLabel={siteBundle.closingCta.secondaryCtaLabel}
+        officialWaNumber={contacts.officialWhatsapp.waNumber}
+        psbFormBaseUrl={psb.formUrl}
+      />
     </main>
   );
 }

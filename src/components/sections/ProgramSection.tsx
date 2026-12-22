@@ -5,9 +5,13 @@ import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { PROGRAMS } from "@/data/schedule";
+import { PROGRAMS, type ProgramItem } from "@/data/schedule";
 
-export function ProgramSection() {
+interface ProgramSectionProps {
+  programs?: ProgramItem[];
+}
+
+export function ProgramSection({ programs = PROGRAMS }: ProgramSectionProps) {
   return (
     <Section id="program" surface="cream">
       <Container className="space-y-10">
@@ -27,7 +31,7 @@ export function ProgramSection() {
           tabIndex={0}
           className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto rounded-[var(--radius-card)] px-5 pb-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3"
         >
-          {PROGRAMS.map((program, idx) => (
+          {programs.map((program, idx) => (
             <Card
               key={program.title}
               interactive
@@ -37,6 +41,9 @@ export function ProgramSection() {
               {program.image ? (
                 program.image.isCutout ? (
                   <SantriCutout
+                    src={program.image.src}
+                    width={program.image.width}
+                    height={program.image.height}
                     alt={program.image.alt}
                     aspectClass="aspect-[4/3]"
                   />

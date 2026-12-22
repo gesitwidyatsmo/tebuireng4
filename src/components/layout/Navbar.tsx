@@ -10,10 +10,21 @@ import { CALM_EASE } from "@/components/motion/MotionPrimitives";
 import { BrandMark } from "@/components/shared/BrandMark";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { OFFICIAL_WHATSAPP, type ContactPerson } from "@/data/contacts";
 import { NAV_ITEMS } from "@/data/site";
 import { cn } from "@/lib/cn";
 
-export function Navbar() {
+interface NavbarProps {
+  officialWhatsapp?: ContactPerson;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+export function Navbar({
+  officialWhatsapp = OFFICIAL_WHATSAPP,
+  ctaLabel = "Daftar PSB 2027",
+  ctaHref = "/psb",
+}: NavbarProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopDropdown, setDesktopDropdown] = useState<string | null>(null);
@@ -144,13 +155,13 @@ export function Navbar() {
 
           <div className="flex shrink-0 items-center gap-2">
             <ButtonLink
-              href="/psb"
+              href={ctaHref}
               variant="primary"
               size="sm"
               className="whitespace-nowrap md:min-h-11 md:px-4 md:text-sm xl:px-5 xl:text-[15px]"
             >
               <span className="md:hidden">Daftar</span>
-              <span className="hidden md:inline">Daftar PSB 2027</span>
+              <span className="hidden md:inline">{ctaLabel}</span>
             </ButtonLink>
 
             <button
@@ -170,6 +181,9 @@ export function Navbar() {
         isOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
         pathname={pathname}
+        officialWhatsapp={officialWhatsapp}
+        ctaLabel={ctaLabel}
+        ctaHref={ctaHref}
       />
     </>
   );

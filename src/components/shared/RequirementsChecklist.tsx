@@ -2,22 +2,33 @@ import { CheckCircle2, MessageCircle } from "lucide-react";
 import { CopyButton } from "@/components/shared/CopyButton";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { ACADEMIC_YEAR, REQUIREMENTS } from "@/data/ppdb";
+import { OFFICIAL_WHATSAPP } from "@/data/contacts";
+import { ACADEMIC_YEAR, REQUIREMENTS, type RequirementItem } from "@/data/ppdb";
 import { waLink } from "@/lib/links";
 
-export function RequirementsChecklist() {
-  const documentItems = REQUIREMENTS.filter((r) => r.category === "dokumen");
-  const portalItems = REQUIREMENTS.filter((r) => r.category === "portal");
+interface RequirementsChecklistProps {
+  requirements?: RequirementItem[];
+  academicYear?: string;
+  officialWaNumber?: string;
+}
+
+export function RequirementsChecklist({
+  requirements = REQUIREMENTS,
+  academicYear = ACADEMIC_YEAR,
+  officialWaNumber = OFFICIAL_WHATSAPP.waNumber,
+}: RequirementsChecklistProps) {
+  const documentItems = requirements.filter((r) => r.category === "dokumen");
+  const portalItems = requirements.filter((r) => r.category === "portal");
 
   const checklistText = [
-    `Checklist Syarat PSB Tebuireng 4 Al-Ishlah ${ACADEMIC_YEAR}:`,
-    ...REQUIREMENTS.map(
+    `Checklist Syarat PSB Tebuireng 4 Al-Ishlah ${academicYear}:`,
+    ...requirements.map(
       (item, idx) =>
         `${idx + 1}. [ ] ${item.label}${item.detail ? ` (${item.detail})` : ""}`,
     ),
   ].join("\n");
 
-  const waShareMessage = `Assalamu'alaikum, berikut checklist syarat PSB Tebuireng 4 Al-Ishlah ${ACADEMIC_YEAR} yang sedang saya siapkan:\n\n${REQUIREMENTS.map(
+  const waShareMessage = `Assalamu'alaikum, berikut checklist syarat PSB Tebuireng 4 Al-Ishlah ${academicYear} yang sedang saya siapkan:\n\n${requirements.map(
     (item) => `- ${item.label}`,
   ).join("\n")}`;
 
@@ -74,7 +85,7 @@ export function RequirementsChecklist() {
           size="md"
         />
         <ButtonLink
-          href={waLink(waShareMessage)}
+          href={waLink(waShareMessage, officialWaNumber)}
           external
           variant="whatsapp"
         >

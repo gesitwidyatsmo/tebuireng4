@@ -2,23 +2,38 @@ import { ChevronDown } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import {
+  BROCHURE_TOTAL,
   FEE_ITEMS,
   SYAHRIYAH_PER_BULAN,
+  type FeeItem,
 } from "@/data/fees";
-import type { EducationUnit } from "@/data/units";
+import type { EducationUnit, UnitSlug } from "@/data/units";
 import {
+  computeTotalDaftarUlang,
   formatRupiah,
-  hitungTotalDaftarUlang,
 } from "@/lib/fees";
 
 interface FeeCardProps {
   unit: EducationUnit;
   defaultOpen?: boolean;
+  feeItems?: FeeItem[];
+  brochureTotal?: Record<UnitSlug, number>;
+  syahriyahPerBulan?: number;
 }
 
-export function FeeCard({ unit, defaultOpen = false }: FeeCardProps) {
-  const daftarUlang = hitungTotalDaftarUlang(unit.slug);
-  const items = FEE_ITEMS.filter((item) => item.amount[unit.slug] !== undefined);
+export function FeeCard({
+  unit,
+  defaultOpen = false,
+  feeItems = FEE_ITEMS,
+  brochureTotal = BROCHURE_TOTAL,
+  syahriyahPerBulan = SYAHRIYAH_PER_BULAN,
+}: FeeCardProps) {
+  const daftarUlang = computeTotalDaftarUlang(
+    unit.slug,
+    feeItems,
+    brochureTotal,
+  );
+  const items = feeItems.filter((item) => item.amount[unit.slug] !== undefined);
 
   return (
     <Card className="flex h-full flex-col justify-between gap-5">
@@ -43,7 +58,7 @@ export function FeeCard({ unit, defaultOpen = false }: FeeCardProps) {
           <p className="mt-2 text-sm text-muted">
             Syahriyah:{" "}
             <span className="font-semibold text-ink tabular-nums">
-              {formatRupiah(SYAHRIYAH_PER_BULAN)}/bulan
+              {formatRupiah(syahriyahPerBulan)}/bulan
             </span>
           </p>
         </div>

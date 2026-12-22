@@ -3,13 +3,29 @@ import { ArrowUpRight, Clock, MapPin, MessageCircle } from "lucide-react";
 import { BrandMark } from "@/components/shared/BrandMark";
 import { GeoPattern } from "@/components/shared/GeoPattern";
 import { Container } from "@/components/ui/Container";
-import { OFFICIAL_WHATSAPP } from "@/data/contacts";
-import { OFFLINE_REGISTRATION } from "@/data/ppdb";
+import { OFFICIAL_WHATSAPP, type ContactPerson } from "@/data/contacts";
+import { ACADEMIC_YEAR, OFFLINE_REGISTRATION } from "@/data/ppdb";
 import { SITE } from "@/data/site";
-import { UNITS } from "@/data/units";
+import { UNITS, type EducationUnit } from "@/data/units";
+import type { PsbOfflineInfoJson } from "@/db/schema";
 import { waLink } from "@/lib/links";
+import type { SiteIdentityData } from "@/lib/repositories/content";
 
-export function Footer() {
+interface FooterProps {
+  site?: SiteIdentityData;
+  officialWhatsapp?: ContactPerson;
+  offlineRegistration?: PsbOfflineInfoJson;
+  academicYear?: string;
+  units?: EducationUnit[];
+}
+
+export function Footer({
+  site = { ...SITE, address: { ...SITE.address } },
+  officialWhatsapp = OFFICIAL_WHATSAPP,
+  offlineRegistration = OFFLINE_REGISTRATION,
+  academicYear = ACADEMIC_YEAR,
+  units = UNITS,
+}: FooterProps) {
   return (
     <footer className="relative overflow-hidden bg-primary-dark text-white">
       <GeoPattern />
@@ -23,11 +39,11 @@ export function Footer() {
               <BrandMark tone="light" />
             </Link>
             <p className="text-sm leading-relaxed text-white/80">
-              {SITE.tagline} Pendidikan formal SMPIT &amp; SMAIT serta Salaf
+              {site.tagline} Pendidikan formal SMPIT &amp; SMAIT serta Salaf
               yang terpadu dengan Madrasah Diniyah.
             </p>
             <p className="text-xs font-medium text-accent">
-              Izin Kemenag No. 136/2015 · NSPP {SITE.nspp}
+              {site.kemenagPermit} · NSPP {site.nspp}
             </p>
           </div>
 
@@ -36,7 +52,7 @@ export function Footer() {
               Jenjang
             </h2>
             <ul className="space-y-0.5 text-sm">
-              {UNITS.map((unit) => (
+              {units.map((unit) => (
                 <li key={unit.slug}>
                   <Link
                     href={`/jenjang/${unit.slug}`}
@@ -51,7 +67,7 @@ export function Footer() {
                   href="/psb"
                   className="inline-flex min-h-11 items-center font-medium text-accent transition-colors hover:underline"
                 >
-                  PSB 2027/2028
+                  PSB {academicYear}
                 </Link>
               </li>
             </ul>
@@ -149,9 +165,9 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <div>
-                  <p>{SITE.address.full}</p>
+                  <p>{site.address.full}</p>
                   <a
-                    href={SITE.address.mapsSearchUrl}
+                    href={site.address.mapsSearchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-accent hover:underline"
@@ -168,13 +184,13 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <a
-                  href={waLink()}
+                  href={waLink(undefined, officialWhatsapp.waNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-1 hover:text-white hover:underline"
                 >
                   <span>
-                    WA {OFFICIAL_WHATSAPP.phoneDisplay} ({OFFICIAL_WHATSAPP.name})
+                    WA {officialWhatsapp.phoneDisplay} ({officialWhatsapp.name})
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </a>
@@ -186,8 +202,8 @@ export function Footer() {
                   aria-hidden="true"
                 />
                 <span>
-                  Layanan offline: {OFFLINE_REGISTRATION.days},{" "}
-                  {OFFLINE_REGISTRATION.hours}
+                  Layanan offline: {offlineRegistration.days},{" "}
+                  {offlineRegistration.hours}
                 </span>
               </li>
             </ul>
@@ -196,8 +212,8 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {SITE.copyrightYear} {SITE.yayasan} &middot; NSPP{" "}
-            {SITE.nspp}
+            &copy; {site.copyrightYear} {site.yayasan} &middot; NSPP{" "}
+            {site.nspp}
           </p>
           <p>Cabang ke-4 Pondok Pesantren Tebuireng Jombang</p>
         </div>

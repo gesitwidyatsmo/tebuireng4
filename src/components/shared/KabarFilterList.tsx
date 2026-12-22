@@ -12,19 +12,24 @@ import {
   KABAR_CATEGORIES,
   KABAR_ITEMS,
   type KabarCategory,
+  type KabarItem,
 } from "@/data/kabar";
 import { cn } from "@/lib/cn";
 
 type FilterValue = "Semua" | KabarCategory;
 
-export function KabarFilterList() {
+interface KabarFilterListProps {
+  items?: KabarItem[];
+}
+
+export function KabarFilterList({ items = KABAR_ITEMS }: KabarFilterListProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<FilterValue>("Semua");
 
   const filteredItems =
     selectedCategory === "Semua"
-      ? KABAR_ITEMS
-      : KABAR_ITEMS.filter((item) => item.category === selectedCategory);
+      ? items
+      : items.filter((item) => item.category === selectedCategory);
 
   return (
     <div className="space-y-8">

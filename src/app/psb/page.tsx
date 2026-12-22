@@ -24,73 +24,85 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { WA_TEMPLATES } from "@/data/contacts";
-import { FAQ_ITEMS } from "@/data/faq";
-import {
-  ALUMNI_INTERNAL_SMAIT,
-  FEE_TERMS,
-  SYAHRIYAH_NOTE,
-} from "@/data/fees";
-import {
-  ACADEMIC_YEAR,
-  OFFLINE_REGISTRATION,
-  PAYMENT_INFO,
-  TRANSFER_STUDENT_INFO,
-} from "@/data/ppdb";
-import { SITE } from "@/data/site";
 import { formatRupiah } from "@/lib/fees";
 import { psbFormUrl, psbStatusUrl, waLink } from "@/lib/links";
+import {
+  getContactsData,
+  getFaqData,
+  getFeesData,
+  getPackingGuidesData,
+  getPsbData,
+  getSiteContent,
+  getUnitsData,
+} from "@/lib/repositories/content";
 
-export const metadata: Metadata = {
-  title: `Biaya & PSB ${ACADEMIC_YEAR}`,
-  description: `Jadwal Gelombang I & II, rincian biaya daftar ulang, syahriyah, syarat berkas, dan alur pendaftaran PSB ${ACADEMIC_YEAR} Pondok Pesantren Tebuireng 4 Al-Ishlah.`,
-  alternates: {
-    canonical: "/psb",
-  },
-  openGraph: {
-    title: `Biaya & PSB ${ACADEMIC_YEAR} | ${SITE.name}`,
-    description: `Informasi lengkap pendaftaran santri baru, rincian biaya SMPIT/SMAIT/Salaf, dan jadwal PSB ${ACADEMIC_YEAR}.`,
-    url: `${SITE.url}/psb`,
-    siteName: SITE.name,
-    locale: "id_ID",
-    type: "website",
-  },
-};
-
-const psbJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Beranda",
-          item: SITE.url,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: `Biaya & PSB ${ACADEMIC_YEAR}`,
-          item: `${SITE.url}/psb`,
-        },
-      ],
+export async function generateMetadata(): Promise<Metadata> {
+  const [psb, siteBundle] = await Promise.all([getPsbData(), getSiteContent()]);
+  return {
+    title: `Biaya & PSB ${psb.academicYear}`,
+    description: `Jadwal Gelombang I & II, rincian biaya daftar ulang, syahriyah, syarat berkas, dan alur pendaftaran PSB ${psb.academicYear} ${siteBundle.site.name}.`,
+    alternates: {
+      canonical: "/psb",
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: FAQ_ITEMS.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
+    openGraph: {
+      title: `Biaya & PSB ${psb.academicYear} | ${siteBundle.site.name}`,
+      description: `Informasi lengkap pendaftaran santri baru, rincian biaya SMPIT/SMAIT/Salaf, dan jadwal PSB ${psb.academicYear}.`,
+      url: `${siteBundle.site.url}/psb`,
+      siteName: siteBundle.site.name,
+      locale: "id_ID",
+      type: "website",
     },
-  ],
-};
+  };
+}
 
-export default function PsbPage() {
+export default async function PsbPage() {
+  const [psb, fees, units, faq, packingGuides, contacts, siteBundle] =
+    await Promise.all([
+      getPsbData(),
+      getFeesData(),
+      getUnitsData(),
+      getFaqData(),
+      getPackingGuidesData(),
+      getContactsData(),
+      getSiteContent(),
+    ]);
+
+  const officialWaNumber = contacts.officialWhatsapp.waNumber;
+
+  const psbJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Beranda",
+            item: siteBundle.site.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: `Biaya & PSB ${psb.academicYear}`,
+            item: `${siteBundle.site.url}/psb`,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faq.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <main>
       <script
@@ -112,16 +124,16 @@ export default function PsbPage() {
               </li>
               <li aria-hidden="true">/</li>
               <li className="font-medium text-ink">
-                Biaya &amp; PSB {ACADEMIC_YEAR}
+                Biaya &amp; PSB {psb.academicYear}
               </li>
             </ol>
           </nav>
 
           <div className="max-w-3xl space-y-5">
-            <StatusPSBBadge />
+            <StatusPSBBadge waves={psb.waves} academicYear={psb.academicYear} />
 
             <h1 className="font-heading text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.1] font-extrabold tracking-tight text-ink">
-              Penerimaan Santri Baru {ACADEMIC_YEAR}
+              Penerimaan Santri Baru {psb.academicYear}
             </h1>
 
             <p className="max-w-prose text-base leading-relaxed text-muted md:text-lg">
@@ -132,13 +144,17 @@ export default function PsbPage() {
             <div className="space-y-2 pt-1">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <ButtonLink
-                  href={psbFormUrl("psb-hero")}
+                  href={psbFormUrl("psb-hero", psb.formUrl)}
                   external
                   variant="primary"
                 >
                   Isi Formulir Pendaftaran
                 </ButtonLink>
-                <ButtonLink href={waLink()} external variant="whatsapp">
+                <ButtonLink
+                  href={waLink(undefined, officialWaNumber)}
+                  external
+                  variant="whatsapp"
+                >
                   <MessageCircle
                     className="h-5 w-5 shrink-0"
                     strokeWidth={1.75}
@@ -162,12 +178,12 @@ export default function PsbPage() {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="Jadwal Pendaftaran"
-              title={`Gelombang I & II Tahun Ajaran ${ACADEMIC_YEAR}`}
+              title={`Gelombang I & II Tahun Ajaran ${psb.academicYear}`}
               description="Pendaftaran online dibuka setiap hari sesuai rentang jadwal gelombang di bawah ini."
             />
 
             <ButtonLink
-              href={psbStatusUrl()}
+              href={psbStatusUrl(psb.statusUrl)}
               external
               variant="secondary"
               size="sm"
@@ -177,7 +193,7 @@ export default function PsbPage() {
             </ButtonLink>
           </div>
 
-          <ScheduleWaves />
+          <ScheduleWaves waves={psb.waves} academicYear={psb.academicYear} />
         </Container>
       </Section>
 
@@ -190,7 +206,13 @@ export default function PsbPage() {
             description="Rincian biaya pendaftaran, daftar ulang per komponen, serta syahriyah bulanan."
           />
 
-          <FeeTable />
+          <FeeTable
+            units={units}
+            feeItems={fees.items}
+            brochureTotal={fees.brochureTotal}
+            biayaPendaftaran={fees.biayaPendaftaran}
+            syahriyahPerBulan={fees.syahriyahPerBulan}
+          />
 
           <div className="grid gap-5 md:grid-cols-2">
             <Card className="border-accent/40 bg-accent-soft space-y-3">
@@ -205,7 +227,7 @@ export default function PsbPage() {
                 </h3>
               </div>
               <ul className="space-y-2 text-sm leading-relaxed text-ink">
-                {FEE_TERMS.map((term) => (
+                {fees.feeTerms.map((term) => (
                   <li key={term} className="flex items-start gap-2">
                     <span
                       className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-dark"
@@ -222,10 +244,10 @@ export default function PsbPage() {
                 Catatan Syahriyah &amp; Alumni Internal
               </h3>
               <p className="text-sm leading-relaxed text-muted">
-                {SYAHRIYAH_NOTE}
+                {fees.syahriyahNote}
               </p>
               <p className="text-sm leading-relaxed text-muted">
-                {ALUMNI_INTERNAL_SMAIT.note}
+                {fees.alumniInternalSmait.note}
               </p>
             </Card>
           </div>
@@ -241,7 +263,11 @@ export default function PsbPage() {
             description="Salin checklist di bawah ini atau kirim ke WhatsApp untuk memudahkan persiapan berkas Ananda."
           />
 
-          <RequirementsChecklist />
+          <RequirementsChecklist
+            requirements={psb.requirements}
+            academicYear={psb.academicYear}
+            officialWaNumber={officialWaNumber}
+          />
         </Container>
       </Section>
 
@@ -254,7 +280,7 @@ export default function PsbPage() {
             description="Ikuti empat langkah berikut agar pendaftaran Ananda tercatat dengan benar."
           />
 
-          <StepFlow />
+          <StepFlow steps={psb.steps} />
 
           <Card className="border-primary/25 bg-surface p-6 md:p-8">
             <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
@@ -264,23 +290,23 @@ export default function PsbPage() {
                   <span>Rekening Resmi Biaya Pendaftaran</span>
                 </div>
                 <h3 className="font-heading text-2xl font-extrabold text-ink tabular-nums">
-                  {formatRupiah(PAYMENT_INFO.registrationFee)} &middot;{" "}
-                  {PAYMENT_INFO.bank}
+                  {formatRupiah(psb.paymentInfo.registrationFee)} &middot;{" "}
+                  {psb.paymentInfo.bank}
                 </h3>
                 <p className="text-base text-muted">
                   No. Rekening:{" "}
                   <span className="font-mono font-bold text-ink">
-                    {PAYMENT_INFO.accountNumber}
+                    {psb.paymentInfo.accountNumber}
                   </span>{" "}
                   a.n.{" "}
                   <span className="font-semibold text-ink">
-                    {PAYMENT_INFO.accountHolder}
+                    {psb.paymentInfo.accountHolder}
                   </span>
                 </p>
                 <p className="text-sm text-muted">
                   Setelah transfer, kirim bukti pembayaran ke{" "}
                   <span className="font-semibold text-ink">
-                    {PAYMENT_INFO.confirmationPhone} ({PAYMENT_INFO.confirmationName})
+                    {psb.paymentInfo.confirmationPhone} ({psb.paymentInfo.confirmationName})
                   </span>
                   .
                 </p>
@@ -288,7 +314,7 @@ export default function PsbPage() {
 
               <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
                 <CopyButton
-                  textToCopy={PAYMENT_INFO.accountNumber}
+                  textToCopy={psb.paymentInfo.accountNumber}
                   label="Salin No. Rekening"
                   copiedLabel="Rekening Tersalin!"
                   size="md"
@@ -296,7 +322,7 @@ export default function PsbPage() {
                 <ButtonLink
                   href={waLink(
                     "Assalamu'alaikum, saya ingin mengonfirmasi pembayaran pendaftaran PSB Tebuireng 4 Al-Ishlah.",
-                    PAYMENT_INFO.confirmationWaNumber,
+                    psb.paymentInfo.confirmationWaNumber,
                   )}
                   external
                   variant="whatsapp"
@@ -335,9 +361,9 @@ export default function PsbPage() {
                   />
                   <div>
                     <p className="font-semibold text-ink">
-                      {OFFLINE_REGISTRATION.days}
+                      {psb.offlineRegistration.days}
                     </p>
-                    <p className="text-muted">{OFFLINE_REGISTRATION.hours}</p>
+                    <p className="text-muted">{psb.offlineRegistration.hours}</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -348,21 +374,21 @@ export default function PsbPage() {
                   />
                   <div>
                     <p className="font-semibold text-ink">
-                      {OFFLINE_REGISTRATION.location}
+                      {psb.offlineRegistration.location}
                     </p>
                     <p className="text-muted">
-                      {OFFLINE_REGISTRATION.secretariat}
+                      {psb.offlineRegistration.secretariat}
                     </p>
                   </div>
                 </li>
               </ul>
               <p className="rounded-[var(--radius-control)] bg-cream p-3.5 text-sm text-muted">
-                {OFFLINE_REGISTRATION.note}
+                {psb.offlineRegistration.note}
               </p>
             </div>
 
             <a
-              href={SITE.address.mapsSearchUrl}
+              href={siteBundle.site.address.mapsSearchUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
@@ -383,10 +409,10 @@ export default function PsbPage() {
                 <span>Ketentuan Khusus</span>
               </div>
               <h2 className="font-heading text-2xl font-bold text-ink">
-                {TRANSFER_STUDENT_INFO.title}
+                {psb.transferStudentInfo.title}
               </h2>
               <p className="text-base leading-relaxed text-muted">
-                {TRANSFER_STUDENT_INFO.instruction}
+                {psb.transferStudentInfo.instruction}
               </p>
               <p className="text-sm leading-relaxed text-muted">
                 Silakan hubungi panitia melalui WhatsApp terlebih dahulu untuk
@@ -396,7 +422,7 @@ export default function PsbPage() {
             </div>
 
             <ButtonLink
-              href={waLink(WA_TEMPLATES.transferStudent)}
+              href={waLink(WA_TEMPLATES.transferStudent, officialWaNumber)}
               external
               variant="whatsapp"
               className="w-full sm:w-auto"
@@ -421,7 +447,11 @@ export default function PsbPage() {
             description="Panduan resmi perlengkapan pribadi, pakaian, peralatan belajar, serta barang terlarang untuk santri putra dan putri."
           />
 
-          <PackingGuideTabs />
+          <PackingGuideTabs
+            guides={packingGuides}
+            academicYear={psb.academicYear}
+            officialWaNumber={officialWaNumber}
+          />
         </Container>
       </Section>
 
@@ -433,16 +463,20 @@ export default function PsbPage() {
             title="Pertanyaan seputar pendaftaran, biaya, dan tes masuk"
           />
 
-          <FAQAccordion scope="all" />
+          <FAQAccordion scope="all" items={faq} />
         </Container>
       </Section>
 
       {/* 9. CTA Akhir */}
       <ClosingCTA
         directToForm
-        headline={`Siap Daftarkan Ananda di PSB ${ACADEMIC_YEAR}?`}
+        eyebrow={siteBundle.closingCta.eyebrow}
+        headline={`Siap Daftarkan Ananda di PSB ${psb.academicYear}?`}
         description="Lengkapi formulir online melalui portal resmi, atau konsultasikan terlebih dahulu bersama panitia kami via WhatsApp."
         primaryLabel="Isi Formulir Pendaftaran"
+        secondaryLabel={siteBundle.closingCta.secondaryCtaLabel}
+        officialWaNumber={officialWaNumber}
+        psbFormBaseUrl={psb.formUrl}
         footnote="Anda akan diarahkan ke Portal Pendaftaran resmi psbtebuireng4.com."
       />
     </main>

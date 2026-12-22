@@ -2,44 +2,54 @@
 
 import { useSyncExternalStore } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { ACADEMIC_YEAR } from "@/data/ppdb";
+import { ACADEMIC_YEAR, GELOMBANG_LIST, type Gelombang } from "@/data/ppdb";
 import { cn } from "@/lib/cn";
 import { getStatusGelombang, type PpdbStatus } from "@/lib/ppdb";
 
 const NEUTRAL_SERVER_STATUS: PpdbStatus | null = null;
 const subscribe = () => () => {};
+const statusCache = new Map<string, PpdbStatus>();
 
-let cachedDayKey = "";
-let cachedStatus: PpdbStatus | null = null;
-
-function getClientStatus(): PpdbStatus {
+function getCachedClientStatus(
+  waves: Gelombang[],
+  academicYear: string,
+): PpdbStatus {
   const now = new Date();
-  const key = `${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}`;
-  if (!cachedStatus || cachedDayKey !== key) {
-    cachedDayKey = key;
-    cachedStatus = getStatusGelombang(now);
-  }
-  return cachedStatus;
+  const dayKey = `${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}`;
+  const waveSig = waves
+    .map((w) => `${w.id}:${w.daftarMulai}:${w.daftarSelesai}`)
+    .join("|");
+  const cacheKey = `${dayKey}::${academicYear}::${waveSig}`;
+  const existing = statusCache.get(cacheKey);
+  if (existing) return existing;
+
+  const computed = getStatusGelombang(now, waves, academicYear);
+  statusCache.set(cacheKey, computed);
+  return computed;
 }
 
 interface StatusPSBBadgeProps {
   tone?: "light" | "dark";
   className?: string;
+  waves?: Gelombang[];
+  academicYear?: string;
 }
 
 export function StatusPSBBadge({
   tone = "light",
   className,
+  waves = GELOMBANG_LIST,
+  academicYear = ACADEMIC_YEAR,
 }: StatusPSBBadgeProps) {
   const status = useSyncExternalStore(
     subscribe,
-    getClientStatus,
+    () => getCachedClientStatus(waves, academicYear),
     () => NEUTRAL_SERVER_STATUS,
   );
 
   const label = status
     ? status.label
-    : `PSB ${ACADEMIC_YEAR} · Informasi Pendaftaran`;
+    : `PSB ${academicYear} · Informasi Pendaftaran`;
   const isOpen = status?.status === "dibuka";
   const isUpcoming = status?.status === "akan-dibuka";
 

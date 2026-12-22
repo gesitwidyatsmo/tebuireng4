@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { GELOMBANG_LIST } from "@/data/ppdb";
+import { ACADEMIC_YEAR, GELOMBANG_LIST, type Gelombang } from "@/data/ppdb";
 import { cn } from "@/lib/cn";
 import {
   formatRentangTanggalID,
@@ -14,30 +14,44 @@ import {
 
 const subscribe = () => () => {};
 const SERVER_STATUS: PpdbStatus | null = null;
+const waveStatusCache = new Map<string, PpdbStatus>();
 
-let cachedDayKey = "";
-let cachedStatus: PpdbStatus | null = null;
-
-function getClientStatus(): PpdbStatus {
+function getCachedWaveStatus(
+  waves: Gelombang[],
+  academicYear: string,
+): PpdbStatus {
   const now = new Date();
-  const key = `${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}`;
-  if (!cachedStatus || cachedDayKey !== key) {
-    cachedDayKey = key;
-    cachedStatus = getStatusGelombang(now);
-  }
-  return cachedStatus;
+  const dayKey = `${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}`;
+  const waveSig = waves
+    .map((w) => `${w.id}:${w.daftarMulai}:${w.daftarSelesai}`)
+    .join("|");
+  const cacheKey = `${dayKey}::${academicYear}::${waveSig}`;
+  const existing = waveStatusCache.get(cacheKey);
+  if (existing) return existing;
+
+  const computed = getStatusGelombang(now, waves, academicYear);
+  waveStatusCache.set(cacheKey, computed);
+  return computed;
 }
 
-export function ScheduleWaves() {
+interface ScheduleWavesProps {
+  waves?: Gelombang[];
+  academicYear?: string;
+}
+
+export function ScheduleWaves({
+  waves = GELOMBANG_LIST,
+  academicYear = ACADEMIC_YEAR,
+}: ScheduleWavesProps) {
   const clientStatus = useSyncExternalStore(
     subscribe,
-    getClientStatus,
+    () => getCachedWaveStatus(waves, academicYear),
     () => SERVER_STATUS,
   );
 
   return (
     <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-      {GELOMBANG_LIST.map((wave, idx) => {
+      {waves.map((wave, idx) => {
         const isHighlighted = clientStatus?.gelombang.id === wave.id;
         const badgeLabel = isHighlighted
           ? clientStatus.status === "dibuka"

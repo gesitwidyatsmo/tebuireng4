@@ -23,11 +23,17 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { WA_TEMPLATES } from "@/data/contacts";
-import { SYAHRIYAH_NOTE } from "@/data/fees";
-import { ACADEMIC_YEAR, REQUIREMENTS } from "@/data/ppdb";
-import { SITE } from "@/data/site";
-import { MADRASAH_DINIYAH, UNITS, getUnitBySlug } from "@/data/units";
+import { UNITS } from "@/data/units";
 import { waUnitLink } from "@/lib/links";
+import {
+  getContactsData,
+  getFaqData,
+  getFeesData,
+  getPsbData,
+  getSiteContent,
+  getUnitDataBySlug,
+  getUnitsData,
+} from "@/lib/repositories/content";
 
 export const dynamicParams = false;
 
@@ -41,7 +47,10 @@ export async function generateMetadata({
   params: Promise<{ unit: string }>;
 }): Promise<Metadata> {
   const { unit: slug } = await params;
-  const unit = getUnitBySlug(slug);
+  const [unit, siteBundle] = await Promise.all([
+    getUnitDataBySlug(slug),
+    getSiteContent(),
+  ]);
   if (!unit) return {};
 
   return {
@@ -51,10 +60,10 @@ export async function generateMetadata({
       canonical: `/jenjang/${unit.slug}`,
     },
     openGraph: {
-      title: `${unit.name} | ${SITE.name}`,
+      title: `${unit.name} | ${siteBundle.site.name}`,
       description: unit.summary,
-      url: `${SITE.url}/jenjang/${unit.slug}`,
-      siteName: SITE.name,
+      url: `${siteBundle.site.url}/jenjang/${unit.slug}`,
+      siteName: siteBundle.site.name,
       locale: "id_ID",
       type: "website",
     },
@@ -67,16 +76,26 @@ export default async function UnitDetailPage({
   params: Promise<{ unit: string }>;
 }) {
   const { unit: slug } = await params;
-  const unit = getUnitBySlug(slug);
+  const [unit, allUnits, psb, fees, contacts, faq, siteBundle] =
+    await Promise.all([
+      getUnitDataBySlug(slug),
+      getUnitsData(),
+      getPsbData(),
+      getFeesData(),
+      getContactsData(),
+      getFaqData(),
+      getSiteContent(),
+    ]);
 
   if (!unit) {
     notFound();
   }
 
-  const otherUnits = UNITS.filter((item) => item.slug !== unit.slug);
-  const topRequirements = REQUIREMENTS.filter(
-    (item) => item.category === "dokumen",
-  ).slice(0, 5);
+  const otherUnits = allUnits.filter((item) => item.slug !== unit.slug);
+  const topRequirements = psb.requirements
+    .filter((item) => item.category === "dokumen")
+    .slice(0, 5);
+  const officialWaNumber = contacts.officialWhatsapp.waNumber;
 
   const unitJsonLd = {
     "@context": "https://schema.org",
@@ -84,12 +103,17 @@ export default async function UnitDetailPage({
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Beranda",
+            item: siteBundle.site.url,
+          },
           {
             "@type": "ListItem",
             position: 2,
             name: unit.shortName,
-            item: `${SITE.url}/jenjang/${unit.slug}`,
+            item: `${siteBundle.site.url}/jenjang/${unit.slug}`,
           },
         ],
       },
@@ -97,12 +121,12 @@ export default async function UnitDetailPage({
         "@type": unit.slug === "salaf" ? "EducationalOrganization" : "School",
         name: unit.name,
         description: unit.summary,
-        url: `${SITE.url}/jenjang/${unit.slug}`,
+        url: `${siteBundle.site.url}/jenjang/${unit.slug}`,
         address: {
           "@type": "PostalAddress",
-          streetAddress: SITE.address.street,
-          addressLocality: SITE.address.district,
-          addressRegion: `${SITE.address.regency}, ${SITE.address.province}`,
+          streetAddress: siteBundle.site.address.street,
+          addressLocality: siteBundle.site.address.district,
+          addressRegion: `${siteBundle.site.address.regency}, ${siteBundle.site.address.province}`,
           addressCountry: "ID",
         },
       },
@@ -160,7 +184,7 @@ export default async function UnitDetailPage({
                   Daftar {unit.shortName}
                 </ButtonLink>
                 <ButtonLink
-                  href={waUnitLink(unit.shortName)}
+                  href={waUnitLink(unit.shortName, officialWaNumber)}
                   external
                   variant="whatsapp"
                 >
@@ -178,6 +202,9 @@ export default async function UnitDetailPage({
               <ArchFrame>
                 {unit.heroImage.isCutout ? (
                   <SantriCutout
+                    src={unit.heroImage.src}
+                    width={unit.heroImage.width}
+                    height={unit.heroImage.height}
                     alt={unit.heroImage.alt}
                     aspectClass="aspect-[4/3]"
                     priority
@@ -247,7 +274,7 @@ export default async function UnitDetailPage({
             <SectionHeading
               eyebrow="Kurikulum"
               title="Keterpaduan pelajaran dan pembiasaan ibadah"
-              description={`${MADRASAH_DINIYAH.summary} Materi inti meliputi ${MADRASAH_DINIYAH.subjects.join(", ")}.`}
+              description={`${siteBundle.madrasahDiniyah.summary} Materi inti meliputi ${siteBundle.madrasahDiniyah.subjects.join(", ")}.`}
             />
             <ButtonLink
               href="/#jadwal-kegiatan"
@@ -307,8 +334,8 @@ export default async function UnitDetailPage({
               description="Rincian biaya daftar ulang dan syahriyah bulanan."
             />
             <p className="text-sm leading-relaxed text-muted">
-              {SYAHRIYAH_NOTE} Pembayaran daftar ulang dilakukan lunas sesuai
-              ketentuan resmi PSB {ACADEMIC_YEAR}.
+              {fees.syahriyahNote} Pembayaran daftar ulang dilakukan lunas sesuai
+              ketentuan resmi PSB {psb.academicYear}.
             </p>
             <ButtonLink href="/psb#biaya" variant="secondary">
               Bandingkan Biaya Semua Jenjang
@@ -316,7 +343,13 @@ export default async function UnitDetailPage({
           </div>
 
           <div className="lg:col-span-7">
-            <FeeCard unit={unit} defaultOpen />
+            <FeeCard
+              unit={unit}
+              defaultOpen
+              feeItems={fees.items}
+              brochureTotal={fees.brochureTotal}
+              syahriyahPerBulan={fees.syahriyahPerBulan}
+            />
           </div>
         </Container>
       </Section>
@@ -340,7 +373,7 @@ export default async function UnitDetailPage({
               <div>
                 <dt className="font-semibold text-ink">Izin Pesantren</dt>
                 <dd className="text-muted">
-                  {SITE.kemenagPermit} · NSPP {SITE.nspp}
+                  {siteBundle.site.kemenagPermit} · NSPP {siteBundle.site.nspp}
                 </dd>
               </div>
               {unit.legalitas.sk && (
@@ -380,7 +413,7 @@ export default async function UnitDetailPage({
                   <dt className="font-semibold text-ink">Status Program</dt>
                   <dd className="text-muted">
                     Pendidikan pesantren salafiyah di bawah naungan{" "}
-                    {SITE.name} (NSPP {SITE.nspp}).
+                    {siteBundle.site.name} (NSPP {siteBundle.site.nspp}).
                   </dd>
                 </div>
               )}
@@ -421,7 +454,7 @@ export default async function UnitDetailPage({
               eyebrow="Tanya Jawab"
               title="Informasi umum pendaftaran"
             />
-            <FAQAccordion scope="umum" />
+            <FAQAccordion scope="umum" items={faq} />
           </div>
 
           <div className="space-y-4 border-t border-line pt-10">
@@ -454,9 +487,14 @@ export default async function UnitDetailPage({
       </Section>
 
       <ClosingCTA
+        eyebrow={siteBundle.closingCta.eyebrow}
         headline={`Siap Daftarkan Ananda ke ${unit.shortName}?`}
         description="Lihat jadwal gelombang dan persyaratan lengkap di halaman PSB, atau konsultasikan langsung bersama panitia."
+        primaryLabel={siteBundle.closingCta.primaryCtaLabel}
+        secondaryLabel={siteBundle.closingCta.secondaryCtaLabel}
         waMessage={WA_TEMPLATES.byUnit(unit.shortName)}
+        officialWaNumber={officialWaNumber}
+        psbFormBaseUrl={psb.formUrl}
       />
     </main>
   );

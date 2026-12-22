@@ -1,63 +1,71 @@
 import type { MetadataRoute } from "next";
-import { KABAR_ITEMS } from "@/data/kabar";
-import { SITE } from "@/data/site";
-import { UNITS } from "@/data/units";
+import {
+  getPublishedKabarPosts,
+  getSiteContent,
+  getUnitsData,
+} from "@/lib/repositories/content";
 
-export const dynamic = "force-static";
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [siteBundle, units, kabarPosts] = await Promise.all([
+    getSiteContent(),
+    getUnitsData(),
+    getPublishedKabarPosts(),
+  ]);
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const unitRoutes: MetadataRoute.Sitemap = UNITS.map((unit) => ({
-    url: `${SITE.url}/jenjang/${unit.slug}`,
+  const baseUrl = siteBundle.site.url;
+
+  const unitRoutes: MetadataRoute.Sitemap = units.map((unit) => ({
+    url: `${baseUrl}/jenjang/${unit.slug}`,
     changeFrequency: "monthly",
     priority: 0.85,
   }));
 
-  const kabarRoutes: MetadataRoute.Sitemap = KABAR_ITEMS.map((item) => ({
-    url: `${SITE.url}/kabar/${item.slug}`,
+  const kabarRoutes: MetadataRoute.Sitemap = kabarPosts.map((item) => ({
+    url: `${baseUrl}/kabar/${item.slug}`,
     changeFrequency: "monthly",
     priority: 0.65,
   }));
 
   return [
     {
-      url: SITE.url,
+      url: baseUrl,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${SITE.url}/psb`,
+      url: `${baseUrl}/psb`,
       changeFrequency: "weekly",
       priority: 0.95,
     },
     ...unitRoutes,
     {
-      url: `${SITE.url}/profil`,
+      url: `${baseUrl}/profil`,
       changeFrequency: "monthly",
       priority: 0.75,
     },
     {
-      url: `${SITE.url}/profil/legalitas`,
+      url: `${baseUrl}/profil/legalitas`,
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
-      url: `${SITE.url}/kepesantrenan`,
+      url: `${baseUrl}/kepesantrenan`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${SITE.url}/galeri`,
+      url: `${baseUrl}/galeri`,
       changeFrequency: "monthly",
       priority: 0.75,
     },
     {
-      url: `${SITE.url}/kabar`,
+      url: `${baseUrl}/kabar`,
       changeFrequency: "weekly",
       priority: 0.75,
     },
     ...kabarRoutes,
     {
-      url: `${SITE.url}/kontak`,
+      url: `${baseUrl}/kontak`,
       changeFrequency: "monthly",
       priority: 0.75,
     },

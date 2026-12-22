@@ -22,7 +22,23 @@ import {
   VISI_MISI,
 } from "@/data/site";
 
-export function ProfileSummarySection() {
+interface ProfileSummarySectionProps {
+  nspp?: string;
+  foundingLead?: string;
+  visi?: string;
+  historyStats?: typeof HISTORY_STATS;
+  facilities?: string[];
+  media?: typeof SITE_MEDIA.profileSummary;
+}
+
+export function ProfileSummarySection({
+  nspp = SITE.nspp,
+  foundingLead = FOUNDING_HISTORY.lead,
+  visi = VISI_MISI.visi,
+  historyStats = HISTORY_STATS,
+  facilities = [...FACILITIES],
+  media = SITE_MEDIA.profileSummary,
+}: ProfileSummarySectionProps) {
   return (
     <Section id="profil-ringkas" surface="cream">
       <Container>
@@ -31,7 +47,7 @@ export function ProfileSummarySection() {
             <SectionHeading
               eyebrow="Profil & Sejarah Pondok"
               title="Lahir dari gotong royong warga Kuala Gading dan restu Tebuireng Pusat"
-              description={FOUNDING_HISTORY.lead}
+              description={foundingLead}
             />
 
             <Card className="border-primary/20 bg-primary-soft/45 p-5 md:p-6">
@@ -46,7 +62,7 @@ export function ProfileSummarySection() {
                     Visi Pondok
                   </p>
                   <p className="font-heading text-base leading-snug font-bold text-ink md:text-lg">
-                    &ldquo;{VISI_MISI.visi}&rdquo;
+                    &ldquo;{visi}&rdquo;
                   </p>
                 </div>
               </div>
@@ -68,13 +84,13 @@ export function ProfileSummarySection() {
                     </div>
                     <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
                       <GsapCountUp
-                        value={HISTORY_STATS.establishedYear.value}
+                        value={historyStats.establishedYear.value}
                         startFrom={1995}
                       />
                     </p>
                   </div>
                   <p className="mt-2 text-xs leading-snug text-muted sm:mt-0.5 md:text-sm">
-                    {HISTORY_STATS.establishedYear.label}
+                    {historyStats.establishedYear.label}
                   </p>
                 </div>
 
@@ -89,14 +105,14 @@ export function ProfileSummarySection() {
                     </div>
                     <p className="font-heading text-lg font-extrabold text-primary tabular-nums md:text-xl">
                       <GsapCountUp
-                        value={HISTORY_STATS.initialLandArea.value}
+                        value={historyStats.initialLandArea.value}
                         startFrom={0}
-                        suffix={HISTORY_STATS.initialLandArea.suffix}
+                        suffix={historyStats.initialLandArea.suffix}
                       />
                     </p>
                   </div>
                   <p className="mt-2 text-xs leading-snug text-muted sm:mt-0.5 md:text-sm">
-                    {HISTORY_STATS.initialLandArea.label}
+                    {historyStats.initialLandArea.label}
                   </p>
                 </div>
               </div>
@@ -113,7 +129,7 @@ export function ProfileSummarySection() {
                   </span>
                 </div>
                 <span className="rounded-md bg-primary-soft/70 px-2.5 py-1 font-mono text-sm font-bold text-primary tabular-nums sm:rounded-none sm:bg-transparent sm:p-0 sm:font-heading sm:text-lg sm:font-extrabold md:text-xl">
-                  {SITE.nspp}
+                  {nspp}
                 </span>
               </div>
             </MotionReveal>
@@ -125,10 +141,10 @@ export function ProfileSummarySection() {
               <div className="overflow-hidden rounded-tl-[2.5rem] rounded-tr-[var(--radius-card)] rounded-br-[2.5rem] rounded-bl-[var(--radius-card)] border border-line bg-surface p-2 shadow-[var(--shadow-card)]">
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-tl-[calc(2.5rem-0.375rem)] rounded-tr-[calc(var(--radius-card)-0.375rem)] rounded-br-[calc(2.5rem-0.375rem)] rounded-bl-[calc(var(--radius-card)-0.375rem)] bg-primary-soft/40">
                   <Image
-                    src={SITE_MEDIA.profileSummary.src}
-                    alt={SITE_MEDIA.profileSummary.alt}
-                    width={SITE_MEDIA.profileSummary.width}
-                    height={SITE_MEDIA.profileSummary.height}
+                    src={media.src}
+                    alt={media.alt}
+                    width={media.width}
+                    height={media.height}
                     loading="lazy"
                     className="h-full w-full object-cover object-center transition-transform duration-500 ease-out hover:scale-[1.02]"
                   />
@@ -141,7 +157,7 @@ export function ProfileSummarySection() {
                 Sarana &amp; Fasilitas Pondok
               </p>
               <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {FACILITIES.map((facility) => (
+                {facilities.map((facility) => (
                   <li
                     key={facility}
                     className="flex items-center gap-2 text-sm text-ink"

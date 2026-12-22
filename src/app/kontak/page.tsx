@@ -7,10 +7,13 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { COMMITTEE_CONTACTS, OFFICIAL_WHATSAPP } from "@/data/contacts";
-import { OFFLINE_REGISTRATION } from "@/data/ppdb";
 import { SITE } from "@/data/site";
 import { waLink } from "@/lib/links";
+import {
+  getContactsData,
+  getPsbData,
+  getSiteContent,
+} from "@/lib/repositories/content";
 
 export const metadata: Metadata = {
   title: "Kontak & Lokasi",
@@ -29,21 +32,30 @@ export const metadata: Metadata = {
   },
 };
 
-const kontakJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Kontak & Lokasi",
-      item: `${SITE.url}/kontak`,
-    },
-  ],
-};
+export default async function KontakPage() {
+  const [contacts, psb, siteBundle] = await Promise.all([
+    getContactsData(),
+    getPsbData(),
+    getSiteContent(),
+  ]);
 
-export default function KontakPage() {
+  const { site, closingCta } = siteBundle;
+  const { officialWhatsapp, committeeContacts } = contacts;
+
+  const kontakJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: site.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Kontak & Lokasi",
+        item: `${site.url}/kontak`,
+      },
+    ],
+  };
+
   return (
     <main>
       <script
@@ -79,7 +91,7 @@ export default function KontakPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <Card reveal={false} className="border-primary/25 bg-surface p-6 md:p-8 space-y-5">
+              <Card className="border-primary/25 bg-surface p-6 md:p-8 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge variant="primary-soft">WhatsApp Utama PSB</Badge>
                   <span className="text-xs font-medium text-muted">
@@ -89,15 +101,15 @@ export default function KontakPage() {
 
                 <div className="space-y-1">
                   <p className="font-heading text-2xl font-extrabold text-ink tabular-nums md:text-3xl">
-                    {OFFICIAL_WHATSAPP.phoneDisplay}
+                    {officialWhatsapp.phoneDisplay}
                   </p>
                   <p className="text-base text-muted">
-                    {OFFICIAL_WHATSAPP.name} &middot; {OFFICIAL_WHATSAPP.role}
+                    {officialWhatsapp.name} &middot; {officialWhatsapp.role}
                   </p>
                 </div>
 
                 <ButtonLink
-                  href={waLink()}
+                  href={waLink(undefined, officialWhatsapp.waNumber)}
                   external
                   variant="whatsapp"
                   className="w-full sm:w-auto"
@@ -125,10 +137,9 @@ export default function KontakPage() {
           />
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {COMMITTEE_CONTACTS.map((person, idx) => (
+            {committeeContacts.map((person) => (
               <Card
-                key={person.phoneDisplay}
-                delayIndex={idx}
+                key={`${person.name}-${person.phoneDisplay}`}
                 className="flex flex-col justify-between gap-5"
               >
                 <div className="space-y-2">
@@ -192,10 +203,10 @@ export default function KontakPage() {
                       Alamat Pondok
                     </p>
                     <p className="text-sm leading-relaxed text-muted md:text-base">
-                      {SITE.address.full}
+                      {site.address.full}
                     </p>
                     <p className="text-sm text-muted">
-                      Sekretariat: {OFFLINE_REGISTRATION.secretariat}
+                      Sekretariat: {psb.offlineRegistration.secretariat}
                     </p>
                   </div>
                 </div>
@@ -211,13 +222,14 @@ export default function KontakPage() {
                       Jam Layanan Pendaftaran Offline
                     </p>
                     <p className="text-sm text-ink md:text-base">
-                      {OFFLINE_REGISTRATION.days}, {OFFLINE_REGISTRATION.hours}
+                      {psb.offlineRegistration.days},{" "}
+                      {psb.offlineRegistration.hours}
                     </p>
                     <p className="text-sm text-muted">
-                      Lokasi: {OFFLINE_REGISTRATION.location}
+                      Lokasi: {psb.offlineRegistration.location}
                     </p>
                     <p className="text-xs text-muted">
-                      {OFFLINE_REGISTRATION.note}
+                      {psb.offlineRegistration.note}
                     </p>
                   </div>
                 </div>
@@ -225,7 +237,7 @@ export default function KontakPage() {
 
               <div className="pt-2">
                 <a
-                  href={SITE.address.mapsSearchUrl}
+                  href={site.address.mapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
@@ -239,8 +251,8 @@ export default function KontakPage() {
             <Card className="overflow-hidden p-2 lg:col-span-7">
               <div className="aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-card)-0.375rem)] bg-primary-soft md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[360px]">
                 <iframe
-                  title={`Peta lokasi ${SITE.name}`}
-                  src={SITE.address.mapsEmbedUrl}
+                  title={`Peta lokasi ${site.name}`}
+                  src={site.address.mapsEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="h-full w-full border-0"
@@ -251,7 +263,15 @@ export default function KontakPage() {
         </Container>
       </Section>
 
-      <ClosingCTA />
+      <ClosingCTA
+        eyebrow={closingCta.eyebrow}
+        headline={closingCta.headline}
+        description={closingCta.description}
+        primaryLabel={closingCta.primaryCtaLabel}
+        secondaryLabel={closingCta.secondaryCtaLabel}
+        officialWaNumber={officialWhatsapp.waNumber}
+        psbFormBaseUrl={psb.formUrl}
+      />
     </main>
   );
 }

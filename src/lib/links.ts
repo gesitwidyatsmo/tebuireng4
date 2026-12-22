@@ -11,22 +11,28 @@ export function waLink(
 }
 
 /** Membuat URL WhatsApp dengan pesan otomatis sesuai nama jenjang. */
-export function waUnitLink(unitLabel: string): string {
-  return waLink(WA_TEMPLATES.byUnit(unitLabel));
+export function waUnitLink(
+  unitLabel: string,
+  waNumber: string = OFFICIAL_WHATSAPP.waNumber,
+): string {
+  return waLink(WA_TEMPLATES.byUnit(unitLabel), waNumber);
 }
 
 /** Mengembalikan URL formulir PSB eksternal dengan parameter UTM standar. */
-export function psbFormUrl(medium = "cta"): string {
-  const url = new URL(PSB_FORM_URL);
+export function psbFormUrl(
+  medium = "cta",
+  baseFormUrl: string = PSB_FORM_URL,
+): string {
+  const url = new URL(baseFormUrl);
   url.searchParams.set("utm_source", "website");
   url.searchParams.set("utm_medium", medium);
   return url.toString();
 }
 
-export function psbStatusUrl(): string {
-  return PSB_STATUS_URL;
+export function psbStatusUrl(baseStatusUrl: string = PSB_STATUS_URL): string {
+  return baseStatusUrl;
 }
 
-export function psbPortalUrl(): string {
-  return PSB_PORTAL_URL;
+export function psbPortalUrl(basePortalUrl: string = PSB_PORTAL_URL): string {
+  return basePortalUrl;
 }

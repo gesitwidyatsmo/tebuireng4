@@ -5,6 +5,7 @@ import type { AdminUserItem } from "@/components/admin/editors/UsersEditor";
 import { getDb, isDatabaseConfigured } from "@/db";
 import { auditLogs, galleryItems, kabarPosts, users } from "@/db/schema";
 import { hasPermission } from "@/lib/auth/roles";
+import { resolveAdminTab, TAB_QUERY_PARAM } from "@/lib/admin-tabs";
 import { getCurrentAdminSession } from "@/lib/auth/session";
 import { isR2Configured } from "@/lib/r2";
 import {
@@ -21,7 +22,13 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminDashboardPage() {
+interface AdminDashboardPageProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function AdminDashboardPage({
+  searchParams,
+}: AdminDashboardPageProps) {
   if (!isDatabaseConfigured()) {
     redirect("/admin/login");
   }
@@ -30,6 +37,12 @@ export default async function AdminDashboardPage() {
   if (!session) {
     redirect("/admin/login");
   }
+
+  const resolvedSearchParams = await searchParams;
+  const initialTab = resolveAdminTab(
+    resolvedSearchParams[TAB_QUERY_PARAM],
+    session.role,
+  );
 
   const db = getDb();
 
@@ -131,6 +144,7 @@ export default async function AdminDashboardPage() {
   return (
     <AdminDashboardClient
       session={session}
+      initialTab={initialTab}
       r2Configured={isR2Configured()}
       siteBundle={siteBundle}
       units={units}

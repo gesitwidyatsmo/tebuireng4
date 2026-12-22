@@ -7,6 +7,12 @@ import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SITE } from "@/data/site";
+import {
+  getContactsData,
+  getPsbData,
+  getPublishedKabarPosts,
+  getSiteContent,
+} from "@/lib/repositories/content";
 
 export const metadata: Metadata = {
   title: "Kabar & Pengumuman",
@@ -26,21 +32,30 @@ export const metadata: Metadata = {
   },
 };
 
-const kabarJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Kabar & Pengumuman",
-      item: `${SITE.url}/kabar`,
-    },
-  ],
-};
+export default async function KabarPage() {
+  const [posts, siteBundle, contacts, psb] = await Promise.all([
+    getPublishedKabarPosts(),
+    getSiteContent(),
+    getContactsData(),
+    getPsbData(),
+  ]);
 
-export default function KabarPage() {
+  const { site, closingCta } = siteBundle;
+
+  const kabarJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: site.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Kabar & Pengumuman",
+        item: `${site.url}/kabar`,
+      },
+    ],
+  };
+
   return (
     <main>
       <script
@@ -69,7 +84,7 @@ export default function KabarPage() {
             </h1>
             <p className="text-base leading-relaxed text-muted md:text-lg">
               Pusat pengumuman resmi, informasi kegiatan pesantren, serta arsip
-              kelembagaan {SITE.name}.
+              kelembagaan {site.name}.
             </p>
           </div>
         </Container>
@@ -77,7 +92,7 @@ export default function KabarPage() {
 
       <Section surface="surface">
         <Container className="space-y-10">
-          <KabarFilterList />
+          <KabarFilterList items={posts} />
 
           <div className="flex items-start gap-3 rounded-[var(--radius-card)] border border-primary/20 bg-primary-soft/45 p-5 text-sm leading-relaxed text-ink">
             <Info
@@ -87,14 +102,22 @@ export default function KabarPage() {
             />
             <p>
               Pembaruan berita kegiatan terbaru, dokumentasi foto, serta catatan
-              prestasi santri akan terus ditambahkan seiring konfirmasi resmi
-              dari pengurus pondok.
+              prestasi santri dikelola langsung oleh tim humas pondok melalui
+              panel admin.
             </p>
           </div>
         </Container>
       </Section>
 
-      <ClosingCTA />
+      <ClosingCTA
+        eyebrow={closingCta.eyebrow}
+        headline={closingCta.headline}
+        description={closingCta.description}
+        primaryLabel={closingCta.primaryCtaLabel}
+        secondaryLabel={closingCta.secondaryCtaLabel}
+        officialWaNumber={contacts.officialWhatsapp.waNumber}
+        psbFormBaseUrl={psb.formUrl}
+      />
     </main>
   );
 }

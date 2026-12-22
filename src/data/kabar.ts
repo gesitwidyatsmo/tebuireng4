@@ -14,6 +14,7 @@ export interface KabarImage {
   width: number;
   height: number;
   alt: string;
+  r2Key?: string;
 }
 
 export interface KabarItem {

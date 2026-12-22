@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Pencil, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AdminFeedback,
   AdminField,
@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import type { GalleryFilterGroup } from "@/data/gallery";
 import type { GalleryItemRecord } from "@/lib/repositories/content";
+import { deletePendingR2Object } from "@/lib/r2-client";
 
 interface GalleryEditorProps {
   initialItems: GalleryItemRecord[];
@@ -64,6 +65,74 @@ export function GalleryEditor({
     status: "idle" | "success" | "error";
     message: string;
   }>({ status: "idle", message: "" });
+  /** Key R2 tersimpan dari item yang sedang diedit ("" untuk item baru). */
+  const savedR2KeyRef = useRef<string>("");
+  /** Snapshot foto tersimpan item yang sedang diedit untuk aksi kembalikan. */
+  const savedImageRef = useRef<{
+    imageSrc: string;
+    width: number;
+    height: number;
+    r2Key: string;
+  }>({ imageSrc: "", width: 1200, height: 900, r2Key: "" });
+  /**
+   * Key R2 dari upload sesi ini yang belum pernah tersimpan.
+   * Key di sini wajib dihapus saat diganti, dihapus, dibatalkan, atau simpan gagal.
+   */
+  const pendingR2KeysRef = useRef<Set<string>>(new Set());
+  /** Sumber gambar tersimpan untuk label aksi kembalikan (aman dibaca saat render). */
+  const [savedImageSrc, setSavedImageSrc] = useState("");
+
+  useEffect(() => {
+    const pendingKeys = pendingR2KeysRef.current;
+    return () => {
+      // Pembersihan saat komponen dilepas (mis. pindah tab tanpa menyimpan).
+      for (const key of pendingKeys) {
+        void deletePendingR2Object(key);
+      }
+      pendingKeys.clear();
+    };
+  }, []);
+
+  function trackPendingKey(key?: string) {
+    if (key) pendingR2KeysRef.current.add(key);
+  }
+
+  function deletePendingKey(key?: string) {
+    if (key && pendingR2KeysRef.current.has(key)) {
+      void deletePendingR2Object(key);
+      pendingR2KeysRef.current.delete(key);
+    }
+  }
+
+  function handleImageUploaded(res: {
+    src: string;
+    width: number;
+    height: number;
+    r2Key: string;
+  }) {
+    // Ganti foto di sesi yang sama: hapus objek hasil upload sebelumnya yang
+    // belum sempat disimpan. Foto tersimpan tidak pernah disentuh.
+    deletePendingKey(form.r2Key);
+    trackPendingKey(res.r2Key);
+    setForm((prev) => ({
+      ...prev,
+      imageSrc: res.src,
+      width: res.width,
+      height: res.height,
+      r2Key: res.r2Key,
+    }));
+  }
+
+  function handleImageRemove() {
+    deletePendingKey(form.r2Key);
+    setForm((prev) => ({
+      ...prev,
+      imageSrc: savedImageRef.current.imageSrc,
+      width: savedImageRef.current.width,
+      height: savedImageRef.current.height,
+      r2Key: savedImageRef.current.r2Key,
+    }));
+  }
 
   async function refreshList() {
     const res = await fetch("/api/admin/gallery");
@@ -106,7 +175,25 @@ export function GalleryEditor({
     );
   }
 
+  function clearPendingKeys() {
+    for (const key of pendingR2KeysRef.current) {
+      void deletePendingR2Object(key);
+    }
+    pendingR2KeysRef.current.clear();
+  }
+
   function startEdit(item: GalleryItemRecord) {
+    // Bersihkan upload sesi sebelumnya yang belum tersimpan.
+    clearPendingKeys();
+    const savedKey = item.r2Key ?? "";
+    savedR2KeyRef.current = savedKey;
+    savedImageRef.current = {
+      imageSrc: item.image.src,
+      width: item.image.width,
+      height: item.image.height,
+      r2Key: savedKey,
+    };
+    setSavedImageSrc(item.image.src);
     setIsEditing(true);
     setFeedback({ status: "idle", message: "" });
     setForm({
@@ -119,7 +206,7 @@ export function GalleryEditor({
       width: item.image.width,
       height: item.image.height,
       alt: item.image.alt,
-      r2Key: item.r2Key ?? "",
+      r2Key: savedKey,
       isCutout: Boolean(item.image.isCutout),
       sortOrder: item.sortOrder,
       isVisible: item.isVisible,
@@ -127,6 +214,15 @@ export function GalleryEditor({
   }
 
   function resetForm() {
+    clearPendingKeys();
+    savedR2KeyRef.current = "";
+    savedImageRef.current = {
+      imageSrc: "",
+      width: 1200,
+      height: 900,
+      r2Key: "",
+    };
+    setSavedImageSrc("");
     setIsEditing(false);
     setForm({ ...EMPTY_GALLERY, sortOrder: items.length + 1 });
   }
@@ -164,6 +260,16 @@ export function GalleryEditor({
         throw new Error(data.error ?? "Gagal menyimpan foto galeri.");
       }
 
+      // Foto yang baru disimpan sah menjadi foto tersimpan; bukan yatim lagi.
+      const savedKey = form.r2Key.trim();
+      savedR2KeyRef.current = savedKey;
+      savedImageRef.current = {
+        imageSrc: form.imageSrc,
+        width: Number(form.width) || 1200,
+        height: Number(form.height) || 900,
+        r2Key: savedKey,
+      };
+      if (savedKey) pendingR2KeysRef.current.delete(savedKey);
       await refreshList();
       resetForm();
       setFeedback({
@@ -173,6 +279,24 @@ export function GalleryEditor({
           : "Foto baru berhasil ditambahkan ke galeri.",
       });
     } catch (err) {
+      // Simpan gagal: hapus upload sesi ini yang belum tersimpan agar tidak
+      // menjadi yatim, lalu kembalikan preview ke foto tersimpan.
+      const currentKey = form.r2Key;
+      if (
+        currentKey &&
+        pendingR2KeysRef.current.has(currentKey) &&
+        currentKey !== savedR2KeyRef.current
+      ) {
+        void deletePendingR2Object(currentKey);
+        pendingR2KeysRef.current.delete(currentKey);
+        setForm((prev) => ({
+          ...prev,
+          imageSrc: savedImageRef.current.imageSrc,
+          width: savedImageRef.current.width,
+          height: savedImageRef.current.height,
+          r2Key: savedImageRef.current.r2Key,
+        }));
+      }
       setFeedback({
         status: "error",
         message: err instanceof Error ? err.message : "Terjadi kesalahan.",
@@ -217,14 +341,25 @@ export function GalleryEditor({
         <R2ImageUploader
           folder="gallery"
           r2Configured={r2Configured}
-          onUploaded={(res) =>
-            setForm((prev) => ({
-              ...prev,
-              imageSrc: res.src,
-              width: res.width,
-              height: res.height,
-              r2Key: res.r2Key,
-            }))
+          preview={
+            form.imageSrc
+              ? {
+                  src: form.imageSrc,
+                  width: form.width,
+                  height: form.height,
+                  r2Key: form.r2Key || undefined,
+                  alt: form.alt,
+                }
+              : null
+          }
+          disabled={saving}
+          helperText="Unggah foto baru untuk melihat preview. Foto lama yang tersimpan tetap utuh sampai Anda menekan Simpan; jika batal atau simpan gagal, upload baru dibersihkan otomatis."
+          onUploaded={handleImageUploaded}
+          onRemove={handleImageRemove}
+          removeLabel={
+            savedImageSrc
+              ? "Kembalikan ke Foto Tersimpan"
+              : "Hapus Foto"
           }
         />
 

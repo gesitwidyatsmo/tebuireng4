@@ -3,9 +3,31 @@ import { MotionReveal } from "@/components/motion/MotionPrimitives";
 import { UnitCard } from "@/components/shared/UnitCard";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { MADRASAH_DINIYAH, UNITS } from "@/data/units";
+import { BROCHURE_TOTAL, FEE_ITEMS, type FeeItem } from "@/data/fees";
+import {
+  MADRASAH_DINIYAH,
+  UNITS,
+  type EducationUnit,
+  type UnitSlug,
+} from "@/data/units";
 
-export function UnitCardsSection() {
+interface UnitCardsSectionProps {
+  units?: EducationUnit[];
+  madrasahDiniyah?: {
+    name: string;
+    summary: string;
+    subjects: readonly string[];
+  };
+  feeItems?: FeeItem[];
+  brochureTotal?: Record<UnitSlug, number>;
+}
+
+export function UnitCardsSection({
+  units = UNITS,
+  madrasahDiniyah = MADRASAH_DINIYAH,
+  feeItems = FEE_ITEMS,
+  brochureTotal = BROCHURE_TOTAL,
+}: UnitCardsSectionProps) {
   return (
     <Section id="jenjang" surface="surface">
       <Container className="space-y-10">
@@ -16,8 +38,14 @@ export function UnitCardsSection() {
         />
 
         <div className="grid gap-6 md:grid-cols-3 md:gap-8">
-          {UNITS.map((unit, idx) => (
-            <UnitCard key={unit.slug} unit={unit} delayIndex={idx} />
+          {units.map((unit, idx) => (
+            <UnitCard
+              key={unit.slug}
+              unit={unit}
+              delayIndex={idx}
+              feeItems={feeItems}
+              brochureTotal={brochureTotal}
+            />
           ))}
         </div>
 
@@ -33,11 +61,11 @@ export function UnitCardsSection() {
             />
             <div className="space-y-1">
               <p className="font-heading text-base font-bold text-ink">
-                {MADRASAH_DINIYAH.name}: Wajib untuk Semua Santri
+                {madrasahDiniyah.name}: Wajib untuk Semua Santri
               </p>
               <p className="text-sm text-muted">
-                {MADRASAH_DINIYAH.summary} Materi:{" "}
-                {MADRASAH_DINIYAH.subjects.join(", ")}.
+                {madrasahDiniyah.summary} Materi:{" "}
+                {madrasahDiniyah.subjects.join(", ")}.
               </p>
             </div>
           </div>

@@ -7,10 +7,16 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { KABAR_ITEMS } from "@/data/kabar";
+import { KABAR_ITEMS, type KabarItem } from "@/data/kabar";
 
-export function KabarPreviewSection() {
-  const latestItems = KABAR_ITEMS.slice(0, 3);
+interface KabarPreviewSectionProps {
+  items?: KabarItem[];
+}
+
+export function KabarPreviewSection({
+  items = KABAR_ITEMS,
+}: KabarPreviewSectionProps) {
+  const latestItems = items.slice(0, 3);
 
   return (
     <Section id="kabar" surface="surface">

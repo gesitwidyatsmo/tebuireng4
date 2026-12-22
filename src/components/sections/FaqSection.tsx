@@ -3,8 +3,13 @@ import { FAQAccordion } from "@/components/shared/FAQAccordion";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
+import { FAQ_ITEMS, type FaqItem } from "@/data/faq";
 
-export function FaqSection() {
+interface FaqSectionProps {
+  items?: FaqItem[];
+}
+
+export function FaqSection({ items = FAQ_ITEMS }: FaqSectionProps) {
   return (
     <Section id="faq" surface="surface">
       <Container className="grid gap-y-8 md:grid-cols-[1fr_auto] md:items-end md:gap-x-6 md:gap-y-10">
@@ -17,7 +22,7 @@ export function FaqSection() {
         </div>
 
         <div className="md:col-span-2 md:row-start-2">
-          <FAQAccordion scope="umum" />
+          <FAQAccordion scope="umum" items={items} />
         </div>
 
         <div className="md:col-start-2 md:row-start-1 md:justify-self-end">

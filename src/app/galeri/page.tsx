@@ -6,8 +6,13 @@ import { GalleryLightboxGrid } from "@/components/shared/GalleryLightboxGrid";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { GALLERY_ITEMS } from "@/data/gallery";
 import { SITE } from "@/data/site";
+import {
+  getContactsData,
+  getPsbData,
+  getSiteContent,
+  getVisibleGalleryItems,
+} from "@/lib/repositories/content";
 
 export const metadata: Metadata = {
   title: "Galeri Pondok",
@@ -27,21 +32,30 @@ export const metadata: Metadata = {
   },
 };
 
-const galeriJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Galeri Pondok",
-      item: `${SITE.url}/galeri`,
-    },
-  ],
-};
+export default async function GaleriPage() {
+  const [galleryItems, siteBundle, contacts, psb] = await Promise.all([
+    getVisibleGalleryItems(),
+    getSiteContent(),
+    getContactsData(),
+    getPsbData(),
+  ]);
 
-export default function GaleriPage() {
+  const { site, closingCta } = siteBundle;
+
+  const galeriJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: site.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Galeri Pondok",
+        item: `${site.url}/galeri`,
+      },
+    ],
+  };
+
   return (
     <main>
       <script
@@ -70,7 +84,7 @@ export default function GaleriPage() {
             </h1>
             <p className="text-base leading-relaxed text-muted md:text-lg">
               Kumpulan dokumentasi suasana belajar, gedung kelas, dan aktivitas
-              kepesantrenan di {SITE.name}. Ketuk foto mana saja untuk melihat
+              kepesantrenan di {site.name}. Ketuk foto mana saja untuk melihat
               tampilan penuh.
             </p>
           </div>
@@ -79,7 +93,7 @@ export default function GaleriPage() {
 
       <Section surface="surface">
         <Container className="space-y-10">
-          <GalleryLightboxGrid items={GALLERY_ITEMS} enableFilter />
+          <GalleryLightboxGrid items={galleryItems} enableFilter />
 
           <div className="flex items-start gap-3 rounded-[var(--radius-card)] border border-primary/20 bg-primary-soft/45 p-5 text-sm leading-relaxed text-ink">
             <Info
@@ -90,14 +104,21 @@ export default function GaleriPage() {
             <p>
               Sebagian foto saat ini masih menggunakan dokumentasi utama pondok
               yang tersedia. Foto fasilitas asrama, masjid, perpustakaan, dan
-              kegiatan santri lainnya akan ditambahkan setelah sesi pemotretan
-              resmi pondok.
+              kegiatan santri lainnya akan terus diperbarui melalui panel admin.
             </p>
           </div>
         </Container>
       </Section>
 
-      <ClosingCTA />
+      <ClosingCTA
+        eyebrow={closingCta.eyebrow}
+        headline={closingCta.headline}
+        description={closingCta.description}
+        primaryLabel={closingCta.primaryCtaLabel}
+        secondaryLabel={closingCta.secondaryCtaLabel}
+        officialWaNumber={contacts.officialWhatsapp.waNumber}
+        psbFormBaseUrl={psb.formUrl}
+      />
     </main>
   );
 }

@@ -5,38 +5,69 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { BIAYA_PENDAFTARAN, SYAHRIYAH_PER_BULAN } from "@/data/fees";
+import {
+  BIAYA_PENDAFTARAN,
+  BROCHURE_TOTAL,
+  FEE_ITEMS,
+  SYAHRIYAH_PER_BULAN,
+  type FeeItem,
+} from "@/data/fees";
 import {
   ACADEMIC_YEAR,
   GELOMBANG_LIST,
   OFFLINE_REGISTRATION,
   PSB_STEPS,
+  type Gelombang,
+  type PsbStep,
 } from "@/data/ppdb";
-import { UNITS } from "@/data/units";
+import { UNITS, type EducationUnit, type UnitSlug } from "@/data/units";
+import type { PsbOfflineInfoJson } from "@/db/schema";
 import {
+  computeTotalDaftarUlang,
   formatRupiah,
   getMinimumDaftarUlang,
-  hitungTotalDaftarUlang,
 } from "@/lib/fees";
 import { formatRentangTanggalID, formatTanggalID } from "@/lib/ppdb";
 
-export function PpdbSummarySection() {
-  const minDaftarUlang = getMinimumDaftarUlang();
+interface PpdbSummarySectionProps {
+  academicYear?: string;
+  waves?: Gelombang[];
+  offlineRegistration?: PsbOfflineInfoJson;
+  steps?: PsbStep[];
+  units?: EducationUnit[];
+  feeItems?: FeeItem[];
+  brochureTotal?: Record<UnitSlug, number>;
+  biayaPendaftaran?: number;
+  syahriyahPerBulan?: number;
+}
+
+export function PpdbSummarySection({
+  academicYear = ACADEMIC_YEAR,
+  waves = GELOMBANG_LIST,
+  offlineRegistration = OFFLINE_REGISTRATION,
+  steps = PSB_STEPS,
+  units = UNITS,
+  feeItems = FEE_ITEMS,
+  brochureTotal = BROCHURE_TOTAL,
+  biayaPendaftaran = BIAYA_PENDAFTARAN,
+  syahriyahPerBulan = SYAHRIYAH_PER_BULAN,
+}: PpdbSummarySectionProps) {
+  const minDaftarUlang = getMinimumDaftarUlang(feeItems, brochureTotal);
 
   return (
     <Section id="info-psb" surface="cream">
       <Container className="grid gap-y-8 md:grid-cols-[1fr_auto] md:items-end md:gap-x-6 md:gap-y-10">
         <div className="space-y-4 md:col-start-1 md:row-start-1">
-          <StatusPSBBadge />
+          <StatusPSBBadge waves={waves} academicYear={academicYear} />
           <SectionHeading
             eyebrow="Penerimaan Santri Baru"
-            title={`Info PSB Tahun Ajaran ${ACADEMIC_YEAR}`}
+            title={`Info PSB Tahun Ajaran ${academicYear}`}
             description="Jadwal gelombang, rincian biaya per jenjang, daftar persyaratan, dan alur pendaftaran online tersedia terbuka di halaman khusus PSB."
           />
         </div>
 
         <div className="grid gap-6 md:col-span-2 md:row-start-2 lg:grid-cols-2 lg:gap-8">
-          <Card delayIndex={0} className="flex flex-col justify-between gap-6">
+          <Card className="flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-center gap-2.5 text-primary">
                 <CalendarDays
@@ -50,7 +81,7 @@ export function PpdbSummarySection() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                {GELOMBANG_LIST.map((wave) => (
+                {waves.map((wave) => (
                   <div
                     key={wave.id}
                     className="space-y-2 rounded-[var(--radius-control)] border border-line bg-cream/60 p-4"
@@ -88,12 +119,12 @@ export function PpdbSummarySection() {
 
             <div className="border-t border-line pt-4 text-sm text-muted">
               <span className="font-semibold text-ink">Layanan offline:</span>{" "}
-              {OFFLINE_REGISTRATION.days}, {OFFLINE_REGISTRATION.hours} di{" "}
-              {OFFLINE_REGISTRATION.location}.
+              {offlineRegistration.days}, {offlineRegistration.hours} di{" "}
+              {offlineRegistration.location}.
             </div>
           </Card>
 
-          <Card delayIndex={1} className="flex flex-col justify-between gap-6">
+          <Card className="flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-center gap-2.5 text-primary">
                 <Wallet
@@ -110,7 +141,7 @@ export function PpdbSummarySection() {
                 <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3 xl:p-3.5">
                   <p className="text-xs text-muted">Pendaftaran</p>
                   <p className="mt-1 font-heading text-sm font-bold text-ink tabular-nums xl:text-base">
-                    {formatRupiah(BIAYA_PENDAFTARAN)}
+                    {formatRupiah(biayaPendaftaran)}
                   </p>
                 </div>
                 <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3 xl:p-3.5">
@@ -122,24 +153,30 @@ export function PpdbSummarySection() {
                 <div className="rounded-[var(--radius-control)] border border-line bg-cream/60 p-3 xl:p-3.5">
                   <p className="text-xs text-muted">Syahriyah / bulan</p>
                   <p className="mt-1 font-heading text-sm font-bold text-ink tabular-nums xl:text-base">
-                    {formatRupiah(SYAHRIYAH_PER_BULAN)}
+                    {formatRupiah(syahriyahPerBulan)}
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-                {UNITS.map((unit) => (
+                {units.map((unit) => (
                   <span key={unit.slug}>
                     {unit.shortName}:{" "}
                     <strong className="text-ink tabular-nums">
-                      {formatRupiah(hitungTotalDaftarUlang(unit.slug))}
+                      {formatRupiah(
+                        computeTotalDaftarUlang(
+                          unit.slug,
+                          feeItems,
+                          brochureTotal,
+                        ),
+                      )}
                     </strong>
                   </span>
                 ))}
               </div>
 
               <ol className="grid gap-2 border-t border-line pt-4 sm:grid-cols-2">
-                {PSB_STEPS.map((step) => (
+                {steps.map((step) => (
                   <li
                     key={step.stepNumber}
                     className="flex items-start gap-2.5 text-sm text-ink"

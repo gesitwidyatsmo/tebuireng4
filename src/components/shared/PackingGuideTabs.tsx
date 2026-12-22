@@ -8,20 +8,30 @@ import { CopyButton } from "@/components/shared/CopyButton";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { PACKING_GUIDES, type GenderTrack } from "@/data/packing";
+import { OFFICIAL_WHATSAPP } from "@/data/contacts";
+import { PACKING_GUIDES, type GenderTrack, type PackingGuide } from "@/data/packing";
 import { ACADEMIC_YEAR } from "@/data/ppdb";
 import { cn } from "@/lib/cn";
 import { waLink } from "@/lib/links";
 
-export function PackingGuideTabs() {
+interface PackingGuideTabsProps {
+  guides?: PackingGuide[];
+  academicYear?: string;
+  officialWaNumber?: string;
+}
+
+export function PackingGuideTabs({
+  guides = PACKING_GUIDES,
+  academicYear = ACADEMIC_YEAR,
+  officialWaNumber = OFFICIAL_WHATSAPP.waNumber,
+}: PackingGuideTabsProps) {
   const [selectedGender, setSelectedGender] = useState<GenderTrack>("putra");
 
   const activeGuide =
-    PACKING_GUIDES.find((guide) => guide.id === selectedGender) ??
-    PACKING_GUIDES[0];
+    guides.find((guide) => guide.id === selectedGender) ?? guides[0];
 
   const copyText = [
-    `Perlengkapan Masuk Pondok (${activeGuide.label}) — PP Tebuireng 4 Al-Ishlah ${ACADEMIC_YEAR}`,
+    `Perlengkapan Masuk Pondok (${activeGuide.label}) — PP Tebuireng 4 Al-Ishlah ${academicYear}`,
     "",
     "PERALATAN YANG HARUS DIBAWA:",
     ...activeGuide.requiredItems.map(
@@ -35,7 +45,7 @@ export function PackingGuideTabs() {
     ),
   ].join("\n");
 
-  const waMessage = `Assalamu'alaikum, saya ingin menanyakan detail perlengkapan masuk pondok untuk ${activeGuide.label} (PSB ${ACADEMIC_YEAR}).`;
+  const waMessage = `Assalamu'alaikum, saya ingin menanyakan detail perlengkapan masuk pondok untuk ${activeGuide.label} (PSB ${academicYear}).`;
 
   return (
     <div className="space-y-6">
@@ -46,7 +56,7 @@ export function PackingGuideTabs() {
           aria-label="Pilih daftar perlengkapan berdasarkan santri putra atau putri"
           className="grid w-full grid-cols-2 gap-1.5 rounded-[var(--radius-card)] border border-line bg-surface p-1.5 sm:max-w-xs"
         >
-          {PACKING_GUIDES.map((guide) => {
+          {guides.map((guide) => {
             const isSelected = guide.id === selectedGender;
             return (
               <button
@@ -226,7 +236,7 @@ export function PackingGuideTabs() {
               aria-hidden="true"
             />
             <span>
-              Sesuai daftar resmi Panitia PSB Tahun Pelajaran {ACADEMIC_YEAR}.
+              Sesuai daftar resmi Panitia PSB Tahun Pelajaran {academicYear}.
             </span>
           </p>
 
@@ -237,7 +247,11 @@ export function PackingGuideTabs() {
               copiedLabel={`Daftar ${activeGuide.shortLabel} Tersalin!`}
               size="md"
             />
-            <ButtonLink href={waLink(waMessage)} external variant="whatsapp">
+            <ButtonLink
+              href={waLink(waMessage, officialWaNumber)}
+              external
+              variant="whatsapp"
+            >
               <MessageCircle
                 className="h-4 w-4 shrink-0"
                 strokeWidth={1.75}

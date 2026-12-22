@@ -9,8 +9,13 @@ import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { SITE } from "@/data/site";
-import { UNITS } from "@/data/units";
 import { formatTanggalID } from "@/lib/ppdb";
+import {
+  getContactsData,
+  getPsbData,
+  getSiteContent,
+  getUnitsData,
+} from "@/lib/repositories/content";
 
 export const metadata: Metadata = {
   title: "Legalitas Lembaga",
@@ -30,27 +35,35 @@ export const metadata: Metadata = {
   },
 };
 
-const legalitasJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Profil Pondok",
-      item: `${SITE.url}/profil`,
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Legalitas Lembaga",
-      item: `${SITE.url}/profil/legalitas`,
-    },
-  ],
-};
+export default async function LegalitasPage() {
+  const [siteBundle, units, contacts, psb] = await Promise.all([
+    getSiteContent(),
+    getUnitsData(),
+    getContactsData(),
+    getPsbData(),
+  ]);
+  const { site } = siteBundle;
 
-export default function LegalitasPage() {
+  const legalitasJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: site.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Profil Pondok",
+        item: `${site.url}/profil`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Legalitas Lembaga",
+        item: `${site.url}/profil/legalitas`,
+      },
+    ],
+  };
+
   return (
     <main>
       <script
@@ -88,8 +101,8 @@ export default function LegalitasPage() {
               Legalitas Pondok &amp; Satuan Pendidikan
             </h1>
             <p className="text-base leading-relaxed text-muted md:text-lg">
-              Seluruh penyelenggaraan pendidikan di {SITE.name} bernaung di
-              bawah {SITE.yayasan} serta memiliki izin resmi dari Kementerian
+              Seluruh penyelenggaraan pendidikan di {site.name} bernaung di
+              bawah {site.yayasan} serta memiliki izin resmi dari Kementerian
               Agama dan Dinas Pendidikan terkait.
             </p>
           </div>
@@ -113,7 +126,7 @@ export default function LegalitasPage() {
                   </span>
                 </div>
                 <h2 className="font-heading text-2xl font-bold text-ink">
-                  {SITE.name}
+                  {site.name}
                 </h2>
               </div>
 
@@ -142,14 +155,14 @@ export default function LegalitasPage() {
                 <dt className="text-xs font-semibold tracking-wider text-muted uppercase">
                   Yayasan Penyelenggara
                 </dt>
-                <dd className="mt-1 font-medium text-ink">{SITE.yayasan}</dd>
+                <dd className="mt-1 font-medium text-ink">{site.yayasan}</dd>
               </div>
               <div>
                 <dt className="text-xs font-semibold tracking-wider text-muted uppercase">
                   NSPP (Nomor Statistik Pondok Pesantren)
                 </dt>
                 <dd className="mt-1 font-mono text-lg font-bold text-primary">
-                  {SITE.nspp}
+                  {site.nspp}
                 </dd>
               </div>
               <div>
@@ -157,8 +170,8 @@ export default function LegalitasPage() {
                   Izin Operasional Kemenag
                 </dt>
                 <dd className="mt-1 font-medium text-ink">
-                  {SITE.kemenagPermit} (sejak{" "}
-                  {formatTanggalID(SITE.kemenagPermitDate)})
+                  {site.kemenagPermit} (sejak{" "}
+                  {formatTanggalID(site.kemenagPermitDate)})
                 </dd>
               </div>
               <div>
@@ -166,15 +179,15 @@ export default function LegalitasPage() {
                   Peresmian Cabang ke-4
                 </dt>
                 <dd className="mt-1 font-medium text-ink">
-                  {formatTanggalID(SITE.establishedDate)} oleh{" "}
-                  {SITE.inauguratedBy}
+                  {formatTanggalID(site.establishedDate)} oleh{" "}
+                  {site.inauguratedBy}
                 </dd>
               </div>
               <div className="sm:col-span-2">
                 <dt className="text-xs font-semibold tracking-wider text-muted uppercase">
                   Alamat Lembaga
                 </dt>
-                <dd className="mt-1 text-muted">{SITE.address.full}</dd>
+                <dd className="mt-1 text-muted">{site.address.full}</dd>
               </div>
             </dl>
           </Card>
@@ -192,8 +205,8 @@ export default function LegalitasPage() {
                 </h2>
               </div>
               <p className="text-sm leading-relaxed text-muted md:text-base">
-                {SITE.name} berdiri melalui kerja sama Yayasan Hasyim Asy&apos;ari
-                (Pesantren Tebuireng Jombang) dan {SITE.yayasan} sebagai cabang
+                {site.name} berdiri melalui kerja sama Yayasan Hasyim Asy&apos;ari
+                (Pesantren Tebuireng Jombang) dan {site.yayasan} sebagai cabang
                 ke-4 Pesantren Tebuireng.
               </p>
             </div>
@@ -220,7 +233,7 @@ export default function LegalitasPage() {
           />
 
           <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
-            {UNITS.map((unit, idx) => (
+            {units.map((unit, idx) => (
               <Card
                 key={unit.slug}
                 delayIndex={idx}
@@ -312,7 +325,7 @@ export default function LegalitasPage() {
                       <p>
                         Program Salaf merupakan pendidikan kepesantrenan non-formal
                         yang bernaung di bawah izin operasional Pondok Pesantren
-                        (NSPP {SITE.nspp}).
+                        (NSPP {site.nspp}).
                       </p>
                     </div>
                   )}
@@ -336,7 +349,15 @@ export default function LegalitasPage() {
         </Container>
       </Section>
 
-      <ClosingCTA />
+      <ClosingCTA
+        eyebrow={siteBundle.closingCta.eyebrow}
+        headline={siteBundle.closingCta.headline}
+        description={siteBundle.closingCta.description}
+        primaryLabel={siteBundle.closingCta.primaryCtaLabel}
+        secondaryLabel={siteBundle.closingCta.secondaryCtaLabel}
+        officialWaNumber={contacts.officialWhatsapp.waNumber}
+        psbFormBaseUrl={psb.formUrl}
+      />
     </main>
   );
 }

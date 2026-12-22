@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AdminFeedback,
   AdminField,
@@ -10,8 +10,13 @@ import {
 import { R2ImageUploader } from "@/components/admin/R2ImageUploader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import type { HeroDisplayMode, HeroDisplaySettings } from "@/data/site";
+import type {
+  HeroDisplayMode,
+  HeroDisplaySettings,
+  MediaAsset,
+} from "@/data/site";
 import type { SiteContentBundle } from "@/lib/repositories/content";
+import { deletePendingR2Object } from "@/lib/r2-client";
 
 interface HeroEditorProps {
   initialSite: SiteContentBundle;
@@ -39,13 +44,75 @@ export function HeroEditor({ initialSite, r2Configured }: HeroEditorProps) {
     initialSite.heroCopy.subheadline,
   );
   const [closingCta, setClosingCta] = useState(initialSite.closingCta);
-  const [heroImage, setHeroImage] = useState(initialSite.siteMedia.heroCutout);
+  const [heroImage, setHeroImage] = useState<MediaAsset>(
+    initialSite.siteMedia.heroCutout,
+  );
+  /** Foto hero terakhir yang sudah tersimpan di server. */
+  const savedHeroImageRef = useRef<MediaAsset>({
+    ...initialSite.siteMedia.heroCutout,
+  });
+  /** Key R2 terakhir yang sudah tersimpan di server sebagai foto hero. */
+  const savedHeroR2KeyRef = useRef<string>(
+    initialSite.siteMedia.heroCutout.r2Key ?? "",
+  );
+  /**
+   * Key R2 dari upload sesi ini yang belum pernah tersimpan.
+   * Key di sini wajib dihapus saat diganti, dihapus, dibatalkan, atau simpan gagal.
+   */
+  const pendingR2KeysRef = useRef<Set<string>>(new Set());
 
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{
     status: "idle" | "success" | "error";
     message: string;
   }>({ status: "idle", message: "" });
+
+  useEffect(() => {
+    const pendingKeys = pendingR2KeysRef.current;
+    return () => {
+      // Pembersihan saat komponen dilepas (mis. pindah tab tanpa menyimpan).
+      for (const key of pendingKeys) {
+        void deletePendingR2Object(key);
+      }
+      pendingKeys.clear();
+    };
+  }, []);
+
+  function trackPendingKey(key?: string) {
+    if (key) pendingR2KeysRef.current.add(key);
+  }
+
+  function handleHeroImageUploaded(res: {
+    src: string;
+    width: number;
+    height: number;
+    r2Key: string;
+  }) {
+    const previousKey = heroImage.r2Key;
+    // Ganti foto di sesi yang sama: hapus objek hasil upload sebelumnya
+    // yang belum sempat disimpan. Key hero lama yang tersimpan tidak disentuh.
+    if (previousKey && pendingR2KeysRef.current.has(previousKey)) {
+      void deletePendingR2Object(previousKey);
+      pendingR2KeysRef.current.delete(previousKey);
+    }
+    trackPendingKey(res.r2Key);
+    setHeroImage((prev) => ({
+      ...prev,
+      src: res.src,
+      width: res.width,
+      height: res.height,
+      r2Key: res.r2Key,
+    }));
+  }
+
+  function handleHeroImageRemove() {
+    const currentKey = heroImage.r2Key;
+    if (currentKey && pendingR2KeysRef.current.has(currentKey)) {
+      void deletePendingR2Object(currentKey);
+      pendingR2KeysRef.current.delete(currentKey);
+    }
+    setHeroImage({ ...savedHeroImageRef.current });
+  }
 
   function applyPreset(nextMode: HeroDisplayMode) {
     const preset: HeroDisplaySettings = initialSite.heroPresets[nextMode];
@@ -56,6 +123,23 @@ export function HeroEditor({ initialSite, r2Configured }: HeroEditorProps) {
       setPrimaryCta(preset.primaryCta);
       setSecondaryCta(preset.secondaryCta);
     }
+  }
+
+  function resetToSaved() {
+    for (const key of pendingR2KeysRef.current) {
+      void deletePendingR2Object(key);
+    }
+    pendingR2KeysRef.current.clear();
+    setMode(initialSite.heroSettings.mode);
+    setShowPsbBadge(initialSite.heroSettings.showPsbBadge);
+    setEyebrowText(initialSite.heroSettings.eyebrowText);
+    setPrimaryCta(initialSite.heroSettings.primaryCta);
+    setSecondaryCta(initialSite.heroSettings.secondaryCta);
+    setHeadline(initialSite.heroCopy.headline);
+    setSubheadline(initialSite.heroCopy.subheadline);
+    setClosingCta(initialSite.closingCta);
+    setHeroImage({ ...savedHeroImageRef.current });
+    setFeedback({ status: "idle", message: "" });
   }
 
   async function handleSave() {
@@ -81,11 +165,30 @@ export function HeroEditor({ initialSite, r2Configured }: HeroEditorProps) {
       if (!res.ok) {
         throw new Error(data.error ?? "Gagal menyimpan pengaturan Hero.");
       }
+      // Foto yang baru disimpan sah menjadi foto tersimpan; bukan yatim lagi.
+      savedHeroImageRef.current = { ...heroImage };
+      savedHeroR2KeyRef.current = heroImage.r2Key ?? "";
+      if (heroImage.r2Key) {
+        pendingR2KeysRef.current.delete(heroImage.r2Key);
+      }
       setFeedback({
         status: "success",
         message: "Pengaturan Hero & CTA penutup berhasil disimpan dan dipublikasikan.",
       });
     } catch (err) {
+      // Simpan gagal: hapus upload sesi ini yang belum tersimpan agar tidak
+      // menjadi yatim, lalu kembalikan preview ke foto tersimpan. Foto hero
+      // lama yang tersimpan tetap utuh.
+      const pendingKey = heroImage.r2Key;
+      if (
+        pendingKey &&
+        pendingR2KeysRef.current.has(pendingKey) &&
+        pendingKey !== savedHeroR2KeyRef.current
+      ) {
+        void deletePendingR2Object(pendingKey);
+        pendingR2KeysRef.current.delete(pendingKey);
+        setHeroImage({ ...savedHeroImageRef.current });
+      }
       setFeedback({
         status: "error",
         message: err instanceof Error ? err.message : "Terjadi kesalahan.",
@@ -231,14 +334,13 @@ export function HeroEditor({ initialSite, r2Configured }: HeroEditorProps) {
           <R2ImageUploader
             folder="hero"
             r2Configured={r2Configured}
-            onUploaded={(res) =>
-              setHeroImage((prev) => ({
-                ...prev,
-                src: res.src,
-                width: res.width,
-                height: res.height,
-              }))
-            }
+            preview={heroImage}
+            previewAspectClass="aspect-[4/4]"
+            disabled={saving}
+            helperText="Unggah foto baru untuk melihat preview. Foto lama yang tersimpan tetap utuh sampai Anda menekan Simpan; jika batal atau simpan gagal, upload baru dibersihkan otomatis."
+            onUploaded={handleHeroImageUploaded}
+            onRemove={handleHeroImageRemove}
+            removeLabel="Kembalikan ke Foto Tersimpan"
           />
           <div className="grid gap-4 md:grid-cols-2">
             <AdminField label="Path / URL Gambar Hero" htmlFor="hero-img-src">
@@ -246,7 +348,7 @@ export function HeroEditor({ initialSite, r2Configured }: HeroEditorProps) {
                 id="hero-img-src"
                 value={heroImage.src}
                 onChange={(e) =>
-                  setHeroImage({ ...heroImage, src: e.target.value })
+                  setHeroImage((prev) => ({ ...prev, src: e.target.value }))
                 }
               />
             </AdminField>
@@ -255,7 +357,7 @@ export function HeroEditor({ initialSite, r2Configured }: HeroEditorProps) {
                 id="hero-img-alt"
                 value={heroImage.alt}
                 onChange={(e) =>
-                  setHeroImage({ ...heroImage, alt: e.target.value })
+                  setHeroImage((prev) => ({ ...prev, alt: e.target.value }))
                 }
               />
             </AdminField>
@@ -327,7 +429,15 @@ export function HeroEditor({ initialSite, r2Configured }: HeroEditorProps) {
 
       <AdminFeedback status={feedback.status} message={feedback.message} />
 
-      <div className="flex justify-end">
+      <div className="flex flex-wrap justify-end gap-3">
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={saving}
+          onClick={resetToSaved}
+        >
+          Batal
+        </Button>
         <Button type="button" variant="primary" disabled={saving} onClick={handleSave}>
           {saving ? "Menyimpan..." : "Simpan Pengaturan Hero & CTA"}
         </Button>

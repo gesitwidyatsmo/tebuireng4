@@ -6,7 +6,13 @@ import { WHY_US_ITEMS } from "@/data/site";
 
 const WHY_ICONS = [Landmark, BookOpen, Clock, Building2] as const;
 
-export function WhyUs() {
+interface WhyUsProps {
+  items?: Array<{ title: string; description: string }>;
+}
+
+export function WhyUs({
+  items = WHY_US_ITEMS.map((i) => ({ ...i })),
+}: WhyUsProps) {
   return (
     <Section surface="cream">
       <Container className="space-y-10">
@@ -17,7 +23,7 @@ export function WhyUs() {
         />
 
         <div className="grid gap-5 md:grid-cols-2 md:gap-8">
-          {WHY_US_ITEMS.map((item, idx) => {
+          {items.map((item, idx) => {
             const Icon = WHY_ICONS[idx % WHY_ICONS.length];
             return (
               <Card

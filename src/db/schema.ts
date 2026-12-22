@@ -292,7 +292,7 @@ export const kabarPosts = mysqlTable(
     dateLabel: varchar("date_label", { length: 100 }).notNull(),
     excerpt: text("excerpt").notNull(),
     contentJson: json("content_json").$type<string[]>().notNull(),
-    imageJson: json("image_json").$type<(KabarImage & { r2Key?: string }) | null>(),
+    imageJson: json("image_json").$type<KabarImage | null>(),
     actionLinkJson: json("action_link_json").$type<KabarActionLinkJson | null>(),
     status: mysqlEnum("status", ["draft", "published"])
       .notNull()

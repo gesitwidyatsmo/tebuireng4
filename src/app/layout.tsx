@@ -4,8 +4,15 @@ import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Navbar } from "@/components/layout/Navbar";
+import { PublicShell } from "@/components/layout/PublicShell";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SITE } from "@/data/site";
+import {
+  getContactsData,
+  getPsbData,
+  getSiteContent,
+  getUnitsData,
+} from "@/lib/repositories/content";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -42,7 +49,19 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [siteBundle, psbData, contactsData, units] = await Promise.all([
+    getSiteContent(),
+    getPsbData(),
+    getContactsData(),
+    getUnitsData(),
+  ]);
+
+  const navCta =
+    siteBundle.heroSettings.mode === "profil"
+      ? siteBundle.heroSettings.primaryCta
+      : { label: `Daftar PSB ${psbData.academicYear.split("/")[0]}`, href: "/psb" };
+
   return (
     <html
       lang="id"
@@ -56,12 +75,32 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             Lewati ke konten utama
           </a>
-          <Navbar />
-          <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+          <PublicShell
+            navbar={
+              <Navbar
+                officialWhatsapp={contactsData.officialWhatsapp}
+                ctaLabel={navCta.label}
+                ctaHref={navCta.href}
+              />
+            }
+            footer={
+              <Footer
+                site={siteBundle.site}
+                officialWhatsapp={contactsData.officialWhatsapp}
+                offlineRegistration={psbData.offlineRegistration}
+                academicYear={psbData.academicYear}
+                units={units}
+              />
+            }
+            mobileBar={
+              <MobileActionBar
+                officialWaNumber={contactsData.officialWhatsapp.waNumber}
+                psbFormBaseUrl={psbData.formUrl}
+              />
+            }
+          >
             {children}
-          </div>
-          <Footer />
-          <MobileActionBar />
+          </PublicShell>
         </MotionProvider>
         <GoogleAnalytics />
       </body>

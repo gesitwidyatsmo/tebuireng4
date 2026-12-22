@@ -278,6 +278,8 @@ export interface MediaAsset {
   width: number;
   height: number;
   alt: string;
+  /** Key objek Cloudflare R2 (opsional agar data lama tanpa r2Key tetap kompatibel). */
+  r2Key?: string;
 }
 
 export const SITE_MEDIA: {

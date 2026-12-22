@@ -1,10 +1,14 @@
 import { Card } from "@/components/ui/Card";
-import { PSB_STEPS } from "@/data/ppdb";
+import { PSB_STEPS, type PsbStep } from "@/data/ppdb";
 
-export function StepFlow() {
+interface StepFlowProps {
+  steps?: PsbStep[];
+}
+
+export function StepFlow({ steps = PSB_STEPS }: StepFlowProps) {
   return (
     <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-      {PSB_STEPS.map((step, idx) => (
+      {steps.map((step, idx) => (
         <li key={step.stepNumber} className="h-full">
           <Card delayIndex={idx} className="flex h-full flex-col gap-4">
             <div className="flex items-center gap-3">

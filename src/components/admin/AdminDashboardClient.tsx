@@ -47,6 +47,11 @@ import type { FaqItem } from "@/data/faq";
 import type { EducationUnit } from "@/data/units";
 import { hasPermission, type AdminPermission } from "@/lib/auth/roles";
 import type { AdminSessionUser } from "@/lib/auth/session";
+import {
+  resolveAdminTab,
+  TAB_QUERY_PARAM,
+  type AdminTabId,
+} from "@/lib/admin-tabs";
 import { cn } from "@/lib/cn";
 import type {
   ContactsBundle,
@@ -57,18 +62,6 @@ import type {
   ScheduleBundle,
   SiteContentBundle,
 } from "@/lib/repositories/content";
-
-type AdminTabId =
-  | "overview"
-  | "hero"
-  | "psb"
-  | "fees"
-  | "kabar"
-  | "gallery"
-  | "contacts"
-  | "units"
-  | "schedule"
-  | "users";
 
 interface AuditLogPreview {
   id: number;
@@ -81,6 +74,7 @@ interface AuditLogPreview {
 
 interface AdminDashboardClientProps {
   session: AdminSessionUser;
+  initialTab: AdminTabId;
   r2Configured: boolean;
   siteBundle: SiteContentBundle;
   units: EducationUnit[];
@@ -320,6 +314,7 @@ function SidebarNav({ groups, activeTab, onSelectTab }: SidebarNavProps) {
 
 export function AdminDashboardClient({
   session,
+  initialTab,
   r2Configured,
   siteBundle,
   units,
@@ -334,7 +329,7 @@ export function AdminDashboardClient({
   auditLogs,
 }: AdminDashboardClientProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<AdminTabId>("overview");
+  const [activeTab, setActiveTab] = useState<AdminTabId>(initialTab);
   const [loggingOut, setLoggingOut] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [menuQuery, setMenuQuery] = useState("");
@@ -431,6 +426,20 @@ export function AdminDashboardClient({
   }, [mobileNavOpen]);
 
   useEffect(() => {
+    function syncTabFromUrl() {
+      setActiveTab(
+        resolveAdminTab(
+          new URLSearchParams(window.location.search).get(TAB_QUERY_PARAM),
+          session.role,
+        ),
+      );
+    }
+
+    window.addEventListener("popstate", syncTabFromUrl);
+    return () => window.removeEventListener("popstate", syncTabFromUrl);
+  }, [session.role]);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [activeTab]);
 
@@ -438,6 +447,14 @@ export function AdminDashboardClient({
     setActiveTab(id);
     setMenuQuery("");
     setMobileNavOpen(false);
+
+    const url = new URL(window.location.href);
+    if (id === "overview") {
+      url.searchParams.delete(TAB_QUERY_PARAM);
+    } else {
+      url.searchParams.set(TAB_QUERY_PARAM, id);
+    }
+    window.history.replaceState(window.history.state, "", url);
   }
 
   function closeMobileNav() {

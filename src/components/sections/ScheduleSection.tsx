@@ -3,8 +3,24 @@ import { DailyTimeline } from "@/components/shared/DailyTimeline";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
+import {
+  ANNUAL_ACTIVITIES,
+  DAILY_SCHEDULE,
+  WEEKLY_ACTIVITIES,
+  type DailyActivity,
+} from "@/data/schedule";
 
-export function ScheduleSection() {
+interface ScheduleSectionProps {
+  dailySchedule?: DailyActivity[];
+  weeklyActivities?: string[];
+  annualActivities?: string[];
+}
+
+export function ScheduleSection({
+  dailySchedule = DAILY_SCHEDULE,
+  weeklyActivities = WEEKLY_ACTIVITIES,
+  annualActivities = ANNUAL_ACTIVITIES,
+}: ScheduleSectionProps) {
   return (
     <Section id="jadwal-kegiatan" surface="surface">
       <Container className="grid gap-y-8 md:grid-cols-[1fr_auto] md:items-end md:gap-x-6 md:gap-y-10">
@@ -17,7 +33,11 @@ export function ScheduleSection() {
         </div>
 
         <div className="md:col-span-2 md:row-start-2">
-          <DailyTimeline />
+          <DailyTimeline
+            dailySchedule={dailySchedule}
+            weeklyActivities={weeklyActivities}
+            annualActivities={annualActivities}
+          />
         </div>
 
         <div className="md:col-start-2 md:row-start-1 md:justify-self-end">

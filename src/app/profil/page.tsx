@@ -10,17 +10,14 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import {
-  FACILITIES,
-  FOUNDING_HISTORY,
-  HISTORY_STATS,
-  SITE,
-  SITE_MEDIA,
-  VISI_MISI,
-  WHY_US_ITEMS,
-} from "@/data/site";
-import { UNITS } from "@/data/units";
+import { SITE } from "@/data/site";
 import { formatTanggalID } from "@/lib/ppdb";
+import {
+  getContactsData,
+  getPsbData,
+  getSiteContent,
+  getUnitsData,
+} from "@/lib/repositories/content";
 
 export const metadata: Metadata = {
   title: "Profil Pondok",
@@ -39,21 +36,38 @@ export const metadata: Metadata = {
   },
 };
 
-const profilJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Beranda", item: SITE.url },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Profil Pondok",
-      item: `${SITE.url}/profil`,
-    },
-  ],
-};
+export default async function ProfilPage() {
+  const [siteBundle, units, contacts, psb] = await Promise.all([
+    getSiteContent(),
+    getUnitsData(),
+    getContactsData(),
+    getPsbData(),
+  ]);
 
-export default function ProfilPage() {
+  const {
+    site,
+    foundingHistory,
+    historyStats,
+    visiMisi,
+    whyUsItems,
+    facilities,
+    siteMedia,
+  } = siteBundle;
+
+  const profilJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Beranda", item: site.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Profil Pondok",
+        item: `${site.url}/profil`,
+      },
+    ],
+  };
+
   return (
     <main>
       <script
@@ -82,24 +96,24 @@ export default function ProfilPage() {
                 Cabang ke-4 Pesantren Tebuireng
               </Badge>
               <h1 className="font-heading text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.1] font-extrabold tracking-tight text-ink">
-                {SITE.name}
+                {site.name}
               </h1>
               <p className="max-w-prose text-base leading-relaxed text-muted md:text-lg">
                 Diresmikan pada{" "}
                 <span className="font-semibold text-ink">
-                  {formatTanggalID(SITE.establishedDate)}
+                  {formatTanggalID(site.establishedDate)}
                 </span>{" "}
                 oleh{" "}
                 <span className="font-semibold text-ink">
-                  {SITE.inauguratedBy}
+                  {site.inauguratedBy}
                 </span>
-                , {SITE.name} hadir di {SITE.address.full} di bawah naungan{" "}
-                {SITE.yayasan}.
+                , {site.name} hadir di {site.address.full} di bawah naungan{" "}
+                {site.yayasan}.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <ButtonLink href="/psb" variant="primary">
-                  Info PSB 2027/2028
+                  Info PSB {psb.academicYear}
                 </ButtonLink>
                 <ButtonLink href="/kontak" variant="secondary">
                   Hubungi &amp; Lokasi Pondok
@@ -111,10 +125,10 @@ export default function ProfilPage() {
               <ArchFrame>
                 <div className="aspect-[16/10] w-full overflow-hidden bg-primary-soft/40">
                   <Image
-                    src={SITE_MEDIA.profileHero.src}
-                    alt={SITE_MEDIA.profileHero.alt}
-                    width={SITE_MEDIA.profileHero.width}
-                    height={SITE_MEDIA.profileHero.height}
+                    src={siteMedia.profileHero.src}
+                    alt={siteMedia.profileHero.alt}
+                    width={siteMedia.profileHero.width}
+                    height={siteMedia.profileHero.height}
                     priority
                     fetchPriority="high"
                     className="h-full w-full object-cover object-center"
@@ -183,17 +197,17 @@ export default function ProfilPage() {
               <div>
                 <dt className="font-semibold text-ink">Izin Operasional</dt>
                 <dd className="text-muted">
-                  {SITE.kemenagPermit} sejak{" "}
-                  {formatTanggalID(SITE.kemenagPermitDate)}
+                  {site.kemenagPermit} sejak{" "}
+                  {formatTanggalID(site.kemenagPermitDate)}
                 </dd>
               </div>
               <div>
                 <dt className="font-semibold text-ink">NSPP</dt>
-                <dd className="font-mono font-semibold text-ink">{SITE.nspp}</dd>
+                <dd className="font-mono font-semibold text-ink">{site.nspp}</dd>
               </div>
               <div>
                 <dt className="font-semibold text-ink">Yayasan Penyelenggara</dt>
-                <dd className="text-muted">{SITE.yayasan}</dd>
+                <dd className="text-muted">{site.yayasan}</dd>
               </div>
             </dl>
 
@@ -217,42 +231,42 @@ export default function ProfilPage() {
             <SectionHeading
               eyebrow="Sejarah Berdirinya"
               title="Lahir dari gotong royong masyarakat Kuala Gading dan Tebuireng Pusat"
-              description={FOUNDING_HISTORY.lead}
+              description={foundingHistory.lead}
             />
 
             <div className="grid grid-cols-3 gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4">
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
                   <GsapCountUp
-                    value={HISTORY_STATS.initialLandArea.value}
+                    value={historyStats.initialLandArea.value}
                     startFrom={0}
-                    suffix={HISTORY_STATS.initialLandArea.suffix}
+                    suffix={historyStats.initialLandArea.suffix}
                   />
                 </p>
                 <p className="text-xs text-muted">
-                  {HISTORY_STATS.initialLandArea.label}
+                  {historyStats.initialLandArea.label}
                 </p>
               </div>
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
                   <GsapCountUp
-                    value={HISTORY_STATS.pioneerStudents.value}
+                    value={historyStats.pioneerStudents.value}
                     startFrom={0}
                   />
                 </p>
                 <p className="text-xs text-muted">
-                  {HISTORY_STATS.pioneerStudents.label}
+                  {historyStats.pioneerStudents.label}
                 </p>
               </div>
               <div>
                 <p className="font-heading text-lg font-extrabold text-primary tabular-nums">
                   <GsapCountUp
-                    value={HISTORY_STATS.establishedYear.value}
+                    value={historyStats.establishedYear.value}
                     startFrom={1995}
                   />
                 </p>
                 <p className="text-xs text-muted">
-                  {HISTORY_STATS.establishedYear.label}
+                  {historyStats.establishedYear.label}
                 </p>
               </div>
             </div>
@@ -260,7 +274,7 @@ export default function ProfilPage() {
 
           <Card className="p-6 md:p-8 lg:col-span-7">
             <ol className="relative space-y-6 border-l-2 border-primary-soft pl-6">
-              {FOUNDING_HISTORY.milestones.map((item) => (
+              {foundingHistory.milestones.map((item) => (
                 <li key={item.date} className="relative space-y-1.5">
                   <span
                     className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-primary bg-surface"
@@ -302,7 +316,7 @@ export default function ProfilPage() {
                   Visi Pondok
                 </p>
                 <p className="font-heading text-xl leading-snug font-bold text-ink md:text-2xl">
-                  &ldquo;{VISI_MISI.visi}&rdquo;
+                  &ldquo;{visiMisi.visi}&rdquo;
                 </p>
               </div>
             </div>
@@ -314,7 +328,7 @@ export default function ProfilPage() {
                 Misi Pondok
               </h3>
               <ol className="space-y-3 text-base leading-relaxed text-ink">
-                {VISI_MISI.misi.map((item, idx) => (
+                {visiMisi.misi.map((item, idx) => (
                   <li key={item} className="flex items-start gap-3">
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white tabular-nums">
                       {idx + 1}
@@ -330,7 +344,7 @@ export default function ProfilPage() {
                 Maksud &amp; Tujuan
               </h3>
               <ul className="space-y-3 text-base leading-relaxed text-muted">
-                {VISI_MISI.tujuan.map((item) => (
+                {visiMisi.tujuan.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2
                       className="mt-1 h-4 w-4 shrink-0 text-primary"
@@ -356,7 +370,7 @@ export default function ProfilPage() {
           />
 
           <div className="grid gap-5 md:grid-cols-2">
-            {WHY_US_ITEMS.map((item, idx) => (
+            {whyUsItems.map((item, idx) => (
               <Card key={item.title} delayIndex={idx} className="space-y-2">
                 <h3 className="font-heading text-lg font-bold text-ink">
                   {item.title}
@@ -369,7 +383,7 @@ export default function ProfilPage() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {UNITS.map((unit) => (
+            {units.map((unit) => (
               <Link
                 key={unit.slug}
                 href={`/jenjang/${unit.slug}`}
@@ -398,7 +412,7 @@ export default function ProfilPage() {
           />
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FACILITIES.map((facility, idx) => (
+            {facilities.map((facility, idx) => (
               <Card
                 key={facility}
                 delayIndex={idx}
@@ -427,7 +441,15 @@ export default function ProfilPage() {
         </Container>
       </Section>
 
-      <ClosingCTA />
+      <ClosingCTA
+        eyebrow={siteBundle.closingCta.eyebrow}
+        headline={siteBundle.closingCta.headline}
+        description={siteBundle.closingCta.description}
+        primaryLabel={siteBundle.closingCta.primaryCtaLabel}
+        secondaryLabel={siteBundle.closingCta.secondaryCtaLabel}
+        officialWaNumber={contacts.officialWhatsapp.waNumber}
+        psbFormBaseUrl={psb.formUrl}
+      />
     </main>
   );
 }

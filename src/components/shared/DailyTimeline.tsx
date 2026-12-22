@@ -14,6 +14,7 @@ import {
   ANNUAL_ACTIVITIES,
   DAILY_SCHEDULE,
   WEEKLY_ACTIVITIES,
+  type DailyActivity,
 } from "@/data/schedule";
 import { cn } from "@/lib/cn";
 
@@ -48,15 +49,25 @@ const panelVariants = {
   }),
 };
 
-export function DailyTimeline() {
+interface DailyTimelineProps {
+  dailySchedule?: DailyActivity[];
+  weeklyActivities?: string[];
+  annualActivities?: string[];
+}
+
+export function DailyTimeline({
+  dailySchedule = DAILY_SCHEDULE,
+  weeklyActivities = WEEKLY_ACTIVITIES,
+  annualActivities = ANNUAL_ACTIVITIES,
+}: DailyTimelineProps) {
   const [activeTab, setActiveTab] = useState<ScheduleTab>("harian");
   const [direction, setDirection] = useState(1);
   const [hasSwitchedTab, setHasSwitchedTab] = useState(false);
   const [showAllDaily, setShowAllDaily] = useState(false);
 
   const visibleDaily = showAllDaily
-    ? DAILY_SCHEDULE
-    : DAILY_SCHEDULE.filter((item) => item.isHighlight);
+    ? dailySchedule
+    : dailySchedule.filter((item) => item.isHighlight);
 
   const handleSelectTab = (nextTab: ScheduleTab) => {
     if (nextTab === activeTab) return;
@@ -182,7 +193,7 @@ export function DailyTimeline() {
             >
               {showAllDaily
                 ? "Tampilkan 8 titik ringkas"
-                : `Lihat ${DAILY_SCHEDULE.length} kegiatan harian`}
+                : `Lihat ${dailySchedule.length} kegiatan harian`}
             </Button>
           </m.div>
         )}
@@ -201,7 +212,7 @@ export function DailyTimeline() {
           >
             <Card reveal={false} className="p-5 md:p-8">
               <ul className="grid gap-3 md:grid-cols-2">
-                {WEEKLY_ACTIVITIES.map((activity, idx) => (
+                {weeklyActivities.map((activity, idx) => (
                   <m.li
                     key={activity}
                     initial={{ opacity: 0, y: 14, scale: 0.98 }}
@@ -244,7 +255,7 @@ export function DailyTimeline() {
           >
             <Card reveal={false} className="p-5 md:p-8">
               <ul className="grid gap-3 md:grid-cols-2">
-                {ANNUAL_ACTIVITIES.map((activity, idx) => (
+                {annualActivities.map((activity, idx) => (
                   <m.li
                     key={activity}
                     initial={{ opacity: 0, y: 14, scale: 0.98 }}

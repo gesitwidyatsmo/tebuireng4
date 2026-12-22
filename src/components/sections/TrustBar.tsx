@@ -3,7 +3,13 @@ import { MotionReveal } from "@/components/motion/MotionPrimitives";
 import { Container } from "@/components/ui/Container";
 import { TRUST_BAR_ITEMS } from "@/data/site";
 
-export function TrustBar() {
+interface TrustBarProps {
+  items?: Array<{ title: string; detail: string }>;
+}
+
+export function TrustBar({
+  items = TRUST_BAR_ITEMS.map((i) => ({ ...i })),
+}: TrustBarProps) {
   return (
     <section
       aria-label="Fakta kelembagaan utama"
@@ -11,7 +17,7 @@ export function TrustBar() {
     >
       <Container>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-          {TRUST_BAR_ITEMS.map((item, idx) => (
+          {items.map((item, idx) => (
             <MotionReveal
               key={item.title}
               as="li"

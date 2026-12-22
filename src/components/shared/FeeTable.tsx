@@ -6,21 +6,37 @@ import { CALM_EASE, MotionTabPill } from "@/components/motion/MotionPrimitives";
 import { Card } from "@/components/ui/Card";
 import {
   BIAYA_PENDAFTARAN,
+  BROCHURE_TOTAL,
   FEE_ITEMS,
   SYAHRIYAH_PER_BULAN,
+  type FeeItem,
 } from "@/data/fees";
-import { UNITS, type UnitSlug } from "@/data/units";
+import { UNITS, type EducationUnit, type UnitSlug } from "@/data/units";
 import { cn } from "@/lib/cn";
 import {
+  computeTotalDaftarUlang,
   formatRupiah,
-  hitungTotalDaftarUlang,
 } from "@/lib/fees";
 
-export function FeeTable() {
+interface FeeTableProps {
+  units?: EducationUnit[];
+  feeItems?: FeeItem[];
+  brochureTotal?: Record<UnitSlug, number>;
+  biayaPendaftaran?: number;
+  syahriyahPerBulan?: number;
+}
+
+export function FeeTable({
+  units = UNITS,
+  feeItems = FEE_ITEMS,
+  brochureTotal = BROCHURE_TOTAL,
+  biayaPendaftaran = BIAYA_PENDAFTARAN,
+  syahriyahPerBulan = SYAHRIYAH_PER_BULAN,
+}: FeeTableProps) {
   const [selectedUnit, setSelectedUnit] = useState<UnitSlug>("smpit");
 
-  const activeUnit = UNITS.find((u) => u.slug === selectedUnit) ?? UNITS[0];
-  const activeItems = FEE_ITEMS.filter(
+  const activeUnit = units.find((u) => u.slug === selectedUnit) ?? units[0];
+  const activeItems = feeItems.filter(
     (item) => item.amount[activeUnit.slug] !== undefined,
   );
 
@@ -33,7 +49,7 @@ export function FeeTable() {
           aria-label="Pilih jenjang untuk melihat rincian biaya"
           className="grid grid-cols-3 gap-1.5 rounded-[var(--radius-card)] border border-line bg-surface p-1.5"
         >
-          {UNITS.map((unit) => {
+          {units.map((unit) => {
             const isSelected = unit.slug === selectedUnit;
             return (
               <button
@@ -102,19 +118,25 @@ export function FeeTable() {
               <div className="flex items-center justify-between gap-3 font-bold text-primary">
                 <span>Total Daftar Ulang</span>
                 <span className="text-base tabular-nums">
-                  {formatRupiah(hitungTotalDaftarUlang(activeUnit.slug))}
+                  {formatRupiah(
+                    computeTotalDaftarUlang(
+                      activeUnit.slug,
+                      feeItems,
+                      brochureTotal,
+                    ),
+                  )}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3 text-muted">
                 <span>Biaya Pendaftaran (awal)</span>
                 <span className="font-semibold text-ink tabular-nums">
-                  {formatRupiah(BIAYA_PENDAFTARAN)}
+                  {formatRupiah(biayaPendaftaran)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3 text-muted">
                 <span>Syahriyah / bulan</span>
                 <span className="font-semibold text-ink tabular-nums">
-                  {formatRupiah(SYAHRIYAH_PER_BULAN)}
+                  {formatRupiah(syahriyahPerBulan)}
                 </span>
               </div>
             </div>
@@ -139,7 +161,7 @@ export function FeeTable() {
                 >
                   Komponen Biaya
                 </th>
-                {UNITS.map((unit) => (
+                {units.map((unit) => (
                   <th
                     key={unit.slug}
                     scope="col"
@@ -154,12 +176,12 @@ export function FeeTable() {
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {FEE_ITEMS.map((item) => (
+              {feeItems.map((item) => (
                 <tr key={item.label} className="hover:bg-cream/60">
                   <th scope="row" className="px-6 py-3.5 font-medium text-ink">
                     {item.label}
                   </th>
-                  {UNITS.map((unit) => {
+                  {units.map((unit) => {
                     const value = item.amount[unit.slug];
                     const isUnconfirmed = item.unconfirmedUnits?.includes(
                       unit.slug,
@@ -191,12 +213,18 @@ export function FeeTable() {
                 >
                   Total Daftar Ulang
                 </th>
-                {UNITS.map((unit) => (
+                {units.map((unit) => (
                   <td
                     key={unit.slug}
                     className="px-6 py-4 text-right font-heading text-lg font-extrabold text-primary tabular-nums"
                   >
-                    {formatRupiah(hitungTotalDaftarUlang(unit.slug))}
+                    {formatRupiah(
+                      computeTotalDaftarUlang(
+                        unit.slug,
+                        feeItems,
+                        brochureTotal,
+                      ),
+                    )}
                   </td>
                 ))}
               </tr>
@@ -204,12 +232,12 @@ export function FeeTable() {
                 <th scope="row" className="px-6 py-3.5 font-medium text-muted">
                   Biaya Pendaftaran (dibayar saat daftar)
                 </th>
-                {UNITS.map((unit) => (
+                {units.map((unit) => (
                   <td
                     key={unit.slug}
                     className="px-6 py-3.5 text-right font-semibold text-ink tabular-nums"
                   >
-                    {formatRupiah(BIAYA_PENDAFTARAN)}
+                    {formatRupiah(biayaPendaftaran)}
                   </td>
                 ))}
               </tr>
@@ -217,12 +245,12 @@ export function FeeTable() {
                 <th scope="row" className="px-6 py-3.5 font-medium text-muted">
                   Syahriyah / SPP per bulan
                 </th>
-                {UNITS.map((unit) => (
+                {units.map((unit) => (
                   <td
                     key={unit.slug}
                     className="px-6 py-3.5 text-right font-semibold text-ink tabular-nums"
                   >
-                    {formatRupiah(SYAHRIYAH_PER_BULAN)}
+                    {formatRupiah(syahriyahPerBulan)}
                   </td>
                 ))}
               </tr>

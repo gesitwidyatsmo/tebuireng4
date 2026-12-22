@@ -3,16 +3,28 @@ import { ArrowRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import type { EducationUnit } from "@/data/units";
-import { formatRupiah, hitungTotalDaftarUlang } from "@/lib/fees";
+import { BROCHURE_TOTAL, FEE_ITEMS, type FeeItem } from "@/data/fees";
+import type { EducationUnit, UnitSlug } from "@/data/units";
+import { computeTotalDaftarUlang, formatRupiah } from "@/lib/fees";
 
 interface UnitCardProps {
   unit: EducationUnit;
   delayIndex?: number;
+  feeItems?: FeeItem[];
+  brochureTotal?: Record<UnitSlug, number>;
 }
 
-export function UnitCard({ unit, delayIndex = 0 }: UnitCardProps) {
-  const totalDaftarUlang = hitungTotalDaftarUlang(unit.slug);
+export function UnitCard({
+  unit,
+  delayIndex = 0,
+  feeItems = FEE_ITEMS,
+  brochureTotal = BROCHURE_TOTAL,
+}: UnitCardProps) {
+  const totalDaftarUlang = computeTotalDaftarUlang(
+    unit.slug,
+    feeItems,
+    brochureTotal,
+  );
 
   return (
     <Card

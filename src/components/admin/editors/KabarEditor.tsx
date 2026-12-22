@@ -1,7 +1,7 @@
 "use client";
 
 import { Pencil, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AdminFeedback,
   AdminField,
@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import type { KabarCategory } from "@/data/kabar";
 import type { KabarPostRecord } from "@/lib/repositories/content";
+import { deletePendingR2Object } from "@/lib/r2-client";
 
 interface KabarEditorProps {
   initialPosts: KabarPostRecord[];
@@ -67,6 +68,81 @@ export function KabarEditor({ initialPosts, r2Configured }: KabarEditorProps) {
     status: "idle" | "success" | "error";
     message: string;
   }>({ status: "idle", message: "" });
+  /** Key R2 tersimpan dari artikel yang sedang diedit ("" untuk artikel baru). */
+  const savedR2KeyRef = useRef<string>("");
+  /** Snapshot foto tersimpan artikel yang sedang diedit untuk aksi kembalikan. */
+  const savedImageRef = useRef<{
+    imageSrc: string;
+    width: number;
+    height: number;
+    r2Key: string;
+  }>({ imageSrc: "", width: 1200, height: 675, r2Key: "" });
+  /**
+   * Key R2 dari upload sesi ini yang belum pernah tersimpan.
+   * Key di sini wajib dihapus saat diganti, dihapus, dibatalkan, atau simpan gagal.
+   */
+  const pendingR2KeysRef = useRef<Set<string>>(new Set());
+  /** Sumber gambar tersimpan untuk label aksi kembalikan (aman dibaca saat render). */
+  const [savedImageSrc, setSavedImageSrc] = useState("");
+
+  useEffect(() => {
+    const pendingKeys = pendingR2KeysRef.current;
+    return () => {
+      // Pembersihan saat komponen dilepas (mis. pindah tab tanpa menyimpan).
+      for (const key of pendingKeys) {
+        void deletePendingR2Object(key);
+      }
+      pendingKeys.clear();
+    };
+  }, []);
+
+  function trackPendingKey(key?: string) {
+    if (key) pendingR2KeysRef.current.add(key);
+  }
+
+  function deletePendingKey(key?: string) {
+    if (key && pendingR2KeysRef.current.has(key)) {
+      void deletePendingR2Object(key);
+      pendingR2KeysRef.current.delete(key);
+    }
+  }
+
+  function clearPendingKeys() {
+    for (const key of pendingR2KeysRef.current) {
+      void deletePendingR2Object(key);
+    }
+    pendingR2KeysRef.current.clear();
+  }
+
+  function handleImageUploaded(res: {
+    src: string;
+    width: number;
+    height: number;
+    r2Key: string;
+  }) {
+    // Ganti foto di sesi yang sama: hapus objek hasil upload sebelumnya yang
+    // belum sempat disimpan. Foto tersimpan tidak pernah disentuh.
+    deletePendingKey(form.imageR2Key);
+    trackPendingKey(res.r2Key);
+    setForm((prev) => ({
+      ...prev,
+      imageSrc: res.src,
+      imageWidth: res.width,
+      imageHeight: res.height,
+      imageR2Key: res.r2Key,
+    }));
+  }
+
+  function handleImageRemove() {
+    deletePendingKey(form.imageR2Key);
+    setForm((prev) => ({
+      ...prev,
+      imageSrc: savedImageRef.current.imageSrc,
+      imageWidth: savedImageRef.current.width,
+      imageHeight: savedImageRef.current.height,
+      imageR2Key: savedImageRef.current.r2Key,
+    }));
+  }
 
   async function refreshList() {
     const res = await fetch("/api/admin/kabar");
@@ -80,7 +156,7 @@ export function KabarEditor({ initialPosts, r2Configured }: KabarEditorProps) {
         dateLabel: string;
         excerpt: string;
         contentJson: string[];
-        imageJson: (KabarPostRecord["image"] & { r2Key?: string }) | null;
+        imageJson: KabarPostRecord["image"] | null;
         actionLinkJson: KabarPostRecord["actionLink"] | null;
         status: "draft" | "published";
         isPinned: boolean;
@@ -104,6 +180,17 @@ export function KabarEditor({ initialPosts, r2Configured }: KabarEditorProps) {
   }
 
   function startEdit(post: KabarPostRecord) {
+    // Bersihkan upload sesi sebelumnya yang belum tersimpan.
+    clearPendingKeys();
+    const savedKey = post.image?.r2Key ?? "";
+    savedR2KeyRef.current = savedKey;
+    savedImageRef.current = {
+      imageSrc: post.image?.src ?? "",
+      width: post.image?.width ?? 1200,
+      height: post.image?.height ?? 675,
+      r2Key: savedKey,
+    };
+    setSavedImageSrc(post.image?.src ?? "");
     setIsEditing(true);
     setFeedback({ status: "idle", message: "" });
     setForm({
@@ -118,9 +205,7 @@ export function KabarEditor({ initialPosts, r2Configured }: KabarEditorProps) {
       imageWidth: post.image?.width ?? 1200,
       imageHeight: post.image?.height ?? 675,
       imageAlt: post.image?.alt ?? "",
-      imageR2Key:
-        (post.image as (KabarPostRecord["image"] & { r2Key?: string }) | undefined)
-          ?.r2Key ?? "",
+      imageR2Key: savedKey,
       actionLabel: post.actionLink?.label ?? "",
       actionHref: post.actionLink?.href ?? "",
       status: post.status,
@@ -129,6 +214,15 @@ export function KabarEditor({ initialPosts, r2Configured }: KabarEditorProps) {
   }
 
   function resetForm() {
+    clearPendingKeys();
+    savedR2KeyRef.current = "";
+    savedImageRef.current = {
+      imageSrc: "",
+      width: 1200,
+      height: 675,
+      r2Key: "",
+    };
+    setSavedImageSrc("");
     setIsEditing(false);
     setForm(EMPTY_FORM);
   }
@@ -183,6 +277,16 @@ export function KabarEditor({ initialPosts, r2Configured }: KabarEditorProps) {
         throw new Error(data.error ?? "Gagal menyimpan artikel kabar.");
       }
 
+      // Foto yang baru disimpan sah menjadi foto tersimpan; bukan yatim lagi.
+      const savedKey = form.imageR2Key.trim();
+      savedR2KeyRef.current = savedKey;
+      savedImageRef.current = {
+        imageSrc: form.imageSrc.trim(),
+        width: form.imageWidth || 1200,
+        height: form.imageHeight || 675,
+        r2Key: savedKey,
+      };
+      if (savedKey) pendingR2KeysRef.current.delete(savedKey);
       await refreshList();
       resetForm();
       setFeedback({
@@ -192,6 +296,24 @@ export function KabarEditor({ initialPosts, r2Configured }: KabarEditorProps) {
           : "Artikel kabar baru berhasil ditambahkan.",
       });
     } catch (err) {
+      // Simpan gagal: hapus upload sesi ini yang belum tersimpan agar tidak
+      // menjadi yatim, lalu kembalikan preview ke foto tersimpan.
+      const currentKey = form.imageR2Key;
+      if (
+        currentKey &&
+        pendingR2KeysRef.current.has(currentKey) &&
+        currentKey !== savedR2KeyRef.current
+      ) {
+        void deletePendingR2Object(currentKey);
+        pendingR2KeysRef.current.delete(currentKey);
+        setForm((prev) => ({
+          ...prev,
+          imageSrc: savedImageRef.current.imageSrc,
+          imageWidth: savedImageRef.current.width,
+          imageHeight: savedImageRef.current.height,
+          imageR2Key: savedImageRef.current.r2Key,
+        }));
+      }
       setFeedback({
         status: "error",
         message: err instanceof Error ? err.message : "Terjadi kesalahan.",
@@ -326,14 +448,25 @@ export function KabarEditor({ initialPosts, r2Configured }: KabarEditorProps) {
           <R2ImageUploader
             folder="kabar"
             r2Configured={r2Configured}
-            onUploaded={(res) =>
-              setForm((prev) => ({
-                ...prev,
-                imageSrc: res.src,
-                imageWidth: res.width,
-                imageHeight: res.height,
-                imageR2Key: res.r2Key,
-              }))
+            preview={
+              form.imageSrc
+                ? {
+                    src: form.imageSrc,
+                    width: form.imageWidth,
+                    height: form.imageHeight,
+                    r2Key: form.imageR2Key || undefined,
+                    alt: form.imageAlt,
+                  }
+                : null
+            }
+            disabled={saving}
+            helperText="Unggah foto baru untuk melihat preview. Foto lama yang tersimpan tetap utuh sampai Anda menekan Simpan; jika batal atau simpan gagal, upload baru dibersihkan otomatis."
+            onUploaded={handleImageUploaded}
+            onRemove={handleImageRemove}
+            removeLabel={
+              savedImageSrc
+                ? "Kembalikan ke Foto Tersimpan"
+                : "Hapus Foto"
             }
           />
           <div className="grid gap-4 md:grid-cols-2">

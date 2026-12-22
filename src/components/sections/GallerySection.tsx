@@ -3,10 +3,22 @@ import { GalleryLightboxGrid } from "@/components/shared/GalleryLightboxGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { GALLERY_ITEMS, MAX_HOME_GALLERY_ITEMS } from "@/data/gallery";
+import {
+  GALLERY_ITEMS,
+  MAX_HOME_GALLERY_ITEMS,
+  type GalleryItem,
+} from "@/data/gallery";
 
-export function GallerySection() {
-  const items = GALLERY_ITEMS.slice(0, MAX_HOME_GALLERY_ITEMS);
+interface GallerySectionProps {
+  items?: GalleryItem[];
+  maxItems?: number;
+}
+
+export function GallerySection({
+  items = GALLERY_ITEMS,
+  maxItems = MAX_HOME_GALLERY_ITEMS,
+}: GallerySectionProps) {
+  const visibleItems = items.slice(0, maxItems);
 
   return (
     <Section id="galeri" surface="cream">
@@ -20,7 +32,7 @@ export function GallerySection() {
         </div>
 
         <div className="md:col-span-2 md:row-start-2">
-          <GalleryLightboxGrid items={items} />
+          <GalleryLightboxGrid items={visibleItems} />
         </div>
 
         <div className="md:col-start-2 md:row-start-1 md:justify-self-end">

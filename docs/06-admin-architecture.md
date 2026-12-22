@@ -80,8 +80,10 @@ Aturan keamanan:
 1. Browser di halaman `/admin` mengompresi foto ke **WebP** (lebar maks `1600px`) dan membaca dimensi `width` & `height` untuk mencegah CLS.
 2. Client meminta *presigned PUT URL* via `POST /api/admin/media/presign` (cek izin `media:upload`, batas ukuran `2 MB`, whitelist MIME `image/webp|jpeg|png|avif`).
 3. Client mengunggah file langsung ke R2 menggunakan URL bertanda tangan (`Cache-Control: public, max-age=31536000, immutable`) di key `{folder}/{yyyy}/{mm}/{uuid}.{ext}`.
-4. Metadata (`r2Key`, `publicUrl`, `width`, `height`, `alt`) disimpan ke MySQL (`gallery_items`, `kabar_posts`, `site_settings`, dsb.).
-5. Saat item dihapus atau fotonya diganti, server memanggil `deleteR2Object(oldKey)` agar tidak ada file yatim di R2.
+4. `R2ImageUploader` menampilkan preview gambar beserta badge status **"Tersimpan di R2"** (jika `r2Key` ada) atau **"Gambar lokal / belum di R2"**.
+5. Metadata (`r2Key`, `publicUrl`, `width`, `height`, `alt`) disimpan ke MySQL (`gallery_items`, `kabar_posts`, `site_settings`, dsb.).
+6. Saat item dihapus atau fotonya diganti, server memanggil `deleteR2Object(oldKey)` setelah simpan sukses agar tidak ada file yatim di R2 (error hapus ditangkap & di-log tanpa menggagalkan respons).
+7. Editor (`HeroEditor`, `GalleryEditor`, `KabarEditor`) melacak key upload yang belum tersimpan (`pendingR2KeysRef`); jika edit dibatalkan, simpan gagal, atau halaman ditinggalkan, objek yatim dihapus via `POST /api/admin/media/delete` (izin `media:upload`, validasi `isR2UploadKey` + audit log) atau `deletePendingR2Object(s)` di client, lalu preview dipulihkan ke foto tersimpan (`savedImageRef`/`savedHeroImageRef`).
 
 ---
 
